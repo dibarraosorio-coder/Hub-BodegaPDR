@@ -8,45 +8,54 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <!-- Chart.js para Gráficos -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<!-- Tipografías Corporativas -->
+<!-- Tipografías Corporativas (Calibri con respaldo métrico Carlito) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cinzel:wght@400;500;600;700&family=Dancing+Script:wght@400;500&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,800&family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<!-- Paletas externas desde GitHub (CDN) -->
+<link rel="stylesheet" href="https://unpkg.com/open-props">
+<link rel="stylesheet" href="https://unpkg.com/@radix-ui/colors@latest/slate-dark.css">
+<link rel="stylesheet" href="https://unpkg.com/@radix-ui/colors@latest/violet-dark.css">
+<link rel="stylesheet" href="https://unpkg.com/@radix-ui/colors@latest/cyan-dark.css">
+<link rel="stylesheet" href="https://unpkg.com/@catppuccin/palette/css/catppuccin.css">
 <style>
   /* ==============================================================
-     1. SISTEMA DE PALETAS DE COLORES Y VARIABLES (6 TEMAS)
+     1. SISTEMA DE PALETAS DE COLORES Y VARIABLES (9 TEMAS)
      ============================================================== */
   :root {
-    --font-main: 'Nunito', -apple-system, sans-serif;
-    --font-title: 'Cormorant Garamond', serif;
-    --font-subtitle: 'Cinzel', serif;
-    --font-calibri: Calibri, Carlito, 'Segoe UI', Arial, sans-serif;
+    --font-calibri: Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif;
+    --font-main: var(--font-calibri);
+    --font-title: var(--font-calibri);
+    --font-subtitle: var(--font-calibri);
     --font-num: var(--font-calibri);
-    --on-accent: #0B1411;
+    --on-accent: #090D16;
     --radius-sm: 6px;
-    --radius-md: 8px;
-    --radius-lg: 12px;
-    --radius: 12px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius: 14px;
 
-    /* TEMA POR DEFECTO: DARK (Bosque Oscuro y Dorado) */
-    --bg-body: #0B1411;
-    --bg-gradient: linear-gradient(145deg, #0B1411 0%, #070d0a 100%);
-    --header-bg: linear-gradient(160deg, rgba(11,20,17,.98) 0%, rgba(18,30,24,.96) 50%, rgba(11,20,17,.92) 100%);
-    --header-bg-solid: #121e18;
-    --header-title: #E5DECE;
-    --text-main: #E5DECE;
-    --text-muted: #84968C;
-    --text-tertiary: #5c7065;
-    --glass-bg: rgba(26,44,35, 0.6);
-    --glass-border: rgba(229, 222, 206, 0.12);
-    --card-bg: #121E18;
-    --input-bg: rgba(26,44,35,0.8);
-    --input-border: rgba(229,222,206,0.14);
-    --btn-bg: rgba(26,44,35,0.8);
-    --btn-hover: rgba(229,222,206,0.12);
-    --accent-gold: #B39266;
-    --neon-red: #ef4444;
+    /* 1. TEMA POR DEFECTO: CYBER AURORA (Futurista con Open Props) */
+    --bg-body: #04060E;
+    --bg-gradient:
+      radial-gradient(60% 45% at 12% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 60%),
+      radial-gradient(50% 45% at 92% 10%, rgba(168, 85, 247, 0.16) 0%, transparent 60%),
+      radial-gradient(45% 40% at 50% 100%, rgba(16, 185, 129, 0.10) 0%, transparent 65%),
+      #04060E;
+    --header-bg: rgba(7, 11, 22, 0.72);
+    --header-bg-solid: #090E1C;
+    --header-title: #F8FAFC;
+    --text-main: #E6EDF7;
+    --text-muted: #8B9BB4;
+    --text-tertiary: #556580;
+    --glass-bg: rgba(15, 23, 42, 0.48);
+    --glass-border: rgba(148, 163, 184, 0.14);
+    --card-bg: rgba(13, 19, 36, 0.62);
+    --input-bg: rgba(8, 13, 26, 0.78);
+    --input-border: rgba(56, 189, 248, 0.22);
+    --btn-bg: rgba(19, 29, 52, 0.72);
+    --btn-hover: rgba(56, 189, 248, 0.16);
+    --accent-gold: var(--cyan-4, #22D3EE);
+    --neon-red: var(--pink-5, #F43F5E);
 
     --bg: var(--bg-body);
     --surface: var(--card-bg);
@@ -55,168 +64,270 @@
     --border-light: var(--input-border);
     --text: var(--text-main);
     --accent: var(--accent-gold);
-    --accent-glow: rgba(179, 146, 102, 0.25);
+    --accent-glow: rgba(34, 211, 238, 0.28);
 
-    --sys-green: #34d399;
-    --sys-yellow: #fbbf24;
-    --sys-orange: #fb923c;
-    --sys-red: #f87171;
+    --sys-green: var(--teal-4, #2DD4BF);
+    --sys-yellow: var(--yellow-4, #FACC15);
+    --sys-orange: var(--orange-4, #FB923C);
+    --sys-red: var(--pink-5, #FB7185);
 
-    --chart-1: #B39266; --chart-2: #34d399; --chart-3: #38bdf8; --chart-4: #f87171; --chart-5: #a78bfa;
-    --chart-6: #fb923c; --chart-7: #fbbf24; --chart-8: #2dd4bf; --chart-9: #84968C; --chart-10: #E5DECE;
+    --chart-1: #22D3EE; --chart-2: #A855F7; --chart-3: #2DD4BF; --chart-4: #F43F5E; --chart-5: #6366F1;
+    --chart-6: #FB923C; --chart-7: #FACC15; --chart-8: #38BDF8; --chart-9: #94A3B8; --chart-10: #E2E8F0;
   }
 
-  /* 2. LIGHT MODE (Crema / Arena Elegante) */
+  /* 2. LIGHT MODE (Frost & Indigo — SaaS Limpio) */
   body.light-mode {
-    --bg-body: #fdfbf7;
-    --bg-gradient: linear-gradient(145deg, #fdfbf7 0%, #EAE2D2 100%);
-    --header-bg: #EAE2D2;
-    --header-bg-solid: #eae2d2;
-    --header-title: #2d2822;
-    --text-main: #2d2822;
-    --text-muted: #6b6357;
-    --text-tertiary: #8c8273;
-    --glass-bg: rgba(234, 226, 210, 0.6);
-    --glass-border: #BDB2A0;
-    --card-bg: #EAE2D2;
-    --input-bg: #F5F0E6;
-    --input-border: #BDB2A0;
-    --btn-bg: #F5F0E6;
-    --btn-hover: #BDB2A0;
-    --accent-gold: #8c6751;
-    --neon-red: #dc2626;
-    --accent-glow: rgba(174, 138, 119, 0.25);
-
-    --sys-green: #15803d;
-    --sys-yellow: #d97706;
-    --sys-orange: #ea580c;
-    --sys-red: #dc2626;
-
-    --chart-1: #8c6751; --chart-2: #15803d; --chart-3: #0284c7; --chart-4: #dc2626; --chart-5: #7c3aed;
-    --chart-6: #ea580c; --chart-7: #d97706; --chart-8: #0d9488; --chart-9: #6b6357; --chart-10: #2d2822;
-  }
-
-  /* 3. THEME GRAY (Escala de Grises Minimalista) */
-  body.theme-gray {
-    --bg-body: #F4F5F6;
-    --bg-gradient: linear-gradient(145deg, #F4F5F6 0%, #E5E7EB 100%);
-    --header-bg: #E5E7EB;
-    --header-bg-solid: #e5e7eb;
-    --header-title: #374151;
-    --text-main: #374151;
-    --text-muted: #6B7280;
-    --text-tertiary: #9CA3AF;
-    --glass-bg: rgba(229, 231, 235, 0.6);
-    --glass-border: #D1D5DB;
+    --bg-body: #F8FAFC;
+    --bg-gradient: linear-gradient(145deg, #F8FAFC 0%, #EEF2F7 100%);
+    --header-bg: rgba(255, 255, 255, 0.94);
+    --header-bg-solid: #FFFFFF;
+    --header-title: #0F172A;
+    --text-main: #1E293B;
+    --text-muted: #64748B;
+    --text-tertiary: #94A3B8;
+    --glass-bg: rgba(241, 245, 249, 0.85);
+    --glass-border: #E2E8F0;
     --card-bg: #FFFFFF;
-    --input-bg: #F9FAFB;
-    --input-border: #D1D5DB;
-    --btn-bg: #F9FAFB;
-    --btn-hover: #D1D5DB;
-    --accent-gold: #4B5563;
-    --neon-red: #EF4444;
-    --accent-glow: rgba(75, 85, 99, 0.2);
+    --input-bg: #F8FAFC;
+    --input-border: #CBD5E1;
+    --btn-bg: #F1F5F9;
+    --btn-hover: #E2E8F0;
+    --accent-gold: #4F46E5;
+    --neon-red: #E11D48;
+    --accent-glow: rgba(79, 70, 229, 0.18);
 
-    --sys-green: #16a34a;
-    --sys-yellow: #ca8a04;
-    --sys-orange: #ea580c;
-    --sys-red: #dc2626;
+    --sys-green: #059669;
+    --sys-yellow: #D97706;
+    --sys-orange: #EA580C;
+    --sys-red: #DC2626;
 
-    --chart-1: #374151; --chart-2: #6B7280; --chart-3: #1f2937; --chart-4: #ef4444; --chart-5: #3b82f6;
-    --chart-6: #f59e0b; --chart-7: #10b981; --chart-8: #8b5cf6; --chart-9: #9CA3AF; --chart-10: #4B5563;
+    --chart-1: #4F46E5; --chart-2: #059669; --chart-3: #0284C7; --chart-4: #E11D48; --chart-5: #7C3AED;
+    --chart-6: #EA580C; --chart-7: #D97706; --chart-8: #0D9488; --chart-9: #64748B; --chart-10: #0F172A;
   }
 
-  /* 4. THEME BLUE (Azul Cielo Corporativo) */
+  /* 3. THEME GRAY (Monocromo Vercel / Apple) */
+  body.theme-gray {
+    --bg-body: #F4F4F5;
+    --bg-gradient: linear-gradient(145deg, #FAFAFA 0%, #F4F4F5 100%);
+    --header-bg: #FFFFFF;
+    --header-bg-solid: #FFFFFF;
+    --header-title: #09090B;
+    --text-main: #18181B;
+    --text-muted: #71717A;
+    --text-tertiary: #A1A1AA;
+    --glass-bg: rgba(244, 244, 245, 0.85);
+    --glass-border: #E4E4E7;
+    --card-bg: #FFFFFF;
+    --input-bg: #FAFAFA;
+    --input-border: #D4D4D8;
+    --btn-bg: #F4F4F5;
+    --btn-hover: #E4E4E7;
+    --accent-gold: #18181B;
+    --neon-red: #EF4444;
+    --accent-glow: rgba(24, 24, 27, 0.14);
+
+    --sys-green: #16A34A;
+    --sys-yellow: #CA8A04;
+    --sys-orange: #EA580C;
+    --sys-red: #DC2626;
+
+    --chart-1: #18181B; --chart-2: #52525B; --chart-3: #2563EB; --chart-4: #DC2626; --chart-5: #059669;
+    --chart-6: #D97706; --chart-7: #7C3AED; --chart-8: #0891B2; --chart-9: #A1A1AA; --chart-10: #3F3F46;
+  }
+
+  /* 4. THEME BLUE (Sky Pro — Texto Neutro Legible) */
   body.theme-blue {
-    --bg-body: #F0F9FF;
-    --bg-gradient: linear-gradient(145deg, #F0F9FF 0%, #E0F2FE 100%);
-    --header-bg: #E0F2FE;
-    --header-bg-solid: #e0f2fe;
+    --bg-body: #F0F7FF;
+    --bg-gradient: linear-gradient(145deg, #F8FBFF 0%, #EAF4FF 100%);
+    --header-bg: #FFFFFF;
+    --header-bg-solid: #FFFFFF;
     --header-title: #0C4A6E;
-    --text-main: #0284C7;
-    --text-muted: #0369A1;
-    --text-tertiary: #38bdf8;
-    --glass-bg: rgba(224, 242, 254, 0.6);
-    --glass-border: #BAE6FD;
+    --text-main: #0F172A;
+    --text-muted: #475569;
+    --text-tertiary: #94A3B8;
+    --glass-bg: rgba(224, 242, 254, 0.65);
+    --glass-border: #CFE4F9;
     --card-bg: #FFFFFF;
     --input-bg: #F8FAFC;
     --input-border: #BAE6FD;
-    --btn-bg: #FFFFFF;
-    --btn-hover: #BAE6FD;
+    --btn-bg: #F0F9FF;
+    --btn-hover: #E0F2FE;
     --accent-gold: #0284C7;
     --neon-red: #EF4444;
-    --accent-glow: rgba(2, 132, 199, 0.2);
+    --accent-glow: rgba(2, 132, 199, 0.18);
 
-    --sys-green: #10b981;
-    --sys-yellow: #f59e0b;
-    --sys-orange: #f97316;
-    --sys-red: #ef4444;
+    --sys-green: #059669;
+    --sys-yellow: #D97706;
+    --sys-orange: #EA580C;
+    --sys-red: #E11D48;
 
-    --chart-1: #0284C7; --chart-2: #0C4A6E; --chart-3: #38bdf8; --chart-4: #ef4444; --chart-5: #10b981;
-    --chart-6: #f59e0b; --chart-7: #6366f1; --chart-8: #ec4899; --chart-9: #0369A1; --chart-10: #7dd3fc;
+    --chart-1: #0284C7; --chart-2: #0F172A; --chart-3: #38BDF8; --chart-4: #E11D48; --chart-5: #10B981;
+    --chart-6: #F59E0B; --chart-7: #6366F1; --chart-8: #06B6D4; --chart-9: #64748B; --chart-10: #7DD3FC;
   }
 
-  /* 5. THEME PINK (Rosado Elegante) */
+  /* 5. THEME PINK (Rose Modern — Texto Neutro Legible) */
   body.theme-pink {
-    --bg-body: #FDF2F8;
-    --bg-gradient: linear-gradient(145deg, #FDF2F8 0%, #FCE7F3 100%);
-    --header-bg: #FCE7F3;
-    --header-bg-solid: #fce7f3;
-    --header-title: #831843;
-    --text-main: #9D174D;
-    --text-muted: #BE185D;
-    --text-tertiary: #f472b6;
-    --glass-bg: rgba(252, 231, 243, 0.6);
-    --glass-border: #FBCFE8;
+    --bg-body: #FFF5F7;
+    --bg-gradient: linear-gradient(145deg, #FFF9FA 0%, #FFEBF0 100%);
+    --header-bg: #FFFFFF;
+    --header-bg-solid: #FFFFFF;
+    --header-title: #881337;
+    --text-main: #18181B;
+    --text-muted: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --glass-bg: rgba(255, 228, 230, 0.6);
+    --glass-border: #FECDD3;
     --card-bg: #FFFFFF;
-    --input-bg: #FFF1F2;
-    --input-border: #FBCFE8;
-    --btn-bg: #FFFFFF;
-    --btn-hover: #FBCFE8;
-    --accent-gold: #DB2777;
-    --neon-red: #EF4444;
-    --accent-glow: rgba(219, 39, 119, 0.2);
+    --input-bg: #FFF9FA;
+    --input-border: #FDA4AF;
+    --btn-bg: #FFF1F2;
+    --btn-hover: #FFE4E6;
+    --accent-gold: #E11D48;
+    --neon-red: #DC2626;
+    --accent-glow: rgba(225, 29, 72, 0.18);
 
-    --sys-green: #10b981;
-    --sys-yellow: #f59e0b;
-    --sys-orange: #f97316;
-    --sys-red: #e11d48;
+    --sys-green: #059669;
+    --sys-yellow: #D97706;
+    --sys-orange: #EA580C;
+    --sys-red: #BE123C;
 
-    --chart-1: #DB2777; --chart-2: #831843; --chart-3: #f472b6; --chart-4: #fb7185; --chart-5: #a855f7;
-    --chart-6: #f59e0b; --chart-7: #10b981; --chart-8: #ec4899; --chart-9: #BE185D; --chart-10: #fbcfe8;
+    --chart-1: #E11D48; --chart-2: #881337; --chart-3: #FB7185; --chart-4: #8B5CF6; --chart-5: #10B981;
+    --chart-6: #F59E0B; --chart-7: #0EA5E9; --chart-8: #EC4899; --chart-9: #6B7280; --chart-10: #FDA4AF;
   }
 
-  /* 6. THEME GREEN (Verde Institucional) */
+  /* 6. THEME GREEN (Emerald Clean — Verde Moderno) */
   body.theme-green {
-    --bg-body: #F2F8F5;
-    --bg-gradient: linear-gradient(145deg, #F2F8F5 0%, #E3EFE8 100%);
-    --header-bg: #E3EFE8;
-    --header-bg-solid: #e3efe8;
-    --header-title: #145C34;
-    --text-main: #1C452D;
-    --text-muted: #2E6B46;
-    --text-tertiary: #52b788;
-    --glass-bg: rgba(227, 239, 232, 0.6);
-    --glass-border: #A3C9B3;
+    --bg-body: #F3FAF7;
+    --bg-gradient: linear-gradient(145deg, #F8FDFB 0%, #E8F5EF 100%);
+    --header-bg: #FFFFFF;
+    --header-bg-solid: #FFFFFF;
+    --header-title: #064E3B;
+    --text-main: #0F291E;
+    --text-muted: #4B6B5C;
+    --text-tertiary: #7FA090;
+    --glass-bg: rgba(209, 250, 229, 0.55);
+    --glass-border: #C6E7D8;
     --card-bg: #FFFFFF;
-    --input-bg: #F8FBF9;
-    --input-border: #A3C9B3;
-    --btn-bg: #FFFFFF;
-    --btn-hover: #C2DCCF;
-    --accent-gold: #145C34;
-    --neon-red: #EF4444;
-    --accent-glow: rgba(20, 92, 52, 0.2);
+    --input-bg: #F8FCFA;
+    --input-border: #A7DCC5;
+    --btn-bg: #ECFDF5;
+    --btn-hover: #D1FAE5;
+    --accent-gold: #059669;
+    --neon-red: #DC2626;
+    --accent-glow: rgba(5, 150, 105, 0.18);
 
-    --sys-green: #15803d;
-    --sys-yellow: #d97706;
-    --sys-orange: #ea580c;
-    --sys-red: #dc2626;
+    --sys-green: #059669;
+    --sys-yellow: #D97706;
+    --sys-orange: #EA580C;
+    --sys-red: #DC2626;
 
-    --chart-1: #145C34; --chart-2: #2E6B46; --chart-3: #52b788; --chart-4: #dc2626; --chart-5: #d97706;
-    --chart-6: #0284c7; --chart-7: #16a34a; --chart-8: #0d9488; --chart-9: #1C452D; --chart-10: #A3C9B3;
+    --chart-1: #059669; --chart-2: #064E3B; --chart-3: #34D399; --chart-4: #DC2626; --chart-5: #D97706;
+    --chart-6: #0284C7; --chart-7: #10B981; --chart-8: #0D9488; --chart-9: #4B6B5C; --chart-10: #A7F3D0;
   }
 
   body.light-mode, body.theme-gray, body.theme-blue, body.theme-pink, body.theme-green { --on-accent: #FFFFFF; }
+
+  /* 7. OPEN PROPS — Cyber Neon (argyleink/open-props) */
+  body.theme-openprops {
+    --on-accent: #050814;
+    --bg-body: #04060E;
+    --bg-gradient:
+      radial-gradient(60% 45% at 10% 0%, rgba(34, 211, 238, 0.18) 0%, transparent 60%),
+      radial-gradient(50% 45% at 92% 8%, rgba(168, 85, 247, 0.18) 0%, transparent 60%),
+      #04060E;
+    --header-bg: rgba(7, 11, 22, 0.78);
+    --header-bg-solid: #090E1C;
+    --header-title: #F8FAFC;
+    --text-main: var(--gray-1, #F1F5F9);
+    --text-muted: var(--gray-5, #94A3B8);
+    --text-tertiary: var(--gray-6, #64748B);
+    --glass-bg: rgba(15, 23, 42, 0.55);
+    --glass-border: rgba(34, 211, 238, 0.18);
+    --card-bg: rgba(13, 19, 36, 0.68);
+    --input-bg: rgba(8, 13, 26, 0.85);
+    --input-border: rgba(34, 211, 238, 0.25);
+    --btn-bg: rgba(19, 29, 52, 0.78);
+    --btn-hover: rgba(34, 211, 238, 0.16);
+    --accent-gold: var(--cyan-4, #22D3EE);
+    --neon-red: var(--pink-5, #F43F5E);
+    --accent-glow: rgba(34, 211, 238, 0.3);
+
+    --sys-green: var(--teal-4, #2DD4BF);
+    --sys-yellow: var(--yellow-4, #FACC15);
+    --sys-orange: var(--orange-4, #FB923C);
+    --sys-red: var(--pink-5, #FB7185);
+
+    --chart-1: #22D3EE; --chart-2: #A855F7; --chart-3: #2DD4BF; --chart-4: #F43F5E; --chart-5: #6366F1;
+    --chart-6: #FB923C; --chart-7: #FACC15; --chart-8: #38BDF8; --chart-9: #94A3B8; --chart-10: #E2E8F0;
+  }
+
+  /* 8. RADIX UI — Linear / Vercel Dark (radix-ui/colors) */
+  body.theme-radix {
+    --on-accent: #FFFFFF;
+    --bg-body: var(--slate-1, #111113);
+    --bg-gradient:
+      radial-gradient(55% 40% at 80% 0%, rgba(110, 86, 207, 0.16) 0%, transparent 60%),
+      var(--slate-1, #111113);
+    --header-bg: rgba(17, 17, 19, 0.86);
+    --header-bg-solid: var(--slate-2, #18191B);
+    --header-title: var(--slate-12, #EDEEF0);
+    --text-main: var(--slate-12, #EDEEF0);
+    --text-muted: var(--slate-11, #B0B4BA);
+    --text-tertiary: var(--slate-9, #696E77);
+    --glass-bg: rgba(24, 25, 27, 0.72);
+    --glass-border: var(--slate-6, #363A3F);
+    --card-bg: rgba(24, 25, 27, 0.86);
+    --input-bg: var(--slate-3, #212225);
+    --input-border: var(--slate-7, #43484E);
+    --btn-bg: var(--slate-3, #212225);
+    --btn-hover: var(--slate-4, #272A2D);
+    --accent-gold: var(--violet-9, #6E56CF);
+    --neon-red: #E5484D;
+    --accent-glow: rgba(110, 86, 207, 0.32);
+
+    --sys-green: #30A46C;
+    --sys-yellow: #FFB224;
+    --sys-orange: #F76B15;
+    --sys-red: #E5484D;
+
+    --chart-1: var(--violet-9, #6E56CF); --chart-2: var(--cyan-9, #00A2C7); --chart-3: #30A46C; --chart-4: #E5484D; --chart-5: var(--violet-11, #BAA7FF);
+    --chart-6: #F76B15; --chart-7: #FFB224; --chart-8: var(--cyan-11, #4CCCE6); --chart-9: var(--slate-11, #B0B4BA); --chart-10: var(--slate-12, #EDEEF0);
+  }
+
+  /* 9. CATPPUCCIN — Mocha Tech (catppuccin/palette) */
+  body.theme-catppuccin {
+    --on-accent: var(--ctp-mocha-crust, #11111B);
+    --bg-body: var(--ctp-mocha-crust, #11111B);
+    --bg-gradient:
+      radial-gradient(55% 45% at 15% 0%, rgba(203, 166, 247, 0.14) 0%, transparent 60%),
+      radial-gradient(45% 40% at 88% 100%, rgba(116, 199, 236, 0.12) 0%, transparent 60%),
+      var(--ctp-mocha-crust, #11111B);
+    --header-bg: rgba(24, 24, 37, 0.85);
+    --header-bg-solid: var(--ctp-mocha-mantle, #181825);
+    --header-title: var(--ctp-mocha-text, #CDD6F4);
+    --text-main: var(--ctp-mocha-text, #CDD6F4);
+    --text-muted: var(--ctp-mocha-subtext0, #A6ADC8);
+    --text-tertiary: var(--ctp-mocha-overlay1, #7F849C);
+    --glass-bg: rgba(30, 30, 46, 0.72);
+    --glass-border: var(--ctp-mocha-surface1, #45475A);
+    --card-bg: rgba(30, 30, 46, 0.78);
+    --input-bg: var(--ctp-mocha-surface0, #313244);
+    --input-border: var(--ctp-mocha-surface1, #45475A);
+    --btn-bg: var(--ctp-mocha-surface0, #313244);
+    --btn-hover: var(--ctp-mocha-surface1, #45475A);
+    --accent-gold: var(--ctp-mocha-mauve, #CBA6F7);
+    --neon-red: var(--ctp-mocha-red, #F38BA8);
+    --accent-glow: rgba(203, 166, 247, 0.28);
+
+    --sys-green: var(--ctp-mocha-green, #A6E3A1);
+    --sys-yellow: var(--ctp-mocha-yellow, #F9E2AF);
+    --sys-orange: var(--ctp-mocha-peach, #FAB387);
+    --sys-red: var(--ctp-mocha-red, #F38BA8);
+
+    --chart-1: var(--ctp-mocha-mauve, #CBA6F7); --chart-2: var(--ctp-mocha-sapphire, #74C7EC); --chart-3: var(--ctp-mocha-green, #A6E3A1);
+    --chart-4: var(--ctp-mocha-red, #F38BA8); --chart-5: var(--ctp-mocha-peach, #FAB387); --chart-6: var(--ctp-mocha-yellow, #F9E2AF);
+    --chart-7: var(--ctp-mocha-pink, #F5C2E7); --chart-8: var(--ctp-mocha-teal, #94E2D5); --chart-9: var(--ctp-mocha-subtext0, #A6ADC8); --chart-10: var(--ctp-mocha-text, #CDD6F4);
+  }
 
   /* ==============================================================
      2. ARQUITECTURA FLEXBOX NATIVA Y DISEÑO GLASSMORPHISM
@@ -274,12 +385,11 @@
   }
   .header h1 {
     font-family: var(--font-title);
-    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
     font-weight: 700;
     color: var(--header-title);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    line-height: 1.1;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
@@ -290,12 +400,11 @@
     transition: color 0.4s ease;
   }
   .header-sub {
-    font-family: var(--font-subtitle);
-    font-size: 0.68rem;
-    color: var(--accent-gold);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-weight: 700;
+    font-family: var(--font-main);
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    font-weight: 600;
     margin-top: 3px;
   }
   
@@ -416,6 +525,17 @@
 
   #main-content { flex: 1; display: flex; flex-direction: column; min-height: 0; }
   .hidden { display: none !important; }
+
+  /* REALCE FUTURISTA: VIDRIO REAL + BORDE LUMINOSO + DEGRADADOS */
+  .header { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  .kpi-card, .chart-box, .filters-box, .start-card, .pl-filters, .comparador-header-box, .comp-chart-card {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.28);
+  }
+  .kpi-card::before, .start-card::before {
+    background: linear-gradient(90deg, var(--accent-gold), #A855F7);
+  }
 
   /* PESTAÑAS FIJAS CON ESTILO GLASS */
   .tabs-container {
@@ -786,7 +906,7 @@
     white-space: normal;
   }
   .top-table tr:hover td, tr:hover td, .pl-table tr:hover td {
-    background: rgba(179, 146, 102, 0.07);
+    background: color-mix(in srgb, var(--accent-gold) 8%, transparent);
   }
 
   /* ==================== TAB 2: LISTADO Y ALERTAS ==================== */
@@ -825,10 +945,9 @@
     box-shadow: 0 4px 12px var(--accent-glow);
   }
   .filter-btn:hover, .pl-btn-export:hover {
-    background: #ffffff;
-    border-color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px var(--accent-glow);
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px var(--accent-glow);
   }
 
   #tab-listado .table-wrap { flex: 1; overflow: auto; padding: 0 24px 24px; background: transparent; position: relative; z-index: 1; }
@@ -989,7 +1108,7 @@
   .discontinued-row .btn-discontinue { filter: none; opacity: 1; }
 
   .pl-month-val { font-family: var(--font-num); color: var(--text-muted); font-size: 11px; text-align: right; }
-  .pl-prom { color: var(--accent-gold); font-weight: 800; font-family: var(--font-num); text-align: right; background: rgba(179, 146, 102, 0.08); }
+  .pl-prom { color: var(--accent-gold); font-weight: 800; font-family: var(--font-num); text-align: right; background: color-mix(in srgb, var(--accent-gold) 9%, transparent); }
   .pl-sug { color: var(--sys-yellow); font-weight: 800; font-family: var(--font-num); text-align: right; }
   .pl-qty-input {
     width: 90px;
@@ -1088,16 +1207,11 @@
   .empty { text-align: center; padding: 40px; color: var(--text-muted); font-size: 12px; font-weight: 600; }
 
   /* ==============================================================
-     CALIBRI EN HOJAS (Dashboard, Listado, Comparador, Planificador y ventanas)
+     TIPOGRAFÍA CALIBRI UNIFICADA EN TODO EL HUB
      ============================================================== */
-  #main-content, .modal-overlay {
-    --font-main: var(--font-calibri);
-    --font-title: var(--font-calibri);
-    --font-subtitle: var(--font-calibri);
+  body, button, input, select, textarea, #main-content, .modal-overlay {
     font-family: var(--font-calibri);
   }
-  #main-content button, #main-content input, #main-content select, #main-content textarea,
-  .modal-overlay button, .modal-overlay input, .modal-overlay select, .modal-overlay textarea { font-family: inherit; }
   .num, td, th { font-variant-numeric: tabular-nums; }
 
   /* ==============================================================
@@ -1254,12 +1368,15 @@
             <div class="sm-section">
               <div class="sm-label">Paleta de colores</div>
               <div class="theme-swatches">
-          <button type="button" class="theme-swatch" data-theme="dark" title="Oscuro" aria-label="Tema Oscuro" style="--sw-bg:#0B1411;--sw-ac:#B39266;" onclick="changeTheme('dark')"></button>
-          <button type="button" class="theme-swatch" data-theme="light" title="Arena" aria-label="Tema Arena" style="--sw-bg:#fdfbf7;--sw-ac:#8c6751;" onclick="changeTheme('light')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-gray" title="Gris" aria-label="Tema Gris" style="--sw-bg:#F4F5F6;--sw-ac:#4B5563;" onclick="changeTheme('theme-gray')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-blue" title="Azul" aria-label="Tema Azul" style="--sw-bg:#F0F9FF;--sw-ac:#0284C7;" onclick="changeTheme('theme-blue')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-pink" title="Rosado" aria-label="Tema Rosado" style="--sw-bg:#FDF2F8;--sw-ac:#DB2777;" onclick="changeTheme('theme-pink')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-green" title="Verde" aria-label="Tema Verde" style="--sw-bg:#F2F8F5;--sw-ac:#145C34;" onclick="changeTheme('theme-green')"></button>
+          <button type="button" class="theme-swatch" data-theme="dark" title="Cyber Aurora" aria-label="Tema Cyber Aurora" style="--sw-bg:#04060E;--sw-ac:#22D3EE;" onclick="changeTheme('dark')"></button>
+          <button type="button" class="theme-swatch" data-theme="light" title="Frost Indigo" aria-label="Tema Frost Indigo" style="--sw-bg:#F8FAFC;--sw-ac:#4F46E5;" onclick="changeTheme('light')"></button>
+          <button type="button" class="theme-swatch" data-theme="theme-gray" title="Monocromo" aria-label="Tema Monocromo" style="--sw-bg:#F4F4F5;--sw-ac:#18181B;" onclick="changeTheme('theme-gray')"></button>
+          <button type="button" class="theme-swatch" data-theme="theme-blue" title="Sky Pro" aria-label="Tema Sky Pro" style="--sw-bg:#F0F7FF;--sw-ac:#0284C7;" onclick="changeTheme('theme-blue')"></button>
+          <button type="button" class="theme-swatch" data-theme="theme-pink" title="Rose Modern" aria-label="Tema Rose Modern" style="--sw-bg:#FFF5F7;--sw-ac:#E11D48;" onclick="changeTheme('theme-pink')"></button>
+          <button type="button" class="theme-swatch" data-theme="theme-green" title="Emerald" aria-label="Tema Emerald" style="--sw-bg:#F3FAF7;--sw-ac:#059669;" onclick="changeTheme('theme-green')"></button>
+          <button type="button" class="theme-swatch" data-theme="theme-openprops" title="Open Props · Cyber" aria-label="Tema Open Props" style="--sw-bg:#04060E;--sw-ac:#A855F7;" onclick="changeTheme('theme-openprops')"></button>
+          <button type="button" class="theme-swatch" data-theme="theme-radix" title="Radix · Linear" aria-label="Tema Radix UI" style="--sw-bg:#111113;--sw-ac:#6E56CF;" onclick="changeTheme('theme-radix')"></button>
+          <button type="button" class="theme-swatch" data-theme="theme-catppuccin" title="Catppuccin · Mocha" aria-label="Tema Catppuccin" style="--sw-bg:#1E1E2E;--sw-ac:#CBA6F7;" onclick="changeTheme('theme-catppuccin')"></button>
               </div>
             </div>
             <div class="sm-section">
@@ -1505,18 +1622,18 @@
       <div class="table-info"><span id="table-info-txt"></span><span style="font-style: italic;">* Clasificación ABC basada en la Ley de Pareto.</span></div>
       <table>
         <thead>
-          <tr>
-            <th onclick="sortByCol('abc')" style="text-align:center; width: 60px;">ABC <span class="sort-icon">↕</span></th>
-            <th onclick="sortByCol('codigo')" style="width: 130px;">Código <span class="sort-icon">↕</span></th>
-            <th>Descripción</th>
-            <th onclick="sortByCol('stock_actual')" style="text-align:center; width: 80px;">Stock <span class="sort-icon">↕</span></th>
-            <th onclick="sortByCol('consumos_negativos')" style="text-align:center; width: 110px;">Total Salidas <span class="sort-icon">↕</span></th>
-            <th onclick="sortByCol('ultimo_consumo')" style="width: 110px;">Último Consumo <span class="sort-icon">↕</span></th>
+          <tr id="listado-thead-row">
+            <th data-col="abc" onclick="sortByCol('abc')" style="text-align:center; width: 60px;">ABC <span class="sort-icon">↕</span></th>
+            <th data-col="codigo" onclick="sortByCol('codigo')" style="width: 130px;">Código <span class="sort-icon">↕</span></th>
+            <th data-col="descripcion" onclick="sortByCol('descripcion')">Descripción <span class="sort-icon">↕</span></th>
+            <th data-col="stock_actual" onclick="sortByCol('stock_actual')" style="text-align:center; width: 80px;">Stock <span class="sort-icon">↕</span></th>
+            <th data-col="consumos_negativos" onclick="sortByCol('consumos_negativos')" style="text-align:center; width: 110px;">Total Salidas <span class="sort-icon">↕</span></th>
+            <th data-col="ultimo_consumo" onclick="sortByCol('ultimo_consumo')" style="width: 110px;">Último Consumo <span class="sort-icon">↕</span></th>
             <th style="width: 100px;">Estado</th>
-            <th onclick="sortByCol('precio_unitario')" style="text-align:right; width: 100px;">Valor Unit. <span class="sort-icon">↕</span></th>
-            <th onclick="sortByCol('dias_stock')" style="width: 120px;">Días Stock <span class="sort-icon">↕</span></th>
-            <th onclick="sortByCol('valor_inventario')" style="text-align:right; width: 110px;">Valor Inv. <span class="sort-icon">↕</span></th>
-            <th onclick="sortByCol('dias_para_oc')" style="width: 140px;">Sugerido OC <span class="sort-icon">↕</span></th>
+            <th data-col="precio_unitario" onclick="sortByCol('precio_unitario')" style="text-align:right; width: 100px;">Valor Unit. <span class="sort-icon">↕</span></th>
+            <th data-col="dias_stock" onclick="sortByCol('dias_stock')" style="width: 120px;">Días Stock <span class="sort-icon">↕</span></th>
+            <th data-col="valor_inventario" onclick="sortByCol('valor_inventario')" style="text-align:right; width: 110px;">Valor Inv. <span class="sort-icon">↕</span></th>
+            <th data-col="dias_para_oc" onclick="sortByCol('dias_para_oc')" style="width: 140px;">Sugerido OC <span class="sort-icon">↕</span></th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -1630,6 +1747,19 @@
               <label class="pl-label">Estado de Compra</label>
               <select id="pl-status-filter" class="pl-select"><option value="TODOS">Ver Todo el Listado</option><option value="CON_SUGERIDO">Solo Sugerido (> 0)</option><option value="STOCK_CRITICO">Stock Crítico</option></select>
           </div>
+
+          <div class="pl-filter-col">
+              <label class="pl-label">Filtro Sugerido</label>
+              <select id="pl-sugerido-filter" class="pl-select">
+                  <option value="TODOS">Todos los sugeridos</option>
+                  <option value="CON_SUG">Con Sugerido (> 0)</option>
+                  <option value="SIN_SUG">Sin Sugerido (= 0)</option>
+                  <option value="1_10">Sugerido 1 a 10</option>
+                  <option value="11_50">Sugerido 11 a 50</option>
+                  <option value="51_100">Sugerido 51 a 100</option>
+                  <option value="MAS_100">Sugerido > 100</option>
+              </select>
+          </div>
           
           <div class="pl-filter-col">
               <label class="pl-label">Descontinuados</label>
@@ -1689,7 +1819,7 @@
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
-<div id="product-modal" class="modal-overlay hidden">
+<div id="product-modal" class="modal-overlay hidden" onclick="if(event.target===this) closeModal()">
   <div class="modal-content">
     <button class="modal-close" onclick="closeModal()">✕</button>
     <div class="modal-header"><h2 id="modal-title">Código</h2><p id="modal-desc">Descripción</p></div>
@@ -1706,7 +1836,7 @@
 </div>
 
 <!-- MODAL RANKING COMPLETO Y KPIS -->
-<div id="ranking-modal" class="modal-overlay hidden">
+<div id="ranking-modal" class="modal-overlay hidden" onclick="if(event.target===this) closeRankingModal()">
   <div class="modal-content large">
     <button class="modal-close" onclick="closeRankingModal()">✕</button>
     <div class="modal-header">
@@ -1844,6 +1974,56 @@ function isValidProveedor(name) {
     return true;
 }
 
+/* UTILIDADES DE SEGURIDAD, CLASIFICACIÓN UNIFICADA Y SEGMENTACIÓN DE OCs */
+function escapeRegExp(str) {
+    return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function escapeHtmlAttr(str) {
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function escapeJsStr(str) {
+    return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+function isCompraRow(row) {
+    const tipoMov = String(getCol(row, COL_MOV) || '').trim().toUpperCase();
+    const docTipo = String(getCol(row, COL_DOC_TIPO) || '').trim().toUpperCase();
+    return tipoMov.includes('COMPRA') || docTipo.includes('RECEPCI');
+}
+function isSalidaRow(row) {
+    const tipoMov = String(getCol(row, COL_MOV) || '').trim().toUpperCase();
+    const naturaleza = String(getCol(row, COL_NAT) || '').trim().toUpperCase();
+    return tipoMov === 'VENTA' || tipoMov.includes('NEGATIVO') || tipoMov === 'CONSUMO' || naturaleza === 'CONSUMO';
+}
+
+const COMPANY_INDEX = {
+    ADMIN: { codes: new Set(), families: new Set() },
+    INMOB: { codes: new Set(), families: new Set() }
+};
+let ROW_DIMS_CACHE = [];
+
+function getPendingOrdersForCode(codigo) {
+    const orders = PENDING_ORDERS[codigo];
+    if (!orders || orders.length === 0) return [];
+    const otherEmp = CURRENT_EMPRESA === 'ADMIN' ? 'INMOB' : 'ADMIN';
+    const currIdx = COMPANY_INDEX[CURRENT_EMPRESA];
+    const otherIdx = COMPANY_INDEX[otherEmp];
+    const inCurr = currIdx.codes.has(codigo);
+    const inOther = otherIdx.codes.has(codigo);
+    const fam = String(codigo || '').substring(0, 3).toUpperCase();
+
+    return orders.filter(order => {
+        if (!order || !(order.pendiente > 0)) return false;
+        if (order.centroCosto === 'ADMIN' || order.centroCosto === 'INMOB') {
+            return order.centroCosto === CURRENT_EMPRESA;
+        }
+        if (inCurr) return true;
+        if (inOther) return false;
+        // Artículo nuevo sin historial en ningún Excel: verificar si su familia pertenece exclusivamente a la otra empresa
+        if (fam && !currIdx.families.has(fam) && otherIdx.families.has(fam)) return false;
+        return true;
+    });
+}
+
 const getCssVar = (name, fallback) => {
     const val = getComputedStyle(document.body).getPropertyValue(name).trim();
     return val ? val : fallback;
@@ -1852,21 +2032,22 @@ const getCssVar = (name, fallback) => {
 const PIE_COLORS = Array(10).fill('');
 
 function updateChartColors() {
-    PIE_COLORS[0] = getCssVar('--chart-1', '#B39266'); PIE_COLORS[1] = getCssVar('--chart-2', '#34d399'); PIE_COLORS[2] = getCssVar('--chart-3', '#38bdf8');
-    PIE_COLORS[3] = getCssVar('--chart-4', '#f87171'); PIE_COLORS[4] = getCssVar('--chart-5', '#a78bfa'); PIE_COLORS[5] = getCssVar('--chart-6', '#fb923c');
-    PIE_COLORS[6] = getCssVar('--chart-7', '#fbbf24'); PIE_COLORS[7] = getCssVar('--chart-8', '#2dd4bf'); PIE_COLORS[8] = getCssVar('--chart-9', '#84968C');
-    PIE_COLORS[9] = getCssVar('--chart-10', '#E5DECE');
-    Chart.defaults.color = getCssVar('--text-muted', '#84968C');
-    Chart.defaults.font.family = "Calibri, Carlito, 'Segoe UI', Arial, sans-serif";
+    PIE_COLORS[0] = getCssVar('--chart-1', '#22D3EE'); PIE_COLORS[1] = getCssVar('--chart-2', '#A855F7'); PIE_COLORS[2] = getCssVar('--chart-3', '#2DD4BF');
+    PIE_COLORS[3] = getCssVar('--chart-4', '#F43F5E'); PIE_COLORS[4] = getCssVar('--chart-5', '#6366F1'); PIE_COLORS[5] = getCssVar('--chart-6', '#FB923C');
+    PIE_COLORS[6] = getCssVar('--chart-7', '#FACC15'); PIE_COLORS[7] = getCssVar('--chart-8', '#38BDF8'); PIE_COLORS[8] = getCssVar('--chart-9', '#94A3B8');
+    PIE_COLORS[9] = getCssVar('--chart-10', '#E2E8F0');
+    Chart.defaults.color = getCssVar('--text-muted', '#8B9BB4');
+    Chart.defaults.font.family = "Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif";
 }
 
-// GESTIÓN DE LAS 6 PALETAS DE COLORES
-const themes = ['dark', 'light', 'theme-gray', 'theme-blue', 'theme-pink', 'theme-green'];
+// GESTIÓN DE LAS 9 PALETAS DE COLORES
+const themes = ['dark', 'light', 'theme-gray', 'theme-blue', 'theme-pink', 'theme-green', 'theme-openprops', 'theme-radix', 'theme-catppuccin'];
 let currentThemeIndex = 0;
 
 function applyThemeClass(themeName) {
-    document.body.classList.remove('light-mode', 'theme-gray', 'theme-blue', 'theme-pink', 'theme-green');
+    document.body.classList.remove('light-mode', 'theme-gray', 'theme-blue', 'theme-pink', 'theme-green', 'theme-openprops', 'theme-radix', 'theme-catppuccin', 'dark');
     if (themeName === 'light') document.body.classList.add('light-mode');
+    else if (themeName === 'theme-radix') document.body.classList.add('theme-radix', 'dark');
     else if (themeName !== 'dark') document.body.classList.add(themeName);
 }
 
@@ -1951,10 +2132,10 @@ function showProductModal(codigo) {
         const mov = String(getCol(row, COL_MOV) || '').toUpperCase();
         const docTipo = String(getCol(row, COL_DOC_TIPO) || '').toUpperCase();
 
-        if (mov.includes('COMPRA') || docTipo.includes('RECEPCI')) compras += qty;
+        if (isCompraRow(row)) compras += qty;
         else if (mov.includes('TRANSF')) transf += qty;
         else if (mov.includes('POSITIVO') || (mov.includes('AJUSTE') && qty > 0)) ajPos += qty;
-        else if (mov.includes('NEGATIVO') || mov === 'VENTA' || mov === 'CONSUMO' || (mov.includes('AJUSTE') && qty < 0)) ajNeg += Math.abs(qty);
+        else if (isSalidaRow(row) || (mov.includes('AJUSTE') && qty < 0)) ajNeg += Math.abs(qty);
     });
 
     const prod = PROCESSED_DATA.find(p => p.codigo === codigo);
@@ -2111,7 +2292,10 @@ function clearAllData() {
         PLANNER_DATA_ADMIN = { months: [], records: [], requestedQtys: {} };
         PLANNER_DATA_INMOB = { months: [], records: [], requestedQtys: {} };
         PLANNER_DATA = CURRENT_EMPRESA === 'ADMIN' ? PLANNER_DATA_ADMIN : PLANNER_DATA_INMOB;
-        PENDING_ORDERS = {}; 
+        PENDING_ORDERS = {};
+        ROW_DIMS_CACHE = [];
+        COMPANY_INDEX.ADMIN.codes.clear(); COMPANY_INDEX.ADMIN.families.clear();
+        COMPANY_INDEX.INMOB.codes.clear(); COMPANY_INDEX.INMOB.families.clear();
         
         localStorage.removeItem('logistic_planner_qtys_ADMIN'); localStorage.removeItem('logistic_planner_qtys_INMOB');
         localStorage.removeItem('logistic_discontinued_ADMIN'); localStorage.removeItem('logistic_discontinued_INMOB');
@@ -2210,23 +2394,54 @@ const dims = {
   comp: row => { const c = getCol(row, COL_COMP); return c ? String(c).trim().toUpperCase() : null; }
 };
 
-function rowPassesFilters(row, activeFilters, excludeDim = null) {
-    for (const dim in dims) {
-        if (dim === excludeDim) continue;
-        const activeSet = activeFilters[dim];
-        if (activeSet && activeSet.length > 0) { const rowVal = dims[dim](row); if (!activeSet.includes(rowVal)) return false; }
-    }
-    return true;
+const DIM_KEYS = Object.keys(dims);
+
+function buildRowDimsCache() {
+    ROW_DIMS_CACHE = RAW_EXCEL_ROWS.map(row => {
+        const dateObj = parseExcelDate(getCol(row, COL_FECHA));
+        const almRaw = getCol(row, COL_ALMACEN);
+        const alm = almRaw ? String(almRaw).trim().toUpperCase() : null;
+        const codRaw = getCol(row, COL_CODIGO);
+        const codigo = codRaw ? String(codRaw).trim() : null;
+        const movRaw = getCol(row, COL_MOV);
+        const docNumRaw = getCol(row, COL_DOC_NUM);
+        const docTipoRaw = getCol(row, COL_DOC_TIPO);
+        const cecoRaw = getCol(row, COL_CECO);
+        const natRaw = getCol(row, COL_NAT);
+        const compRaw = getCol(row, COL_COMP);
+        return {
+            anio: dateObj ? String(dateObj.getFullYear()) : null,
+            mes: dateObj ? String(dateObj.getMonth() + 1).padStart(2, '0') : null,
+            parque: alm ? alm.substring(0, 3) : null,
+            almacen: alm,
+            tipomov: movRaw ? String(movRaw).trim().toUpperCase() : null,
+            familia: codigo ? codigo.substring(0, 3).toUpperCase() : null,
+            numdoc: docNumRaw ? String(docNumRaw).trim().toUpperCase() : null,
+            tipodoc: docTipoRaw ? String(docTipoRaw).trim().toUpperCase() : null,
+            ceco: cecoRaw ? String(cecoRaw).trim().toUpperCase() : null,
+            nat: natRaw ? String(natRaw).trim().toUpperCase() : null,
+            comp: compRaw ? String(compRaw).trim().toUpperCase() : null,
+            codigo: codigo,
+            cantidad: parseFloat(getCol(row, COL_CANT)) || 0
+        };
+    });
 }
 
 function populateDropdowns() {
-  const sets = {}; Object.keys(dims).forEach(k => sets[k] = new Set());
-  RAW_EXCEL_ROWS.forEach(row => { Object.keys(dims).forEach(k => { const v = dims[k](row); if (v) sets[k].add(v); }); });
+  buildRowDimsCache();
+  const sets = {}; DIM_KEYS.forEach(k => sets[k] = new Set());
+  for (let i = 0; i < ROW_DIMS_CACHE.length; i++) {
+      const c = ROW_DIMS_CACHE[i];
+      for (let j = 0; j < DIM_KEYS.length; j++) {
+          const k = DIM_KEYS[j];
+          if (c[k]) sets[k].add(c[k]);
+      }
+  }
   const buildList = (groupId, listId, setValues, reverseSort = false) => {
     let arr = Array.from(setValues).sort(); if(reverseSort) arr = arr.reverse();
     document.getElementById(listId).innerHTML = arr.map(v => {
       let label = v; if(groupId === 'flt-mes') label = MESES_MAP[v] || v; 
-      return `<label class="dropdown-item"><input type="checkbox" value="${v}" onchange="updateDropdownBtnText('${groupId}', '${listId}')"><span>${label}</span></label>`;
+      return `<label class="dropdown-item"><input type="checkbox" value="${escapeHtmlAttr(v)}" onchange="updateDropdownBtnText('${groupId}', '${listId}')"><span>${label}</span></label>`;
     }).join('');
   };
   buildList('flt-anio', 'list-flt-anio', sets.anio, true); buildList('flt-mes', 'list-flt-mes', sets.mes); 
@@ -2237,22 +2452,70 @@ function populateDropdowns() {
 }
 
 function applyGlobalFilters() {
-  const activeFilters = {
-    anio: getSelectedCheckboxes('list-flt-anio'), mes: getSelectedCheckboxes('list-flt-mes'),
-    parque: getSelectedCheckboxes('list-flt-parque'), almacen: getSelectedCheckboxes('list-flt-almacen'),
-    tipomov: getSelectedCheckboxes('list-flt-tipomov'), familia: getSelectedCheckboxes('list-flt-familia'),
-    numdoc: getSelectedCheckboxes('list-flt-numdoc'), tipodoc: getSelectedCheckboxes('list-flt-tipodoc'),
-    ceco: getSelectedCheckboxes('list-flt-ceco'), nat: getSelectedCheckboxes('list-flt-nat'), comp: getSelectedCheckboxes('list-flt-comp')
-  };
+  if (ROW_DIMS_CACHE.length !== RAW_EXCEL_ROWS.length) buildRowDimsCache();
 
-  Object.keys(dims).forEach(dimKey => {
-      const validValues = new Set();
-      RAW_EXCEL_ROWS.forEach(row => { if (rowPassesFilters(row, activeFilters, dimKey)) { const v = dims[dimKey](row); if (v) validValues.add(v); } });
+  const activeSets = {};
+  const activeDimKeys = [];
+  const validValues = {};
+
+  DIM_KEYS.forEach(k => {
+      const selected = getSelectedCheckboxes(`list-flt-${k}`);
+      const set = new Set(selected);
+      activeSets[k] = set;
+      if (set.size > 0) activeDimKeys.push(k);
+      validValues[k] = new Set();
+  });
+
+  const hasFam = activeSets.familia.size > 0;
+  const hasPar = activeSets.parque.size > 0;
+  const hasAlm = activeSets.almacen.size > 0;
+  const hasCeco = activeSets.ceco.size > 0;
+
+  const realStockMap = new Map();
+  const filteredRows = [];
+
+  for (let i = 0; i < RAW_EXCEL_ROWS.length; i++) {
+      const c = ROW_DIMS_CACHE[i];
+
+      // Stock estructural (ignora filtros temporales y tipo de movimiento)
+      if (c.codigo &&
+          (!hasFam || activeSets.familia.has(c.familia)) &&
+          (!hasPar || activeSets.parque.has(c.parque)) &&
+          (!hasAlm || activeSets.almacen.has(c.almacen)) &&
+          (!hasCeco || activeSets.ceco.has(c.ceco))) {
+          realStockMap.set(c.codigo, (realStockMap.get(c.codigo) || 0) + c.cantidad);
+      }
+
+      // Faceted search + filtrado general en una sola pasada O(N)
+      let failCount = 0;
+      let failedDim = null;
+      for (let j = 0; j < activeDimKeys.length; j++) {
+          const dk = activeDimKeys[j];
+          if (!activeSets[dk].has(c[dk])) {
+              failCount++;
+              failedDim = dk;
+              if (failCount > 1) break;
+          }
+      }
+
+      if (failCount === 0) {
+          filteredRows.push(RAW_EXCEL_ROWS[i]);
+          for (let j = 0; j < DIM_KEYS.length; j++) {
+              const dk = DIM_KEYS[j];
+              if (c[dk]) validValues[dk].add(c[dk]);
+          }
+      } else if (failCount === 1) {
+          if (c[failedDim]) validValues[failedDim].add(c[failedDim]);
+      }
+  }
+
+  DIM_KEYS.forEach(dimKey => {
+      const validSet = validValues[dimKey];
       const items = document.querySelectorAll(`#list-flt-${dimKey} .dropdown-item`);
       const searchInput = document.querySelector(`#dropdown-${dimKey} .dropdown-search input`).value.toLowerCase();
       items.forEach(item => {
           const checkbox = item.querySelector('input'); const val = checkbox.value;
-          const isHiddenByFaceted = !validValues.has(val) && !checkbox.checked;
+          const isHiddenByFaceted = !validSet.has(val) && !checkbox.checked;
           if (isHiddenByFaceted) { item.classList.add('hidden-by-faceted'); item.style.display = 'none'; } 
           else {
               item.classList.remove('hidden-by-faceted');
@@ -2262,23 +2525,6 @@ function applyGlobalFilters() {
       });
   });
 
-  const realStockMap = new Map();
-  const filteredRows = [];
-
-  RAW_EXCEL_ROWS.forEach(row => {
-    let passesStock = true;
-    if(activeFilters.familia.length > 0 && !activeFilters.familia.includes(dims.familia(row))) passesStock = false;
-    if(activeFilters.parque.length > 0 && !activeFilters.parque.includes(dims.parque(row))) passesStock = false;
-    if(activeFilters.almacen.length > 0 && !activeFilters.almacen.includes(dims.almacen(row))) passesStock = false;
-    if(activeFilters.ceco.length > 0 && !activeFilters.ceco.includes(dims.ceco(row))) passesStock = false;
-
-    if (passesStock) {
-        const codigoRaw = getCol(row, COL_CODIGO);
-        if (codigoRaw) { const codigo = String(codigoRaw).trim(); const cantidad = parseFloat(getCol(row, COL_CANT)) || 0; realStockMap.set(codigo, (realStockMap.get(codigo) || 0) + cantidad); }
-    }
-    if (rowPassesFilters(row, activeFilters)) filteredRows.push(row);
-  });
-
   CURRENT_FILTERED_ROWS = filteredRows; 
   const processed = processData(filteredRows, realStockMap);
   updateDashboardKPIs(processed);
@@ -2286,6 +2532,20 @@ function applyGlobalFilters() {
 
 function buildGlobalMetadata() {
   GLOBAL_METADATA.clear();
+  COMPANY_INDEX.ADMIN.codes.clear(); COMPANY_INDEX.ADMIN.families.clear();
+  COMPANY_INDEX.INMOB.codes.clear(); COMPANY_INDEX.INMOB.families.clear();
+
+  const indexCompanyRows = (rows, empKey) => {
+      rows.forEach(row => {
+          const codigoRaw = getCol(row, COL_CODIGO);
+          if (!codigoRaw) return;
+          const codigo = String(codigoRaw).trim();
+          COMPANY_INDEX[empKey].codes.add(codigo);
+          if (codigo.length >= 3) COMPANY_INDEX[empKey].families.add(codigo.substring(0, 3).toUpperCase());
+      });
+  };
+  indexCompanyRows(RAW_EXCEL_ADMIN, 'ADMIN');
+  indexCompanyRows(RAW_EXCEL_INMOB, 'INMOB');
   
   const allRows = [...RAW_EXCEL_ADMIN, ...RAW_EXCEL_INMOB];
   
@@ -2300,7 +2560,7 @@ function buildGlobalMetadata() {
         currentDesc = String(itemDescRaw).trim();
     } else if (descRaw && String(descRaw).trim() !== "") {
         currentDesc = String(descRaw).trim();
-        const regex = new RegExp(`^${codigo}[\\s\\|\\-\\.\\:]*`, 'i');
+        const regex = new RegExp(`^${escapeRegExp(codigo)}[\\s\\|\\-\\.\\:]*`, 'i');
         currentDesc = currentDesc.replace(regex, '').trim();
     }
     
@@ -2338,9 +2598,12 @@ function processData(jsonData, realStockMap) {
     const cantidad = parseFloat(getCol(row, COL_CANT)) || 0;
     const docTipo = String(getCol(row, COL_DOC_TIPO) || '').trim().toUpperCase();
 
+    const esCompra = isCompraRow(row);
+    const esSalida = !esCompra && isSalidaRow(row);
+
     if (dateObj) {
       if (!minDate || dateObj < minDate) minDate = dateObj; if (!maxDate || dateObj > maxDate) maxDate = dateObj;
-      if (tipoMov === 'VENTA' || tipoMov.includes('NEGATIVO') || tipoMov === 'CONSUMO') {
+      if (esSalida) {
           timelineEvents.push({ date: dateObj, doc: String(getCol(row, COL_DOC_NUM) || `ROW_${index}`).trim() });
       }
     }
@@ -2351,18 +2614,20 @@ function processData(jsonData, realStockMap) {
     }
     const prod = productsMap.get(codigo);
 
-    if (tipoMov.includes('COMPRA') || docTipo.includes('RECEPCI')) {
+    if (esCompra) {
         prod.total_comprado += cantidad;
         const comp = String(getCol(row, COL_COMP) || '').trim().toUpperCase();
         if (isValidProveedor(comp)) prod.proveedores.add(comp);
     }
-    else if (tipoMov === 'VENTA' || tipoMov.includes('NEGATIVO') || tipoMov === 'CONSUMO') {
+    else if (esSalida) {
       prod.consumos_negativos += Math.abs(cantidad);
       if (dateObj && (!prod.ultimo_consumo_fecha || dateObj > prod.ultimo_consumo_fecha)) prod.ultimo_consumo_fecha = dateObj;
     }
   });
 
   Object.keys(PENDING_ORDERS).forEach(codigo => {
+      const scopedOrders = getPendingOrdersForCode(codigo);
+      if (scopedOrders.length === 0) return;
       if (!productsMap.has(codigo)) {
           const meta = GLOBAL_METADATA.get(codigo) || { descripcion: `Art. ${codigo}`, precio: 0 };
           productsMap.set(codigo, { 
@@ -2410,10 +2675,8 @@ function processData(jsonData, realStockMap) {
   productsMap.forEach(p => {
     p.stock_actual = realStockMap.has(p.codigo) ? realStockMap.get(p.codigo) : 0;
     
-    let isPendingOC = false;
-    if (PENDING_ORDERS[p.codigo]) {
-        PENDING_ORDERS[p.codigo].forEach(o => { if (o.pendiente > 0) isPendingOC = true; });
-    }
+    const scopedOrders = getPendingOrdersForCode(p.codigo);
+    let isPendingOC = scopedOrders.length > 0;
 
     const isStockZero = Math.abs(p.stock_actual) < 0.0001; 
     const isConsumoZero = Math.abs(p.consumos_negativos) < 0.0001;
@@ -2429,11 +2692,9 @@ function processData(jsonData, realStockMap) {
     
     let familiaCode = p.codigo.substring(0,3).toUpperCase();
     let provs = Array.from(p.proveedores);
-    if (PENDING_ORDERS[p.codigo]) {
-        PENDING_ORDERS[p.codigo].forEach(o => {
-            if(o.empresa && isValidProveedor(o.empresa)) provs.push(o.empresa.toUpperCase().trim());
-        });
-    }
+    scopedOrders.forEach(o => {
+        if(o.empresa && isValidProveedor(o.empresa)) provs.push(o.empresa.toUpperCase().trim());
+    });
     let uniqueProvs = [...new Set(provs)].sort();
 
     finalData.push({
@@ -2465,31 +2726,36 @@ function processData(jsonData, realStockMap) {
 /* =====================================================================
    5. RENDERIZADO DE GRÁFICOS Y TABLA PRINCIPAL
 ===================================================================== */
-function renderPieChart(canvasId, labels, data, colors, hideLegend = false) {
+function renderPieChart(canvasId, labels, data, colors, hideLegend = false, tooltipLabels = null) {
   if(chartInstances[canvasId]) chartInstances[canvasId].destroy(); const ctx = document.getElementById(canvasId).getContext('2d');
   
   chartInstances[canvasId] = new Chart(ctx, {
-    type: 'pie', data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 1.5, borderColor: getCssVar('--card-bg', '#121E18') }] },
+    type: 'pie', data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 1.5, borderColor: getCssVar('--card-bg', '#0D1324') }] },
     options: {
       responsive: true, maintainAspectRatio: false,
       onClick: (e, elements, chart) => { 
           if (elements.length > 0) { 
-              const match = chart.data.labels[elements[0].index].match(/^\[(.*?)\]/); 
+              const match = String(chart.data.labels[elements[0].index] || '').match(/^\[(.*?)\]/); 
               if (match) showProductModal(match[1]); 
           } 
       },
       onHover: (e, elements) => { e.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
       plugins: { 
-          legend: { display: !hideLegend, position: 'right', labels: { color: getCssVar('--text-main', '#E5DECE'), font: {size: 11}, boxWidth: 10, padding: 10 } }, 
+          legend: { display: !hideLegend, position: 'right', labels: { color: getCssVar('--text-main', '#E6EDF7'), font: {size: 11}, boxWidth: 10, padding: 10 } }, 
           tooltip: { 
-              backgroundColor: getCssVar('--card-bg', '#121E18'), borderColor: getCssVar('--accent-gold', '#B39266'), borderWidth: 1, titleColor: getCssVar('--text-main', '#E5DECE'), bodyColor: getCssVar('--text-main', '#E5DECE'), padding: 12, cornerRadius: 8, 
+              backgroundColor: getCssVar('--card-bg', '#0D1324'), borderColor: getCssVar('--accent-gold', '#22D3EE'), borderWidth: 1, titleColor: getCssVar('--text-main', '#E6EDF7'), bodyColor: getCssVar('--text-main', '#E6EDF7'), padding: 12, cornerRadius: 8, 
               callbacks: { 
                   title: function() { return ''; }, 
                   label: function(ctx) { 
-                      const p = PROCESSED_DATA[ctx.dataIndex]; 
-                      const descCompleta = p ? p.descripcion : ctx.label;
-                      let valStr = ' ' + fmt(ctx.raw) + ' un.';
-                      if (canvasId === 'chart-val' || canvasId === 'chart-abc') valStr = ' $' + fmt(ctx.raw);
+                      let descCompleta = (tooltipLabels && tooltipLabels[ctx.dataIndex]) ? tooltipLabels[ctx.dataIndex] : ctx.label;
+                      if (!tooltipLabels) {
+                          const match = String(ctx.label || '').match(/^\[(.*?)\]/);
+                          if (match && GLOBAL_METADATA.has(match[1])) {
+                              descCompleta = `[${match[1]}] ${GLOBAL_METADATA.get(match[1]).descripcion}`;
+                          }
+                      }
+                      const isCurrency = canvasId === 'chart-val' || canvasId === 'chart-abc';
+                      const valStr = isCurrency ? ('$' + fmt(ctx.raw)) : (fmt(ctx.raw) + ' un.');
                       return `${descCompleta}: ${valStr}`; 
                   } 
               } 
@@ -2514,7 +2780,7 @@ function renderBarChart(canvasId, labels, data1, label1, color1, data2, label2, 
       onHover: (e, elements) => { e.native.target.style.cursor = elements.length ? 'pointer' : 'default'; },
       plugins: { legend: { position: 'top', labels: { color: getCssVar('--text-main'), font: {size: 11}, boxWidth: 10 } }, tooltip: { backgroundColor: getCssVar('--card-bg'), borderColor: getCssVar('--accent-gold'), borderWidth: 1, titleColor: getCssVar('--text-main'), bodyColor: getCssVar('--text-main'), padding: 12, cornerRadius: 8 } },
       scales: { 
-          x: { title: { display: false }, grid: { color: 'rgba(179,146,102,0.08)', drawBorder: false }, ticks: { font: {size: 10}, color: getCssVar('--text-muted') } }, 
+          x: { title: { display: false }, grid: { color: getCssVar('--glass-border', 'rgba(148,163,184,0.14)'), drawBorder: false }, ticks: { font: {size: 10}, color: getCssVar('--text-muted') } }, 
           y: { title: { display: false }, grid: { display: false }, ticks: { color: getCssVar('--text-main'), font: {size: 11, weight: '600'} } } 
       }
     }
@@ -2524,7 +2790,7 @@ function renderBarChart(canvasId, labels, data1, label1, color1, data2, label2, 
 function renderLineChart(canvasId, labels, data, labelName, color, rawLabels) {
   if(chartInstances[canvasId]) chartInstances[canvasId].destroy(); const ctx = document.getElementById(canvasId).getContext('2d');
   chartInstances[canvasId] = new Chart(ctx, {
-    type: 'line', data: { labels: labels, datasets: [{ label: labelName, data: data, borderColor: color, backgroundColor: getCssVar('--accent-glow', 'rgba(179,146,102,0.2)'), borderWidth: 2.5, fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 6 }] },
+    type: 'line', data: { labels: labels, datasets: [{ label: labelName, data: data, borderColor: color, backgroundColor: getCssVar('--accent-glow', 'rgba(34,211,238,0.22)'), borderWidth: 2.5, fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 6 }] },
     options: { 
       responsive: true, maintainAspectRatio: false, 
       onClick: (e, elements, chart) => {
@@ -2534,7 +2800,7 @@ function renderLineChart(canvasId, labels, data, labelName, color, rawLabels) {
       plugins: { legend: { display: false }, tooltip: { backgroundColor: getCssVar('--card-bg'), borderColor: getCssVar('--accent-gold'), borderWidth: 1, titleColor: getCssVar('--text-main'), bodyColor: getCssVar('--text-main'), padding: 12, cornerRadius: 8, callbacks: { label: function(ctx) { return ' ' + fmt(ctx.raw) + ' transacciones'; } } } }, 
       scales: { 
           x: { title: { display: false }, grid: { display: false }, ticks: { color: getCssVar('--text-muted'), font: {size: 11} } }, 
-          y: { title: { display: false }, grid: { color: 'rgba(179,146,102,0.08)' }, ticks: { color: getCssVar('--text-muted'), font: {size: 11} } } 
+          y: { title: { display: false }, grid: { color: getCssVar('--glass-border', 'rgba(148,163,184,0.14)') }, ticks: { color: getCssVar('--text-muted'), font: {size: 11} } } 
       } 
     }
   });
@@ -2574,7 +2840,7 @@ function renderParetoChart(canvasId, labels, barData, lineData, barColor, lineCo
             },
             scales: {
                 x: { ticks: { display: false }, grid: { display: false } },
-                y: { type: 'linear', display: true, position: 'left', grid: { color: 'rgba(179,146,102,0.08)' }, ticks: { color: getCssVar('--text-muted'), font:{size:9}, callback: function(val) { return '$' + fmt(val/1000000) + 'M'; } } },
+                y: { type: 'linear', display: true, position: 'left', grid: { color: getCssVar('--glass-border', 'rgba(148,163,184,0.14)') }, ticks: { color: getCssVar('--text-muted'), font:{size:9}, callback: function(val) { return '$' + fmt(val/1000000) + 'M'; } } },
                 y1: { type: 'linear', display: true, position: 'right', grid: { display: false }, min: 0, max: 100, ticks: { color: lineColor, font:{size:9}, callback: function(val) { return val + '%'; } } }
             }
         }
@@ -2649,7 +2915,7 @@ function updateDashboardKPIs(processedResult) {
 
   document.getElementById('welcome-message').classList.add('hidden'); document.getElementById('main-content').classList.remove('hidden'); document.getElementById('header-sub-row').classList.remove('hidden'); updateSettingsUI();
 
-  renderPieChart('chart-abc', ['Clase A', 'Clase B', 'Clase C'], [valA, valB, valC], [getCssVar('--sys-green'), getCssVar('--sys-yellow'), getCssVar('--text-muted')], false);
+  renderPieChart('chart-abc', ['Clase A', 'Clase B', 'Clase C'], [valA, valB, valC], [getCssVar('--sys-green'), getCssVar('--sys-yellow'), getCssVar('--text-muted')], false, ['Clase A (Alto impacto)', 'Clase B (Impacto medio)', 'Clase C (Bajo impacto)']);
 
   const paretoData = [...PROCESSED_DATA].sort((a,b) => (b.consumos_negativos * b.precio_unitario) - (a.consumos_negativos * a.precio_unitario)).slice(0, 50).filter(p => p.consumos_negativos > 0);
   const paretoLabels = paretoData.map(p => `[${p.codigo}] ${truncateString(p.descripcion, 20)}`);
@@ -2658,8 +2924,8 @@ function updateDashboardKPIs(processedResult) {
   let acc = 0; const paretoLine = paretoBars.map(v => { acc += v; return (acc/paretoTotal)*100; });
   renderParetoChart('chart-pareto', paretoLabels, paretoBars, paretoLine, getCssVar('--text-muted'), getCssVar('--accent-gold'));
 
-  const topQty = [...PROCESSED_DATA].sort((a,b) => b.consumos_negativos - a.consumos_negativos).slice(0, 10); renderPieChart('chart-qty', topQty.map(p => `[${p.codigo}] ${truncateString(p.descripcion, 30)}`), topQty.map(p => p.consumos_negativos), PIE_COLORS);
-  const topCost = [...PROCESSED_DATA].sort((a,b) => (b.consumos_negativos * b.precio_unitario) - (a.consumos_negativos * a.precio_unitario)).slice(0, 10); renderPieChart('chart-val', topCost.map(p => `[${p.codigo}] ${truncateString(p.descripcion, 30)}`), topCost.map(p => p.consumos_negativos * p.precio_unitario), PIE_COLORS);
+  const topQty = [...PROCESSED_DATA].sort((a,b) => b.consumos_negativos - a.consumos_negativos).slice(0, 10); renderPieChart('chart-qty', topQty.map(p => `[${p.codigo}] ${truncateString(p.descripcion, 30)}`), topQty.map(p => p.consumos_negativos), PIE_COLORS, false, topQty.map(p => `[${p.codigo}] ${p.descripcion}`));
+  const topCost = [...PROCESSED_DATA].sort((a,b) => (b.consumos_negativos * b.precio_unitario) - (a.consumos_negativos * a.precio_unitario)).slice(0, 10); renderPieChart('chart-val', topCost.map(p => `[${p.codigo}] ${truncateString(p.descripcion, 30)}`), topCost.map(p => p.consumos_negativos * p.precio_unitario), PIE_COLORS, false, topCost.map(p => `[${p.codigo}] ${p.descripcion}`));
   const topVs = [...PROCESSED_DATA].sort((a,b) => (b.total_comprado + b.consumos_negativos) - (a.total_comprado + a.consumos_negativos)).slice(0, 10); renderBarChart('chart-flow', topVs.map(p => truncateString(`[${p.codigo}] ${p.descripcion}`, 25)), topVs.map(p => p.total_comprado), 'Comprado', getCssVar('--text-muted'), topVs.map(p => p.consumos_negativos), 'Salidas', getCssVar('--accent-gold'));
   
   const tlLabelsRaw = Array.from(timelineMap.keys()).sort(); 
@@ -2673,10 +2939,7 @@ function updateDashboardKPIs(processedResult) {
   
   const buyersMap = new Map();
   CURRENT_FILTERED_ROWS.forEach(row => {
-      const tipoMov = String(getCol(row, COL_MOV) || '').trim().toUpperCase();
-      const naturaleza = String(getCol(row, COL_NAT) || '').trim().toUpperCase();
-
-      if (tipoMov === 'VENTA' || tipoMov.includes('NEGATIVO') || tipoMov === 'CONSUMO' || naturaleza === 'CONSUMO') {
+      if (!isCompraRow(row) && isSalidaRow(row)) {
           let buyer = String(getCol(row, COL_COMP) || 'SIN ESPECIFICAR').trim().toUpperCase();
           if (!buyer) buyer = 'SIN ESPECIFICAR';
 
@@ -2701,7 +2964,7 @@ function updateDashboardKPIs(processedResult) {
           tbody.innerHTML = topBuyers.map((b, i) => `
               <tr>
                   <td style="padding: 8px 10px; font-weight: 700;">
-                      ${i + 1}. <span class="clickable-desc" data-buyer="${b.name}" onclick="openBuyerDetailsModal(this.dataset.buyer)" title="Ver detalle de consumos de ${b.name}">${b.name}</span>
+                      ${i + 1}. <span class="clickable-desc" data-buyer="${escapeHtmlAttr(b.name)}" onclick="openBuyerDetailsModal(this.dataset.buyer)" title="Ver detalle de consumos de ${escapeHtmlAttr(b.name)}">${b.name}</span>
                   </td>
                   <td style="padding: 8px 10px; text-align: center; font-family: var(--font-num); font-size: 12px;">${fmt(b.cantidad)}</td>
                   <td style="padding: 8px 10px; text-align: right; color: var(--sys-red); font-weight: 700; font-family: var(--font-num); font-size: 12px;">${fmtCLPFull(b.valor)}</td>
@@ -2721,10 +2984,7 @@ function openBuyerDetailsModal(buyerName) {
     const buyerConsumptions = new Map();
     
     CURRENT_FILTERED_ROWS.forEach(row => {
-        const tipoMov = String(getCol(row, COL_MOV) || '').trim().toUpperCase();
-        const naturaleza = String(getCol(row, COL_NAT) || '').trim().toUpperCase();
-        
-        if (tipoMov === 'VENTA' || tipoMov.includes('NEGATIVO') || tipoMov === 'CONSUMO' || naturaleza === 'CONSUMO') {
+        if (!isCompraRow(row) && isSalidaRow(row)) {
             let rowBuyer = String(getCol(row, COL_COMP) || 'SIN ESPECIFICAR').trim().toUpperCase();
             if (!rowBuyer) rowBuyer = 'SIN ESPECIFICAR';
             
@@ -2781,11 +3041,9 @@ function openTimelineModal(key, displayLabel) {
     let consumptions = [];
     CURRENT_FILTERED_ROWS.forEach(row => {
         const dateObj = parseExcelDate(getCol(row, COL_FECHA));
-        const tipoMov = String(getCol(row, COL_MOV) || '').trim().toUpperCase();
-        const naturaleza = String(getCol(row, COL_NAT) || '').trim().toUpperCase();
         const qty = parseFloat(getCol(row, COL_CANT)) || 0;
         
-        if (dateObj && (tipoMov === 'VENTA' || tipoMov.includes('NEGATIVO') || tipoMov === 'CONSUMO' || naturaleza === 'CONSUMO')) {
+        if (dateObj && !isCompraRow(row) && isSalidaRow(row)) {
             let rKey = "";
             if (key.length === 10) rKey = `${dateObj.getFullYear()}-${String(dateObj.getMonth()+1).padStart(2,'0')}-${String(dateObj.getDate()).padStart(2,'0')}`;
             else if (key.length === 7) rKey = `${dateObj.getFullYear()}-${String(dateObj.getMonth()+1).padStart(2,'0')}`;
@@ -2836,7 +3094,7 @@ function openTimelineModal(key, displayLabel) {
 }
 
 function openInTransitDetails(codigo) {
-    const orders = PENDING_ORDERS[codigo] || [];
+    const orders = getPendingOrdersForCode(codigo);
     if(orders.length === 0) return;
 
     document.getElementById('rm-title').textContent = `En Tránsito: ${codigo}`;
@@ -3014,6 +3272,7 @@ function sortTableData(data) {
 }
 
 function renderTable() {
+  updateListadoSortUI();
   const data = sortTableData(getLocalFiltered());
   const tbody = document.getElementById('tbody'); const empty = document.getElementById('empty');
   document.getElementById('table-info-txt').textContent = `Mostrando ${data.length} de ${PROCESSED_DATA.length} productos procesados`;
@@ -3028,7 +3287,7 @@ function renderTable() {
     return `<tr class="${rowCls}">
       <td style="text-align:center;"><span class="pill-abc pill-${p.abc.toLowerCase()}">${p.abc}</span></td>
       <td><span class="code-badge"><span class="code-dot"></span>${p.codigo}</span></td>
-      <td class="clickable-desc" title="Haz clic para ver detalles de: ${p.descripcion}" onclick="showProductModal('${p.codigo}')">${p.descripcion}</td>
+      <td class="clickable-desc" title="Haz clic para ver detalles de: ${escapeHtmlAttr(p.descripcion)}" onclick="showProductModal('${escapeJsStr(p.codigo)}')">${p.descripcion}</td>
       <td class="num" style="text-align:center;font-weight:700;">${fmt(p.stock_actual)}</td>
       <td class="num" style="text-align:center;font-weight:600;">${fmt(Math.round(p.consumos_negativos))}</td>
       <td style="font-size:11px;color:var(--text-muted);">${p.ultimo_consumo}</td>
@@ -3049,8 +3308,21 @@ function setLocalFilter(f, el) {
     if(el) el.classList.add('active'); 
     renderTable(); 
 }
-function sortByCol(col) { if (sortCol === col) sortAsc = !sortAsc; else { sortCol = col; sortAsc = true; } document.querySelectorAll('th').forEach(th => th.classList.remove('sorted')); renderTable(); }
-function sortBy(col) { sortCol = col; sortAsc = false; renderTable(); }
+function updateListadoSortUI() {
+  const ths = document.querySelectorAll('#listado-thead-row th[data-col]');
+  ths.forEach(th => {
+    const isCurrent = th.dataset.col === sortCol;
+    th.classList.toggle('sorted', isCurrent);
+    const icon = th.querySelector('.sort-icon');
+    if (icon) icon.textContent = isCurrent ? (sortAsc ? '↑' : '↓') : '↕';
+  });
+  const sel = document.getElementById('sort-select');
+  if (sel && Array.from(sel.options).some(o => o.value === sortCol)) {
+    sel.value = sortCol;
+  }
+}
+function sortByCol(col) { if (sortCol === col) sortAsc = !sortAsc; else { sortCol = col; sortAsc = true; } updateListadoSortUI(); renderTable(); }
+function sortBy(col) { sortCol = col; sortAsc = false; updateListadoSortUI(); renderTable(); }
 
 function exportToExcelListado() {
     const data = sortTableData(getLocalFiltered());
@@ -3128,16 +3400,17 @@ function updateComparador() {
     
     const dataToCompare = PROCESSED_DATA.filter(p => SELECTED_COMPARADOR.includes(p.codigo));
     const labels = dataToCompare.map(p => truncateString(`[${p.codigo}] ${p.descripcion}`, 35));
+    const fullLabels = dataToCompare.map(p => `[${p.codigo}] ${p.descripcion}`);
     const dataStock = dataToCompare.map(p => p.stock_actual); const dataSalidas = dataToCompare.map(p => p.consumos_negativos); const dataCompras = dataToCompare.map(p => p.total_comprado);
     
-    renderPieChart('comp-stock', labels, dataStock, PIE_COLORS, false); renderPieChart('comp-salidas', labels, dataSalidas, PIE_COLORS, false); renderPieChart('comp-compras', labels, dataCompras, PIE_COLORS, false);
+    renderPieChart('comp-stock', labels, dataStock, PIE_COLORS, false, fullLabels); renderPieChart('comp-salidas', labels, dataSalidas, PIE_COLORS, false, fullLabels); renderPieChart('comp-compras', labels, dataCompras, PIE_COLORS, false, fullLabels);
     
     const tbody = document.getElementById('tbody-comparador');
     tbody.innerHTML = dataToCompare.map((p, i) => {
         const colorMarker = `<span class="code-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:${PIE_COLORS[i % PIE_COLORS.length]}"></span>`;
         return `<tr>
             <td><span class="code-badge">${colorMarker}${p.codigo}</span></td>
-            <td class="clickable-desc" title="${p.descripcion}" onclick="showProductModal('${p.codigo}')">${p.descripcion}</td>
+            <td class="clickable-desc" title="${escapeHtmlAttr(p.descripcion)}" onclick="showProductModal('${escapeJsStr(p.codigo)}')">${p.descripcion}</td>
             <td class="num" style="text-align:center;">${fmt(p.stock_actual)}</td>
             <td class="num" style="text-align:center;">${fmt(p.total_comprado)}</td>
             <td class="num" style="text-align:center; color: var(--accent-gold); font-weight:700;">${fmt(p.consumos_negativos)}</td>
@@ -3171,16 +3444,14 @@ function updateProveedorDropdown() {
     const proveedores = new Set();
     
     RAW_EXCEL_ROWS.forEach(row => {
-        const tipoMov = String(getCol(row, COL_MOV) || '').toUpperCase();
-        const docTipo = String(getCol(row, COL_DOC_TIPO) || '').toUpperCase();
-        if (tipoMov.includes('COMPRA') || docTipo.includes('RECEPCIÓN') || docTipo.includes('RECEPCION')) {
+        if (isCompraRow(row)) {
             const comp = String(getCol(row, COL_COMP) || '').trim().toUpperCase();
             if (isValidProveedor(comp)) proveedores.add(comp);
         }
     });
 
-    Object.values(PENDING_ORDERS).forEach(orders => {
-        orders.forEach(o => {
+    Object.keys(PENDING_ORDERS).forEach(code => {
+        getPendingOrdersForCode(code).forEach(o => {
             if (o.empresa && isValidProveedor(o.empresa)) proveedores.add(o.empresa.toUpperCase().trim());
         });
     });
@@ -3255,10 +3526,10 @@ function extractPlannerDataFromGlobal() {
         if(plWh !== 'TODAS' && almacen !== plWh) return;
 
         const qty = parseFloat(getCol(row, COL_CANT)) || 0;
-        const naturaleza = String(getCol(row, COL_NAT) || '').toUpperCase();
-        const tipoMov = String(getCol(row, COL_MOV) || '').toUpperCase();
         const tipoDoc = String(getCol(row, COL_DOC_TIPO) || '').toUpperCase().trim();
         const dateRaw = parseExcelDate(getCol(row, COL_FECHA));
+        const esCompra = isCompraRow(row);
+        const esSalida = !esCompra && isSalidaRow(row);
 
         let desc = GLOBAL_METADATA.has(code) ? GLOBAL_METADATA.get(code).descripcion : `Art. ${code}`;
         const key = code; 
@@ -3270,7 +3541,7 @@ function extractPlannerDataFromGlobal() {
         
         map[key].stock += qty;
 
-        if (tipoMov.includes('COMPRA') || tipoDoc.includes('RECEPCIÓN') || tipoDoc.includes('RECEPCION')) {
+        if (esCompra) {
             const comp = String(getCol(row, COL_COMP) || '').trim().toUpperCase();
             if (isValidProveedor(comp)) map[key].proveedoresHist.add(comp);
         }
@@ -3279,7 +3550,7 @@ function extractPlannerDataFromGlobal() {
             if (dateRaw) map[key].receiptDates.push(dateRaw);
         }
 
-        if ((naturaleza === 'CONSUMO' || tipoMov === 'VENTA' || tipoMov.includes('NEGATIVO') || tipoMov === 'CONSUMO') && dateRaw) {
+        if (esSalida && dateRaw) {
             const rowMonth = `${dateRaw.getFullYear()}-${String(dateRaw.getMonth()+1).padStart(2,'0')}`;
             if (map[key].monthlyConsumptions[rowMonth] !== undefined) {
                 map[key].monthlyConsumptions[rowMonth] += Math.abs(qty);
@@ -3288,9 +3559,10 @@ function extractPlannerDataFromGlobal() {
     });
 
     Object.keys(PENDING_ORDERS).forEach(code => {
+        const scopedOrders = getPendingOrdersForCode(code);
+        if (scopedOrders.length === 0) return;
         if (!map[code]) {
-            let pBodega = 'BOD-GENERAL';
-            if (PENDING_ORDERS[code].length > 0) pBodega = PENDING_ORDERS[code][0].bodega;
+            let pBodega = scopedOrders[0].bodega || 'BOD-GENERAL';
             
             if(plParque !== 'TODOS' && !pBodega.startsWith(plParque)) return;
             if(plWh !== 'TODAS' && pBodega !== plWh) return;
@@ -3313,12 +3585,26 @@ function extractPlannerDataFromGlobal() {
     processAndRenderPlanner();
 }
 
+let plSortCol = 'code';
+let plSortAsc = true;
+
+function sortPlannerBy(col) {
+    if (plSortCol === col) {
+        plSortAsc = !plSortAsc;
+    } else {
+        plSortCol = col;
+        plSortAsc = true; // Orden inicial: menor a mayor (0-9 / A-Z)
+    }
+    processAndRenderPlanner();
+}
+
 function getPlannerEvaluatedData() {
     const sb = document.getElementById('pl-search-bar');
     const query = sb ? sb.value.toLowerCase() : ''; 
     
     const selectedStock = document.getElementById('pl-stock-filter') ? document.getElementById('pl-stock-filter').value : 'TODOS'; 
     const selectedStatus = document.getElementById('pl-status-filter') ? document.getElementById('pl-status-filter').value : 'TODOS';
+    const selectedSugerido = document.getElementById('pl-sugerido-filter') ? document.getElementById('pl-sugerido-filter').value : 'TODOS';
     const suggestMonths = parseInt(document.getElementById('pl-suggest-months') ? document.getElementById('pl-suggest-months').value : '3') || 3;
     const safetyMonths = parseInt(document.getElementById('pl-safety-stock') ? document.getElementById('pl-safety-stock').value : '0') || 0;
     
@@ -3346,12 +3632,10 @@ function getPlannerEvaluatedData() {
 
         let enTransito = 0;
         let pProveedoresOC = new Set();
-        if (PENDING_ORDERS[p.code]) {
-            PENDING_ORDERS[p.code].forEach(order => {
-                enTransito += order.pendiente;
-                if(order.empresa && isValidProveedor(order.empresa)) pProveedoresOC.add(order.empresa.toUpperCase().trim());
-            });
-        }
+        getPendingOrdersForCode(p.code).forEach(order => {
+            enTransito += order.pendiente;
+            if(order.empresa && isValidProveedor(order.empresa)) pProveedoresOC.add(order.empresa.toUpperCase().trim());
+        });
         p.enTransito = enTransito;
 
         if (selectedOC === 'CON_OC' && p.enTransito === 0) return;
@@ -3376,6 +3660,7 @@ function getPlannerEvaluatedData() {
             p.sugerido = Math.max(0, sugBase - enTransito);
         }
         p.isDiscontinued = isDisc;
+        p.requestedQty = (!isDisc && PLANNER_DATA.requestedQtys[p.qKey] !== undefined) ? (Number(PLANNER_DATA.requestedQtys[p.qKey]) || 0) : 0;
         
         p.receiptDates.sort((a, b) => a - b);
         let avgDays = null;
@@ -3388,13 +3673,42 @@ function getPlannerEvaluatedData() {
         }
         p.avgReceiptDays = avgDays;
 
-        if (selectedStock === "SIN_STOCK" && p.stock !== 0) return; if (selectedStock === "CON_STOCK" && p.stock === 0) return;
-        if (selectedStatus === "CON_SUGERIDO" && p.sugerido === 0) return; if (selectedStatus === "STOCK_CRITICO" && p.stock >= p.avg) return;
+        if (selectedStock === "SIN_STOCK" && p.stock !== 0) return;
+        if (selectedStock === "CON_STOCK" && p.stock === 0) return;
+        if (selectedStatus === "CON_SUGERIDO" && p.sugerido === 0) return;
+        if (selectedStatus === "STOCK_CRITICO" && p.stock >= p.avg) return;
+
+        if (selectedSugerido === "CON_SUG" && p.sugerido <= 0) return;
+        if (selectedSugerido === "SIN_SUG" && p.sugerido !== 0) return;
+        if (selectedSugerido === "1_10" && (p.sugerido < 1 || p.sugerido > 10)) return;
+        if (selectedSugerido === "11_50" && (p.sugerido < 11 || p.sugerido > 50)) return;
+        if (selectedSugerido === "51_100" && (p.sugerido < 51 || p.sugerido > 100)) return;
+        if (selectedSugerido === "MAS_100" && p.sugerido <= 100) return;
 
         finalData.push(p);
     });
 
-    finalData.sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' }));
+    finalData.sort((a, b) => {
+        const dir = plSortAsc ? 1 : -1;
+        if (plSortCol === 'code') {
+            return a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' }) * dir;
+        }
+        if (plSortCol === 'description') {
+            return a.description.localeCompare(b.description, 'es', { sensitivity: 'base' }) * dir;
+        }
+        if (plSortCol === 'avgReceiptDays') {
+            if (a.avgReceiptDays === null && b.avgReceiptDays === null) return a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' });
+            if (a.avgReceiptDays === null) return 1;
+            if (b.avgReceiptDays === null) return -1;
+            if (a.avgReceiptDays !== b.avgReceiptDays) return (a.avgReceiptDays - b.avgReceiptDays) * dir;
+            return a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' });
+        }
+        const va = Number(a[plSortCol]) || 0;
+        const vb = Number(b[plSortCol]) || 0;
+        if (va !== vb) return (va - vb) * dir;
+        return a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' });
+    });
+
     return finalData;
 }
 
@@ -3428,16 +3742,18 @@ function processAndRenderPlanner() {
     const numMonths = PLANNER_DATA.months.length || 1;
 
     if (PLANNER_DATA.months.length > 0) {
+        const plArrow = col => plSortCol === col ? (plSortAsc ? '↑' : '↓') : '↕';
+        const plCls = col => plSortCol === col ? 'sorted' : '';
         th.innerHTML = `<tr>
-            <th style="width:110px;">Código</th>
-            <th style="width:300px;">Descripción Artículo</th>
-            ${PLANNER_DATA.months.map(m => `<th style="width:80px; text-align:right; font-family: var(--font-num); font-size:11px;">${m.label}</th>`).join('')}
-            <th style="width:100px; text-align:right;">Media Mensual<br><span style="font-size:9px;opacity:0.75;">(${numMonths} Meses)</span></th>
-            <th style="width:90px; text-align:center;">Frec. Recepción<br><span style="font-size:9px;opacity:0.75;">(Días prom.)</span></th>
-            <th style="width:110px; text-align:right;">Sugerido<br><span style="font-size:9px;opacity:0.75;">(${suggestMonths}M + ${safetyMonths}M Seg.)</span></th>
-            <th style="width:100px; text-align:right;">Stock</th>
-            <th style="width:130px; text-align:right;">En Tránsito<br><span style="font-size:9px;opacity:0.75;">(OC Pendiente)</span></th>
-            <th style="width:140px; text-align:center;">Cant. a Solicitar</th>
+            <th class="${plCls('code')}" onclick="sortPlannerBy('code')" style="width:110px;">Código <span class="sort-icon">${plArrow('code')}</span></th>
+            <th class="${plCls('description')}" onclick="sortPlannerBy('description')" style="width:300px;">Descripción Artículo <span class="sort-icon">${plArrow('description')}</span></th>
+            ${PLANNER_DATA.months.map(m => `<th style="width:80px; text-align:right; font-family: var(--font-num); font-size:11px; cursor:default;">${m.label}</th>`).join('')}
+            <th class="${plCls('avg')}" onclick="sortPlannerBy('avg')" style="width:100px; text-align:right;">Media Mensual <span class="sort-icon">${plArrow('avg')}</span><br><span style="font-size:9px;opacity:0.75;">(${numMonths} Meses)</span></th>
+            <th class="${plCls('avgReceiptDays')}" onclick="sortPlannerBy('avgReceiptDays')" style="width:90px; text-align:center;">Frec. Recepción <span class="sort-icon">${plArrow('avgReceiptDays')}</span><br><span style="font-size:9px;opacity:0.75;">(Días prom.)</span></th>
+            <th class="${plCls('sugerido')}" onclick="sortPlannerBy('sugerido')" style="width:110px; text-align:right;">Sugerido <span class="sort-icon">${plArrow('sugerido')}</span><br><span style="font-size:9px;opacity:0.75;">(${suggestMonths}M + ${safetyMonths}M Seg.)</span></th>
+            <th class="${plCls('stock')}" onclick="sortPlannerBy('stock')" style="width:100px; text-align:right;">Stock <span class="sort-icon">${plArrow('stock')}</span></th>
+            <th class="${plCls('enTransito')}" onclick="sortPlannerBy('enTransito')" style="width:130px; text-align:right;">En Tránsito <span class="sort-icon">${plArrow('enTransito')}</span><br><span style="font-size:9px;opacity:0.75;">(OC Pendiente)</span></th>
+            <th class="${plCls('requestedQty')}" onclick="sortPlannerBy('requestedQty')" style="width:140px; text-align:center;">Cant. a Solicitar <span class="sort-icon">${plArrow('requestedQty')}</span></th>
         </tr>`;
     }
 
@@ -3464,13 +3780,11 @@ function processAndRenderPlanner() {
 
         if (p.enTransito > 0) {
             let ocsUnicas = new Set();
-            if (PENDING_ORDERS[p.code]) {
-                PENDING_ORDERS[p.code].forEach(order => {
-                    if (order.oc && String(order.oc).trim() !== '' && String(order.oc).trim() !== 'S/N') {
-                        ocsUnicas.add(String(order.oc).trim());
-                    }
-                });
-            }
+            getPendingOrdersForCode(p.code).forEach(order => {
+                if (order.oc && String(order.oc).trim() !== '' && String(order.oc).trim() !== 'S/N') {
+                    ocsUnicas.add(String(order.oc).trim());
+                }
+            });
             let ocText = ocsUnicas.size > 0 ? `<span style="font-size:11px; color:var(--accent-gold); margin-right:6px; font-weight:800; letter-spacing:0.5px;">OC: ${Array.from(ocsUnicas).join(', ')}</span>` : '';
             
             tdClass = 'clickable-cell-oc';
@@ -3510,7 +3824,7 @@ function processAndRenderPlanner() {
 }
 
 // BIND EVENTS DEFENSIVOS
-['pl-suggest-months', 'pl-safety-stock', 'pl-stock-filter', 'pl-status-filter', 'pl-proveedor-filter', 'pl-oc-filter', 'pl-visibility-filter'].forEach(id => {
+['pl-suggest-months', 'pl-safety-stock', 'pl-stock-filter', 'pl-status-filter', 'pl-sugerido-filter', 'pl-proveedor-filter', 'pl-oc-filter', 'pl-visibility-filter'].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.addEventListener('change', processAndRenderPlanner);
 });
@@ -3635,7 +3949,7 @@ function handleFile(file, type) {
                 
                 parsedRows.forEach(row => {
                     const ud = String(getCol(row, ['Udeneg code', 'Udeneg Code', 'UDENEG CODE', 'Udeneg', 'Centro de beneficio']) || '').trim();
-                    if (ud === '05' || ud.includes('05')) {
+                    if (ud === '05' || ud === '5' || /^0?5(?:\b|[\s\-_.])/.test(ud)) {
                         for (let k of COL_ALMACEN) {
                             if (row[k] !== undefined && row[k] !== null) {
                                 row[k] = String(row[k]).replace(/^PAV/i, 'PV2');
@@ -3682,9 +3996,11 @@ async function fetchOCsFromGoogle(silent = false) {
             const rows = XLSX.utils.sheet_to_json(workbook.Sheets[sheetName], {header: 1, defval: null});
             
             let headerIndex = -1; 
-            let cols = { codigo: -1, pendiente: -1, estado: -1, oc: -1, solicitado: -1, recibido: -1, fecha: -1, bodega: -1, descripcion: -1 };
+            let cols = { codigo: -1, pendiente: -1, estado: -1, oc: -1, solicitado: -1, recibido: -1, fecha: -1, bodega: -1, descripcion: -1, centroCosto: -1 };
             
             let empresaName = sheetName;
+            const sheetUpper = sheetName.toUpperCase();
+            let sheetCentroCosto = sheetUpper.includes('INMOB') ? 'INMOB' : (sheetUpper.includes('ADMIN') ? 'ADMIN' : null);
             for(let i=0; i<Math.min(10, rows.length); i++) {
                 if (rows[i] && rows[i][0] && String(rows[i][0]).toUpperCase().includes('EMPRESA')) {
                     if (rows[i+1] && rows[i+1][0] && String(rows[i+1][0]).trim() !== '') {
@@ -3711,6 +4027,7 @@ async function fetchOCsFromGoogle(silent = false) {
                     if(val === 'FECHA OC' || val === 'FECHA') cols.fecha = j;
                     if(val === 'BODEGA' || val === 'ALMACEN' || val === 'ALMACÉN') cols.bodega = j;
                     if(val === 'DESCRIPCIÓN' || val === 'DESCRIPCION') cols.descripcion = j;
+                    if(val.includes('CENTRO DE COSTO') || val === 'SOCIEDAD' || val === 'CECO' || val.includes('RAZON SOCIAL') || val.includes('RAZÓN SOCIAL')) cols.centroCosto = j;
                 }
                 
                 if(cols.codigo !== -1 && cols.pendiente !== -1) {
@@ -3742,15 +4059,22 @@ async function fetchOCsFromGoogle(silent = false) {
                         if (cols.descripcion !== -1) {
                             const descOC = String(row[cols.descripcion] || '').trim();
                             if (descOC && !GLOBAL_METADATA.has(code)) {
-                                let cleanDesc = descOC.replace(new RegExp(`^${code}[\\s\\|\\-\\.\\:]*`, 'i'), '').trim();
+                                let cleanDesc = descOC.replace(new RegExp(`^${escapeRegExp(code)}[\\s\\|\\-\\.\\:]*`, 'i'), '').trim();
                                 GLOBAL_METADATA.set(code, { descripcion: cleanDesc || code, precio: 0, fecha_precio: null });
                             }
                         }
 
                         const cleanEmpresa = isValidProveedor(empresaName) ? empresaName.toUpperCase().trim() : '';
+                        let rowCentroCosto = sheetCentroCosto;
+                        if (cols.centroCosto !== -1 && row[cols.centroCosto]) {
+                            const ccVal = String(row[cols.centroCosto]).toUpperCase();
+                            if (ccVal.includes('INMOB')) rowCentroCosto = 'INMOB';
+                            else if (ccVal.includes('ADMIN')) rowCentroCosto = 'ADMIN';
+                        }
 
                         PENDING_ORDERS[code].push({
                             empresa: cleanEmpresa,
+                            centroCosto: rowCentroCosto,
                             oc: cols.oc !== -1 ? String(row[cols.oc] || 'S/N') : 'S/N',
                             solicitado: cols.solicitado !== -1 ? parseFloat(row[cols.solicitado]) || 0 : 0,
                             recibido: cols.recibido !== -1 ? parseFloat(row[cols.recibido]) || 0 : 0,
@@ -3771,9 +4095,9 @@ async function fetchOCsFromGoogle(silent = false) {
         if(!silent) document.getElementById('upload-status').innerHTML = `<span style="color:var(--sys-green)">✅ OCs Sincronizadas (${totalPending} líneas en tránsito)</span>`;
         else document.getElementById('upload-status').innerHTML = `<span style="color:var(--sys-green)">✅ OCs Auto-Sincronizadas (${totalPending} líneas)</span>`;
         
-        if(PROCESSED_DATA.length > 0) {
+        if(RAW_EXCEL_ROWS && RAW_EXCEL_ROWS.length > 0) {
             applyGlobalFilters();
-            processAndRenderPlanner();
+            extractPlannerDataFromGlobal();
         }
 
     } catch(err) {
@@ -3834,7 +4158,7 @@ window.addEventListener('DOMContentLoaded', async () => {
     }, 300000);
 });
 document.addEventListener('click', ev => { if (!ev.target.closest('#settings-wrap')) closeSettings(); });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeSettings(); closeClearConfirm(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { closeSettings(); closeClearConfirm(); closeModal(); closeRankingModal(); document.querySelectorAll('.dropdown-content.show').forEach(el => el.classList.remove('show')); } });
 updateSettingsUI();
 </script>
 </body>
