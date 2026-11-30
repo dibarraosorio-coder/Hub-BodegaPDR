@@ -1725,7 +1725,14 @@
               <div class="dropdown-list" id="list-pl-parque"></div>
             </div>
           </div>
-          <div class="pl-filter-col"><label class="pl-label">Cód. Almacén</label><select id="pl-warehouse-select" class="pl-select"><option value="TODAS">Todas las bodegas</option></select></div>
+          <div class="filter-group">
+            <label class="pl-label">Cód. Almacén</label>
+            <button class="dropdown-btn pl-select" id="btn-pl-warehouse" onclick="toggleDropdown('dropdown-pl-warehouse')">Todas las bodegas</button>
+            <div class="dropdown-content" id="dropdown-pl-warehouse">
+              <div class="dropdown-search"><input type="text" placeholder="Buscar almacén..." onkeyup="filterDropdownList('dropdown-pl-warehouse', this.value)"></div>
+              <div class="dropdown-list" id="list-pl-warehouse"></div>
+            </div>
+          </div>
           
           <div class="filter-group">
             <label class="pl-label">Familia</label>
@@ -1760,13 +1767,13 @@
               <select id="pl-stock-filter" class="pl-select"><option value="TODOS">Ver todo el stock</option><option value="SIN_STOCK">Sin Stock (Stock = 0)</option><option value="CON_STOCK">Con Stock (> 0)</option></select>
           </div>
           
-          <div class="pl-filter-col">
+          <div class="pl-filter-col" id="pl-proveedor-col">
               <label class="pl-label">Proveedor</label>
               <select id="pl-proveedor-filter" class="pl-select">
                   <option value="TODOS">Todos los proveedores</option>
               </select>
           </div>
-          <div class="pl-filter-col">
+          <div class="pl-filter-col" id="pl-oc-col">
               <label class="pl-label">Filtro OC</label>
               <select id="pl-oc-filter" class="pl-select">
                   <option value="TODOS">Todas las OCs</option>
@@ -2311,7 +2318,7 @@ function setEmpresa(empresa, force = false) {
 
    if(RAW_EXCEL_ROWS && RAW_EXCEL_ROWS.length > 0) {
        document.getElementById('upload-status').innerHTML = `<span style="color:var(--sys-green)">✅ Memoria activa: ${empresa === 'ADMIN' ? 'Administradora' : 'Inmobiliaria'} (${fmt(RAW_EXCEL_ROWS.length)} reg.)</span>`;
-       buildGlobalMetadata(); populateDropdowns(); applyGlobalFilters(); initPlannerDropdowns(); extractPlannerDataFromGlobal();
+       updatePlannerCompanyUI(); buildGlobalMetadata(); populateDropdowns(); applyGlobalFilters(); initPlannerDropdowns(); extractPlannerDataFromGlobal();
        document.getElementById('welcome-message').classList.add('hidden'); document.getElementById('main-content').classList.remove('hidden'); document.getElementById('header-sub-row').classList.remove('hidden'); updateSettingsUI();
    } else {
        document.getElementById('upload-status').innerHTML = `<span style="color:var(--text-muted)">Esperando archivo de ${empresa === 'ADMIN' ? 'Administradora' : 'Inmobiliaria'}...</span>`;
@@ -2376,26 +2383,32 @@ function updateDropdownBtnText(groupId, listId, skipUpdate = false) {
   }
 }
 
-function updatePlannerDropdownText(groupId, listId) {
+function refreshPlannerDropdownLabel(groupId, listId) {
     const btn = document.getElementById(`btn-${groupId}`);
-    const checkboxes = document.querySelectorAll(`#${listId} input[type="checkbox"]:checked`);
-    const vals = Array.from(checkboxes).map(c => c.value);
-    const isParque = groupId === 'pl-parque';
-    const emptyLabel = isParque ? 'Todos los parques' : 'Todas las familias';
-    
+    if (!btn) return;
+    const vals = getSelectedCheckboxes(listId);
+    const cfg = {
+        'pl-parque': { empty: 'Todos los parques', plural: 'parques' },
+        'pl-warehouse': { empty: 'Todas las bodegas', plural: 'almacenes' },
+        'pl-familia': { empty: 'Todas las familias', plural: 'familias' }
+    }[groupId] || { empty: 'Todas las opciones', plural: 'opciones' };
+
     if (vals.length === 0) {
-        btn.textContent = emptyLabel;
-        btn.title = emptyLabel;
+        btn.textContent = cfg.empty;
+        btn.title = cfg.empty;
     } else if (vals.length === 1) {
         btn.textContent = truncateString(vals[0], 25);
         btn.title = vals[0];
     } else {
         const joined = vals.join(', ');
-        btn.textContent = joined.length <= 22 ? joined : `${vals.length} ${isParque ? 'parques' : 'familias'}`;
+        btn.textContent = joined.length <= 22 ? joined : `${vals.length} ${cfg.plural}`;
         btn.title = joined;
     }
-    
-    if (isParque) updatePlannerWarehouseOptions();
+}
+
+function updatePlannerDropdownText(groupId, listId) {
+    refreshPlannerDropdownLabel(groupId, listId);
+    if (groupId === 'pl-parque') updatePlannerWarehouseOptions();
     extractPlannerDataFromGlobal();
 }
 
@@ -3512,16 +3525,43 @@ function updateProveedorDropdown() {
 
 let PLANNER_ALL_WAREHOUSES = [];
 
-function updatePlannerWarehouseOptions() {
-    const wSelect = document.getElementById('pl-warehouse-select');
-    if (!wSelect) return;
+function isPlannerOCEnabled() {
+    return CURRENT_EMPRESA !== 'ADMIN';
+}
+
+function updatePlannerCompanyUI() {
+    const showOC = isPlannerOCEnabled();
+    const provCol = document.getElementById('pl-proveedor-col');
+    const ocCol = document.getElementById('pl-oc-col');
+    if (provCol) provCol.classList.toggle('hidden', !showOC);
+    if (ocCol) ocCol.classList.toggle('hidden', !showOC);
+    if (!showOC) {
+        const provSel = document.getElementById('pl-proveedor-filter');
+        const ocSel = document.getElementById('pl-oc-filter');
+        if (provSel) provSel.value = 'TODOS';
+        if (ocSel) ocSel.value = 'TODOS';
+        if (typeof plSortCol !== 'undefined' && plSortCol === 'enTransito') {
+            plSortCol = 'code';
+            plSortAsc = true;
+        }
+    }
+}
+
+function updatePlannerWarehouseOptions(resetSelection = false) {
+    const listWh = document.getElementById('list-pl-warehouse');
+    if (!listWh) return;
     const selectedParques = getSelectedCheckboxes('list-pl-parque');
-    const prevVal = wSelect.value;
+    const prevSelected = resetSelection ? new Set() : new Set(getSelectedCheckboxes('list-pl-warehouse'));
     const allowed = selectedParques.length > 0
         ? PLANNER_ALL_WAREHOUSES.filter(w => selectedParques.includes(w.substring(0, 3)))
         : PLANNER_ALL_WAREHOUSES;
-    wSelect.innerHTML = '<option value="TODAS">Todas las bodegas</option>' + allowed.map(w => `<option value="${escapeHtmlAttr(w)}">${w}</option>`).join('');
-    wSelect.value = allowed.includes(prevVal) ? prevVal : 'TODAS';
+    listWh.innerHTML = allowed.map(w => {
+        const checked = prevSelected.has(w) ? 'checked' : '';
+        return `<label class="dropdown-item"><input type="checkbox" value="${escapeHtmlAttr(w)}" ${checked} onchange="updatePlannerDropdownText('pl-warehouse', 'list-pl-warehouse')"><span>${w}</span></label>`;
+    }).join('');
+    const searchInp = document.querySelector('#dropdown-pl-warehouse .dropdown-search input');
+    if (searchInp) searchInp.value = '';
+    refreshPlannerDropdownLabel('pl-warehouse', 'list-pl-warehouse');
 }
 
 function initPlannerDropdowns() {
@@ -3544,7 +3584,7 @@ function initPlannerDropdowns() {
         if (btnP) { btnP.textContent = 'Todos los parques'; btnP.title = 'Todos los parques'; }
     }
 
-    updatePlannerWarehouseOptions();
+    updatePlannerWarehouseOptions(true);
 
     const listFam = document.getElementById('list-pl-familia');
     if (listFam) {
@@ -3567,17 +3607,18 @@ function initPlannerDropdowns() {
     updateProveedorDropdown();
 }
 
-function getPlannerPendingOrdersForCode(codigo, selectedParques, plWh) {
+function getPlannerPendingOrdersForCode(codigo, selectedParques, selectedWarehouses) {
+    if (!isPlannerOCEnabled()) return [];
     const orders = getPendingOrdersForCode(codigo);
     if (!orders.length) return [];
     const hasParques = selectedParques && selectedParques.length > 0;
-    const hasWh = plWh && plWh !== 'TODAS';
+    const hasWh = selectedWarehouses && selectedWarehouses.length > 0;
     if (!hasParques && !hasWh) return orders;
     return orders.filter(o => {
         const b = String(o.bodega || 'BOD-GENERAL').trim().toUpperCase();
         if (b === 'BOD-GENERAL') return true;
         if (hasParques && !selectedParques.includes(b.substring(0, 3))) return false;
-        if (hasWh && b !== plWh) return false;
+        if (hasWh && !selectedWarehouses.includes(b)) return false;
         return true;
     });
 }
@@ -3586,7 +3627,7 @@ function extractPlannerDataFromGlobal() {
     if(!RAW_EXCEL_ROWS || !RAW_EXCEL_ROWS.length) return;
 
     const selectedParques = getSelectedCheckboxes('list-pl-parque');
-    const plWh = document.getElementById('pl-warehouse-select') ? document.getElementById('pl-warehouse-select').value : 'TODAS';
+    const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
     const startMonth = document.getElementById('pl-date-start') ? document.getElementById('pl-date-start').value : '';
     const endMonth = document.getElementById('pl-date-end') ? document.getElementById('pl-date-end').value : '';
 
@@ -3602,7 +3643,7 @@ function extractPlannerDataFromGlobal() {
         const almacen = String(getCol(row, COL_ALMACEN) || 'BOD-GENERAL').trim().toUpperCase();
         
         if(selectedParques.length > 0 && !selectedParques.includes(almacen.substring(0, 3))) return;
-        if(plWh !== 'TODAS' && almacen !== plWh) return;
+        if(selectedWarehouses.length > 0 && !selectedWarehouses.includes(almacen)) return;
 
         const qty = parseFloat(getCol(row, COL_CANT)) || 0;
         const tipoDoc = String(getCol(row, COL_DOC_TIPO) || '').toUpperCase().trim();
@@ -3637,31 +3678,33 @@ function extractPlannerDataFromGlobal() {
         }
     });
 
-    Object.keys(PENDING_ORDERS).forEach(code => {
-        const scopedOrders = getPendingOrdersForCode(code);
-        if (scopedOrders.length === 0) return;
-        if (!map[code]) {
-            const matchesFilter = scopedOrders.some(o => {
-                const pBodega = String(o.bodega || 'BOD-GENERAL').trim().toUpperCase();
-                if (selectedParques.length > 0 && !selectedParques.includes(pBodega.substring(0, 3))) return false;
-                if (plWh !== 'TODAS' && pBodega !== plWh) return false;
-                return true;
-            });
-            if (!matchesFilter) return;
+    if (isPlannerOCEnabled()) {
+        Object.keys(PENDING_ORDERS).forEach(code => {
+            const scopedOrders = getPendingOrdersForCode(code);
+            if (scopedOrders.length === 0) return;
+            if (!map[code]) {
+                const matchesFilter = scopedOrders.some(o => {
+                    const pBodega = String(o.bodega || 'BOD-GENERAL').trim().toUpperCase();
+                    if (selectedParques.length > 0 && !selectedParques.includes(pBodega.substring(0, 3))) return false;
+                    if (selectedWarehouses.length > 0 && !selectedWarehouses.includes(pBodega)) return false;
+                    return true;
+                });
+                if (!matchesFilter) return;
 
-            let desc = GLOBAL_METADATA.has(code) ? GLOBAL_METADATA.get(code).descripcion : `Art. ${code}`;
-            map[code] = { 
-                code: code, 
-                description: desc, 
-                stock: 0, 
-                monthlyConsumptions: {}, 
-                qKey: `PL__${code}`, 
-                receiptDates: [], 
-                proveedoresHist: new Set() 
-            };
-            targetMonths.forEach(m => map[code].monthlyConsumptions[m.val] = 0);
-        }
-    });
+                let desc = GLOBAL_METADATA.has(code) ? GLOBAL_METADATA.get(code).descripcion : `Art. ${code}`;
+                map[code] = { 
+                    code: code, 
+                    description: desc, 
+                    stock: 0, 
+                    monthlyConsumptions: {}, 
+                    qKey: `PL__${code}`, 
+                    receiptDates: [], 
+                    proveedoresHist: new Set() 
+                };
+                targetMonths.forEach(m => map[code].monthlyConsumptions[m.val] = 0);
+            }
+        });
+    }
 
     PLANNER_DATA.records = Object.values(map);
     processAndRenderPlanner();
@@ -3690,14 +3733,15 @@ function getPlannerEvaluatedData() {
     const suggestMonths = parseInt(document.getElementById('pl-suggest-months') ? document.getElementById('pl-suggest-months').value : '3') || 3;
     const safetyMonths = parseInt(document.getElementById('pl-safety-stock') ? document.getElementById('pl-safety-stock').value : '0') || 0;
     
-    const selectedProveedor = document.getElementById('pl-proveedor-filter') ? document.getElementById('pl-proveedor-filter').value : 'TODOS';
-    const selectedOC = document.getElementById('pl-oc-filter') ? document.getElementById('pl-oc-filter').value : 'TODOS';
+    const showOC = isPlannerOCEnabled();
+    const selectedProveedor = (showOC && document.getElementById('pl-proveedor-filter')) ? document.getElementById('pl-proveedor-filter').value : 'TODOS';
+    const selectedOC = (showOC && document.getElementById('pl-oc-filter')) ? document.getElementById('pl-oc-filter').value : 'TODOS';
     const visibilityFilter = document.getElementById('pl-visibility-filter') ? document.getElementById('pl-visibility-filter').value : 'OCULTAR';
 
     const famCheckboxes = document.querySelectorAll('#list-pl-familia input[type="checkbox"]:checked');
     const selectedFams = Array.from(famCheckboxes).map(cb => cb.value);
     const selectedParques = getSelectedCheckboxes('list-pl-parque');
-    const plWh = document.getElementById('pl-warehouse-select') ? document.getElementById('pl-warehouse-select').value : 'TODAS';
+    const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
 
     const numMonths = PLANNER_DATA.months.length || 1;
     let finalData = [];
@@ -3716,16 +3760,18 @@ function getPlannerEvaluatedData() {
 
         let enTransito = 0;
         let pProveedoresOC = new Set();
-        getPlannerPendingOrdersForCode(p.code, selectedParques, plWh).forEach(order => {
-            enTransito += order.pendiente;
-            if(order.empresa && isValidProveedor(order.empresa)) pProveedoresOC.add(order.empresa.toUpperCase().trim());
-        });
+        if (showOC) {
+            getPlannerPendingOrdersForCode(p.code, selectedParques, selectedWarehouses).forEach(order => {
+                enTransito += order.pendiente;
+                if(order.empresa && isValidProveedor(order.empresa)) pProveedoresOC.add(order.empresa.toUpperCase().trim());
+            });
+        }
         p.enTransito = enTransito;
 
-        if (selectedOC === 'CON_OC' && p.enTransito === 0) return;
-        if (selectedOC === 'SIN_OC' && p.enTransito > 0) return;
+        if (showOC && selectedOC === 'CON_OC' && p.enTransito === 0) return;
+        if (showOC && selectedOC === 'SIN_OC' && p.enTransito > 0) return;
 
-        if (selectedProveedor !== 'TODOS') {
+        if (showOC && selectedProveedor !== 'TODOS') {
             let hasProveedor = false;
             if (pProveedoresOC.has(selectedProveedor)) hasProveedor = true;
             if (!hasProveedor && p.proveedoresHist && p.proveedoresHist.has(selectedProveedor)) hasProveedor = true;
@@ -3827,13 +3873,15 @@ function updatePlannerRequestedTotal() {
 }
 
 function processAndRenderPlanner() {
+    updatePlannerCompanyUI();
+    const showOC = isPlannerOCEnabled();
     const products = getPlannerEvaluatedData();
     const th = document.getElementById('pl-table-headers'); 
     const tb = document.getElementById('pl-table-body');
     const tf = document.getElementById('pl-table-footer');
     if(!th || !tb) return;
     const selectedParques = getSelectedCheckboxes('list-pl-parque');
-    const plWh = document.getElementById('pl-warehouse-select') ? document.getElementById('pl-warehouse-select').value : 'TODAS';
+    const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
 
     const suggestMonths = parseInt(document.getElementById('pl-suggest-months') ? document.getElementById('pl-suggest-months').value : '3') || 3;
     const safetyMonths = parseInt(document.getElementById('pl-safety-stock') ? document.getElementById('pl-safety-stock').value : '0') || 0;
@@ -3842,6 +3890,9 @@ function processAndRenderPlanner() {
     if (PLANNER_DATA.months.length > 0) {
         const plArrow = col => plSortCol === col ? (plSortAsc ? '↑' : '↓') : '↕';
         const plCls = col => plSortCol === col ? 'sorted' : '';
+        const ocHeader = showOC
+            ? `<th class="${plCls('enTransito')}" onclick="sortPlannerBy('enTransito')" style="width:130px; text-align:right;">En Tránsito <span class="sort-icon">${plArrow('enTransito')}</span><br><span style="font-size:9px;opacity:0.75;">(OC Pendiente)</span></th>`
+            : '';
         th.innerHTML = `<tr>
             <th class="${plCls('code')}" onclick="sortPlannerBy('code')" style="width:110px;">Código <span class="sort-icon">${plArrow('code')}</span></th>
             <th class="${plCls('description')}" onclick="sortPlannerBy('description')" style="width:300px;">Descripción Artículo <span class="sort-icon">${plArrow('description')}</span></th>
@@ -3850,7 +3901,7 @@ function processAndRenderPlanner() {
             <th class="${plCls('avgReceiptDays')}" onclick="sortPlannerBy('avgReceiptDays')" style="width:90px; text-align:center;">Frec. Recepción <span class="sort-icon">${plArrow('avgReceiptDays')}</span><br><span style="font-size:9px;opacity:0.75;">(Días prom.)</span></th>
             <th class="${plCls('sugerido')}" onclick="sortPlannerBy('sugerido')" style="width:110px; text-align:right;">Sugerido <span class="sort-icon">${plArrow('sugerido')}</span><br><span style="font-size:9px;opacity:0.75;">(${suggestMonths}M + ${safetyMonths}M Seg.)</span></th>
             <th class="${plCls('stock')}" onclick="sortPlannerBy('stock')" style="width:100px; text-align:right;">Stock <span class="sort-icon">${plArrow('stock')}</span></th>
-            <th class="${plCls('enTransito')}" onclick="sortPlannerBy('enTransito')" style="width:130px; text-align:right;">En Tránsito <span class="sort-icon">${plArrow('enTransito')}</span><br><span style="font-size:9px;opacity:0.75;">(OC Pendiente)</span></th>
+            ${ocHeader}
             <th class="${plCls('requestedQty')}" onclick="sortPlannerBy('requestedQty')" style="width:140px; text-align:center;">Cant. a Solicitar <span class="sort-icon">${plArrow('requestedQty')}</span></th>
         </tr>`;
     }
@@ -3875,29 +3926,34 @@ function processAndRenderPlanner() {
         let safeCode = p.code.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
         const discIcon = `<span class="btn-discontinue" onclick="toggleDiscontinued('${safeCode}')" title="${p.isDiscontinued ? 'Restaurar producto' : 'Marcar como descontinuado'}">🚫</span>`;
 
-        let trHtml = '-';
-        let tdClass = '';
-        let tdOnClick = '';
-        let tdTitle = '';
+        let ocCellHtml = '';
+        if (showOC) {
+            let trHtml = '-';
+            let tdClass = '';
+            let tdOnClick = '';
+            let tdTitle = '';
 
-        if (p.enTransito > 0) {
-            let ocsUnicas = new Set();
-            getPlannerPendingOrdersForCode(p.code, selectedParques, plWh).forEach(order => {
-                if (order.oc && String(order.oc).trim() !== '' && String(order.oc).trim() !== 'S/N') {
-                    ocsUnicas.add(String(order.oc).trim());
-                }
-            });
-            let ocText = ocsUnicas.size > 0 ? `<span style="font-size:11px; color:var(--accent-gold); margin-right:6px; font-weight:800; letter-spacing:0.5px;">OC: ${Array.from(ocsUnicas).join(', ')}</span>` : '';
-            
-            tdClass = 'clickable-cell-oc';
-            tdOnClick = `onclick="openInTransitDetails('${safeCode}')"`;
-            tdTitle = 'Haz clic en cualquier parte de la celda para ver el detalle de las OCs pendientes';
+            if (p.enTransito > 0) {
+                let ocsUnicas = new Set();
+                getPlannerPendingOrdersForCode(p.code, selectedParques, selectedWarehouses).forEach(order => {
+                    if (order.oc && String(order.oc).trim() !== '' && String(order.oc).trim() !== 'S/N') {
+                        ocsUnicas.add(String(order.oc).trim());
+                    }
+                });
+                let ocText = ocsUnicas.size > 0 ? `<span style="font-size:11px; color:var(--accent-gold); margin-right:6px; font-weight:800; letter-spacing:0.5px;">OC: ${Array.from(ocsUnicas).join(', ')}</span>` : '';
+                
+                tdClass = 'clickable-cell-oc';
+                tdOnClick = `onclick="openInTransitDetails('${safeCode}')"`;
+                tdTitle = 'Haz clic en cualquier parte de la celda para ver el detalle de las OCs pendientes';
 
-            trHtml = `
-            <div style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:4px; height: 100%;">
-                ${ocText}
-                <span style="text-decoration:underline; font-size:13px; color:var(--sys-orange); font-weight:900;">+${p.enTransito}</span>
-            </div>`;
+                trHtml = `
+                <div style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:4px; height: 100%;">
+                    ${ocText}
+                    <span style="text-decoration:underline; font-size:13px; color:var(--sys-orange); font-weight:900;">+${p.enTransito}</span>
+                </div>`;
+            }
+
+            ocCellHtml = `<td class="${tdClass}" style="text-align:right; font-family: var(--font-num);" ${tdOnClick} title="${tdTitle}">${trHtml}</td>`;
         }
 
         return `<tr class="${rowCls}">
@@ -3913,11 +3969,7 @@ function processAndRenderPlanner() {
             <td style="text-align:center; font-family: var(--font-num); font-size:11px; color:var(--text-muted);">${avgReceiptStr}</td>
             <td class="pl-sug">${p.sugerido.toLocaleString('es-ES')}</td>
             <td style="text-align:right;"><span style="${stockStyle}">${p.stock.toLocaleString('es-ES')}</span></td>
-            
-            <td class="${tdClass}" style="text-align:right; font-family: var(--font-num);" ${tdOnClick} title="${tdTitle}">
-                ${trHtml}
-            </td>
-
+            ${ocCellHtml}
             <td style="text-align:center; border-left:1px solid var(--glass-border);">
                 <input type="number" min="0" placeholder="0" class="pl-qty-input" data-qkey="${p.qKey}" value="${savedQty}" ${inputDisabled}>
             </td>
@@ -3938,21 +3990,30 @@ function processAndRenderPlanner() {
             totReq += p.requestedQty;
         });
 
-        const parqueBadge = selectedParques.length > 0
-            ? `<span class="pl-parque-pill" title="Consolidado de parques seleccionados">${selectedParques.join(' + ')}</span>`
-            : `<span class="pl-parque-pill">Todos los parques</span>`;
+        let scopeBadges = '';
+        if (selectedWarehouses.length > 0) {
+            const whText = selectedWarehouses.length <= 3 ? selectedWarehouses.join(' + ') : `${selectedWarehouses.length} almacenes`;
+            scopeBadges = `<span class="pl-parque-pill" title="Almacenes consolidados: ${escapeHtmlAttr(selectedWarehouses.join(', '))}">${whText}</span>`;
+        } else if (selectedParques.length > 0) {
+            scopeBadges = `<span class="pl-parque-pill" title="Parques consolidados: ${escapeHtmlAttr(selectedParques.join(', '))}">${selectedParques.join(' + ')}</span>`;
+        } else {
+            scopeBadges = `<span class="pl-parque-pill">Todos los parques</span>`;
+        }
 
         const mTotCells = PLANNER_DATA.months.map(m => `<td style="text-align:right; color:var(--text-main);">${Math.round(monthTotals[m.val]).toLocaleString('es-ES')}</td>`).join('');
+        const ocTotCell = showOC
+            ? `<td style="text-align:right; color:var(--sys-orange);">${totTrans > 0 ? '+' + totTrans.toLocaleString('es-ES') : '-'}</td>`
+            : '';
 
         tf.innerHTML = `<tr>
             <td style="color:var(--accent-gold); letter-spacing:0.05em;">TOTALES</td>
-            <td>${products.length.toLocaleString('es-ES')} artículos ${parqueBadge}</td>
+            <td>${products.length.toLocaleString('es-ES')} artículos ${scopeBadges}</td>
             ${mTotCells}
             <td style="text-align:right; color:var(--accent-gold);">${totAvg.toLocaleString('es-ES')}</td>
             <td style="text-align:center; color:var(--text-muted);">—</td>
             <td style="text-align:right; color:var(--sys-yellow);">${totSug.toLocaleString('es-ES')}</td>
             <td style="text-align:right;">${totStock.toLocaleString('es-ES')}</td>
-            <td style="text-align:right; color:var(--sys-orange);">${totTrans > 0 ? '+' + totTrans.toLocaleString('es-ES') : '-'}</td>
+            ${ocTotCell}
             <td style="text-align:center; border-left:1px solid var(--glass-border); color:var(--sys-green);" id="pl-total-requested">${totReq.toLocaleString('es-ES')}</td>
         </tr>`;
     }
@@ -3964,7 +4025,7 @@ function processAndRenderPlanner() {
     if(el) el.addEventListener('change', processAndRenderPlanner);
 });
 
-['pl-date-start', 'pl-date-end', 'pl-warehouse-select'].forEach(id => {
+['pl-date-start', 'pl-date-end'].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.addEventListener('change', extractPlannerDataFromGlobal);
 });
@@ -4011,13 +4072,17 @@ if(peb) {
         const mesDesde = selectStart.options[selectStart.selectedIndex]?.text || "";
         const mesHasta = selectEnd.options[selectEnd.selectedIndex]?.text || "";
 
+        const showOC = isPlannerOCEnabled();
         const selectedParquesExp = getSelectedCheckboxes('list-pl-parque');
         const parquesExpLabel = selectedParquesExp.length > 0 ? selectedParquesExp.join(', ') : 'Todos los parques';
+        const selectedWhExp = getSelectedCheckboxes('list-pl-warehouse');
+        const whExpLabel = selectedWhExp.length > 0 ? selectedWhExp.join(', ') : 'Todas las bodegas';
 
         let aoa = [
             ["REPORTE DE PLANIFICACIÓN DE COMPRAS - HUB BODEGA PAV"],
             ["Centro de Costo:", CURRENT_EMPRESA === 'ADMIN' ? 'Administradora Los Parques' : 'Inmobiliaria Los Parques'],
             ["Parques Seleccionados:", parquesExpLabel],
+            ["Almacenes Seleccionados:", whExpLabel],
             ["Período Histórico Evaluado:", `${mesDesde} al ${mesHasta}`],
             ["Configuración de Proyección:", `${suggestMonths} Meses sugeridos + ${safetyMonths} Meses de Seguridad`],
             [] 
@@ -4025,7 +4090,11 @@ if(peb) {
 
         let headers = ["Código", "Descripción"];
         PLANNER_DATA.months.forEach(m => headers.push(m.label));
-        headers.push(`Media Mensual (${numMonths}M)`, "Frec. Recepción (Días)", "Sugerido Base", "Stock Actual", "En Tránsito (OC)", "CANT. TOTAL A SOLICITAR");
+        if (showOC) {
+            headers.push(`Media Mensual (${numMonths}M)`, "Frec. Recepción (Días)", "Sugerido Base", "Stock Actual", "En Tránsito (OC)", "CANT. TOTAL A SOLICITAR");
+        } else {
+            headers.push(`Media Mensual (${numMonths}M)`, "Frec. Recepción (Días)", "Sugerido Base", "Stock Actual", "CANT. TOTAL A SOLICITAR");
+        }
         
         for(let i=1; i<=suggestMonths; i++) { headers.push(`Llegada Mes ${i}`); }
         aoa.push(headers);
@@ -4041,7 +4110,11 @@ if(peb) {
                     row.push(p.monthlyConsumptions[m.val] || 0);
                 });
                 
-                row.push(p.avg, p.avgReceiptDays !== null ? Math.round(p.avgReceiptDays) : 'N/A', p.sugerido, p.stock, p.enTransito, qty);
+                if (showOC) {
+                    row.push(p.avg, p.avgReceiptDays !== null ? Math.round(p.avgReceiptDays) : 'N/A', p.sugerido, p.stock, p.enTransito, qty);
+                } else {
+                    row.push(p.avg, p.avgReceiptDays !== null ? Math.round(p.avgReceiptDays) : 'N/A', p.sugerido, p.stock, qty);
+                }
                 
                 // REGLA: Códigos que comienzan con PUL o REL quedan programados 100% en el primer mes sin dividir
                 const codeUpper = String(p.code || '').trim().toUpperCase();
