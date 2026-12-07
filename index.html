@@ -12,15 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-<!-- Paletas externas desde GitHub (CDN) -->
-<link rel="stylesheet" href="https://unpkg.com/open-props">
-<link rel="stylesheet" href="https://unpkg.com/@radix-ui/colors@latest/slate-dark.css">
-<link rel="stylesheet" href="https://unpkg.com/@radix-ui/colors@latest/violet-dark.css">
-<link rel="stylesheet" href="https://unpkg.com/@radix-ui/colors@latest/cyan-dark.css">
-<link rel="stylesheet" href="https://unpkg.com/@catppuccin/palette/css/catppuccin.css">
 <style>
   /* ==============================================================
-     1. SISTEMA DE PALETAS DE COLORES Y VARIABLES (9 TEMAS)
+     1. SISTEMA DE PALETAS DE COLORES Y VARIABLES (16 TEMAS)
      ============================================================== */
   :root {
     --font-calibri: Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif;
@@ -28,305 +22,442 @@
     --font-title: var(--font-calibri);
     --font-subtitle: var(--font-calibri);
     --font-num: var(--font-calibri);
-    --on-accent: #090D16;
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
     --radius: 14px;
-
-    /* 1. TEMA POR DEFECTO: CYBER AURORA (Futurista con Open Props) */
-    --bg-body: #04060E;
-    --bg-gradient:
-      radial-gradient(60% 45% at 12% 0%, rgba(56, 189, 248, 0.16) 0%, transparent 60%),
-      radial-gradient(50% 45% at 92% 10%, rgba(168, 85, 247, 0.16) 0%, transparent 60%),
-      radial-gradient(45% 40% at 50% 100%, rgba(16, 185, 129, 0.10) 0%, transparent 65%),
-      #04060E;
-    --header-bg: rgba(7, 11, 22, 0.72);
-    --header-bg-solid: #090E1C;
-    --header-title: #F8FAFC;
-    --text-main: #E6EDF7;
-    --text-muted: #8B9BB4;
-    --text-tertiary: #556580;
-    --glass-bg: rgba(15, 23, 42, 0.48);
-    --glass-border: rgba(148, 163, 184, 0.14);
-    --card-bg: rgba(13, 19, 36, 0.62);
-    --input-bg: rgba(8, 13, 26, 0.78);
-    --input-border: rgba(56, 189, 248, 0.22);
-    --btn-bg: rgba(19, 29, 52, 0.72);
-    --btn-hover: rgba(56, 189, 248, 0.16);
-    --accent-gold: var(--cyan-4, #22D3EE);
-    --neon-red: var(--pink-5, #F43F5E);
-
-    --bg: var(--bg-body);
-    --surface: var(--card-bg);
-    --surface2: var(--header-bg-solid);
-    --border: var(--glass-border);
-    --border-light: var(--input-border);
-    --text: var(--text-main);
-    --accent: var(--accent-gold);
-    --accent-glow: rgba(34, 211, 238, 0.28);
-
-    --sys-green: var(--teal-4, #2DD4BF);
-    --sys-yellow: var(--yellow-4, #FACC15);
-    --sys-orange: var(--orange-4, #FB923C);
-    --sys-red: var(--pink-5, #FB7185);
-
-    --chart-1: #22D3EE; --chart-2: #A855F7; --chart-3: #2DD4BF; --chart-4: #F43F5E; --chart-5: #6366F1;
-    --chart-6: #FB923C; --chart-7: #FACC15; --chart-8: #38BDF8; --chart-9: #94A3B8; --chart-10: #E2E8F0;
   }
 
-  /* 2. LIGHT MODE (Frost & Indigo — SaaS Limpio) */
-  body.light-mode {
-    --bg-body: #F8FAFC;
-    --bg-gradient: linear-gradient(145deg, #F8FAFC 0%, #EEF2F7 100%);
-    --header-bg: rgba(255, 255, 255, 0.94);
-    --header-bg-solid: #FFFFFF;
-    --header-title: #0F172A;
-    --text-main: #1E293B;
-    --text-muted: #64748B;
-    --text-tertiary: #94A3B8;
-    --glass-bg: rgba(241, 245, 249, 0.85);
-    --glass-border: #E2E8F0;
-    --card-bg: #FFFFFF;
-    --input-bg: #F8FAFC;
-    --input-border: #CBD5E1;
-    --btn-bg: #F1F5F9;
-    --btn-hover: #E2E8F0;
-    --accent-gold: #4F46E5;
-    --neon-red: #E11D48;
-    --accent-glow: rgba(79, 70, 229, 0.18);
-
-    --sys-green: #059669;
-    --sys-yellow: #D97706;
-    --sys-orange: #EA580C;
-    --sys-red: #DC2626;
-
-    --chart-1: #4F46E5; --chart-2: #059669; --chart-3: #0284C7; --chart-4: #E11D48; --chart-5: #7C3AED;
-    --chart-6: #EA580C; --chart-7: #D97706; --chart-8: #0D9488; --chart-9: #64748B; --chart-10: #0F172A;
+  /* --- BASE PASTEL (2) --- */
+  body[data-theme="pastel-blue"] {
+    --bg: #F0F7FA; --surface: #FFFFFF; --surface2: #E1EFF6; --border: #C4DFED; --border-light: #DDF0F9;
+    --text: #2C3E50; --text-muted: #5C738A; --text-tertiary: #85A0B7;
+    --accent: #5CA4D3; --accent-hover: #4A8CBA; --accent-glow: rgba(92, 164, 211, 0.2); --on-accent: #FFFFFF;
+    --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
   }
 
-  /* 3. THEME GRAY (Monocromo Vercel / Apple) */
-  body.theme-gray {
-    --bg-body: #F4F4F5;
-    --bg-gradient: linear-gradient(145deg, #FAFAFA 0%, #F4F4F5 100%);
-    --header-bg: #FFFFFF;
-    --header-bg-solid: #FFFFFF;
-    --header-title: #09090B;
-    --text-main: #18181B;
-    --text-muted: #71717A;
-    --text-tertiary: #A1A1AA;
-    --glass-bg: rgba(244, 244, 245, 0.85);
-    --glass-border: #E4E4E7;
-    --card-bg: #FFFFFF;
-    --input-bg: #FAFAFA;
-    --input-border: #D4D4D8;
-    --btn-bg: #F4F4F5;
-    --btn-hover: #E4E4E7;
-    --accent-gold: #18181B;
-    --neon-red: #EF4444;
-    --accent-glow: rgba(24, 24, 27, 0.14);
-
-    --sys-green: #16A34A;
-    --sys-yellow: #CA8A04;
-    --sys-orange: #EA580C;
-    --sys-red: #DC2626;
-
-    --chart-1: #18181B; --chart-2: #52525B; --chart-3: #2563EB; --chart-4: #DC2626; --chart-5: #059669;
-    --chart-6: #D97706; --chart-7: #7C3AED; --chart-8: #0891B2; --chart-9: #A1A1AA; --chart-10: #3F3F46;
+  body[data-theme="pastel-green"] {
+    --bg: #F2FBF5; --surface: #FFFFFF; --surface2: #E6F4EA; --border: #CDE2D4; --border-light: #E1EFE6;
+    --text: #2D4035; --text-muted: #60796B; --text-tertiary: #8AA497;
+    --accent: #50A775; --accent-hover: #3D8C5F; --accent-glow: rgba(80, 167, 117, 0.2); --on-accent: #FFFFFF;
+    --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #ef4444;
   }
 
-  /* 4. THEME BLUE (Sky Pro — Texto Neutro Legible) */
-  body.theme-blue {
-    --bg-body: #F0F7FF;
-    --bg-gradient: linear-gradient(145deg, #F8FBFF 0%, #EAF4FF 100%);
-    --header-bg: #FFFFFF;
-    --header-bg-solid: #FFFFFF;
-    --header-title: #0C4A6E;
-    --text-main: #0F172A;
-    --text-muted: #475569;
-    --text-tertiary: #94A3B8;
-    --glass-bg: rgba(224, 242, 254, 0.65);
-    --glass-border: #CFE4F9;
-    --card-bg: #FFFFFF;
-    --input-bg: #F8FAFC;
-    --input-border: #BAE6FD;
-    --btn-bg: #F0F9FF;
-    --btn-hover: #E0F2FE;
-    --accent-gold: #0284C7;
-    --neon-red: #EF4444;
-    --accent-glow: rgba(2, 132, 199, 0.18);
-
-    --sys-green: #059669;
-    --sys-yellow: #D97706;
-    --sys-orange: #EA580C;
-    --sys-red: #E11D48;
-
-    --chart-1: #0284C7; --chart-2: #0F172A; --chart-3: #38BDF8; --chart-4: #E11D48; --chart-5: #10B981;
-    --chart-6: #F59E0B; --chart-7: #6366F1; --chart-8: #06B6D4; --chart-9: #64748B; --chart-10: #7DD3FC;
+  /* --- CLARAS INNOVADORAS CON TEXTURAS Y EFECTOS (5) --- */
+  body[data-theme="arctic-glass"] {
+    --bg: #E6F2FF; --surface: rgba(255, 255, 255, 0.68); --surface2: rgba(255, 255, 255, 0.52);
+    --border: rgba(255, 255, 255, 0.72); --border-light: rgba(0, 122, 255, 0.12);
+    --text: #0F172A; --text-muted: #475569; --text-tertiary: #64748B;
+    --accent: #007AFF; --accent-hover: #0062CC; --accent-glow: rgba(0, 122, 255, 0.22); --on-accent: #FFFFFF;
+    --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #ef4444;
+    background: linear-gradient(135deg, #E6F2FF 0%, #EEF4FF 50%, #F4F0FF 100%) !important;
   }
 
-  /* 5. THEME PINK (Rose Modern — Texto Neutro Legible) */
-  body.theme-pink {
-    --bg-body: #FFF5F7;
-    --bg-gradient: linear-gradient(145deg, #FFF9FA 0%, #FFEBF0 100%);
-    --header-bg: #FFFFFF;
-    --header-bg-solid: #FFFFFF;
-    --header-title: #881337;
-    --text-main: #18181B;
-    --text-muted: #6B7280;
-    --text-tertiary: #9CA3AF;
-    --glass-bg: rgba(255, 228, 230, 0.6);
-    --glass-border: #FECDD3;
-    --card-bg: #FFFFFF;
-    --input-bg: #FFF9FA;
-    --input-border: #FDA4AF;
-    --btn-bg: #FFF1F2;
-    --btn-hover: #FFE4E6;
-    --accent-gold: #E11D48;
-    --neon-red: #DC2626;
-    --accent-glow: rgba(225, 29, 72, 0.18);
-
-    --sys-green: #059669;
-    --sys-yellow: #D97706;
-    --sys-orange: #EA580C;
-    --sys-red: #BE123C;
-
-    --chart-1: #E11D48; --chart-2: #881337; --chart-3: #FB7185; --chart-4: #8B5CF6; --chart-5: #10B981;
-    --chart-6: #F59E0B; --chart-7: #0EA5E9; --chart-8: #EC4899; --chart-9: #6B7280; --chart-10: #FDA4AF;
+  body[data-theme="blueprint-industrial"] {
+    --bg: #F7F8FA; --surface: #FFFFFF; --surface2: #EEF1F6; --border: #1E293B; --border-light: #CBD5E1;
+    --text: #111827; --text-muted: #4B5563; --text-tertiary: #6B7280;
+    --accent: #FF5A1F; --accent-hover: #E0430B; --accent-glow: rgba(255, 90, 31, 0.22); --on-accent: #FFFFFF;
+    --sys-green: #16a34a; --sys-yellow: #d97706; --sys-red: #dc2626;
+    background-color: #F7F8FA !important;
+    background-image: radial-gradient(rgba(15, 23, 42, 0.16) 1px, transparent 1px) !important;
+    background-size: 20px 20px !important;
   }
 
-  /* 6. THEME GREEN (Emerald Clean — Verde Moderno) */
-  body.theme-green {
-    --bg-body: #F3FAF7;
-    --bg-gradient: linear-gradient(145deg, #F8FDFB 0%, #E8F5EF 100%);
-    --header-bg: #FFFFFF;
-    --header-bg-solid: #FFFFFF;
-    --header-title: #064E3B;
-    --text-main: #0F291E;
-    --text-muted: #4B6B5C;
-    --text-tertiary: #7FA090;
-    --glass-bg: rgba(209, 250, 229, 0.55);
-    --glass-border: #C6E7D8;
-    --card-bg: #FFFFFF;
-    --input-bg: #F8FCFA;
-    --input-border: #A7DCC5;
-    --btn-bg: #ECFDF5;
-    --btn-hover: #D1FAE5;
-    --accent-gold: #059669;
-    --neon-red: #DC2626;
-    --accent-glow: rgba(5, 150, 105, 0.18);
-
-    --sys-green: #059669;
-    --sys-yellow: #D97706;
-    --sys-orange: #EA580C;
-    --sys-red: #DC2626;
-
-    --chart-1: #059669; --chart-2: #064E3B; --chart-3: #34D399; --chart-4: #DC2626; --chart-5: #D97706;
-    --chart-6: #0284C7; --chart-7: #10B981; --chart-8: #0D9488; --chart-9: #4B6B5C; --chart-10: #A7F3D0;
+  body[data-theme="matte-ceramic"] {
+    --bg: #ECEEF2; --surface: #ECEEF2; --surface2: #E4E7EC; --border: rgba(255, 255, 255, 0.65); --border-light: rgba(176, 179, 188, 0.35);
+    --text: #1E293B; --text-muted: #526071; --text-tertiary: #7B8794;
+    --accent: #0D9488; --accent-hover: #0F766E; --accent-glow: rgba(13, 148, 136, 0.22); --on-accent: #FFFFFF;
+    --sys-green: #059669; --sys-yellow: #d97706; --sys-red: #dc2626;
+    background: #ECEEF2 !important;
   }
 
-  body.light-mode, body.theme-gray, body.theme-blue, body.theme-pink, body.theme-green { --on-accent: #FFFFFF; }
-
-  /* 7. OPEN PROPS — Cyber Neon (argyleink/open-props) */
-  body.theme-openprops {
-    --on-accent: #050814;
-    --bg-body: #04060E;
-    --bg-gradient:
-      radial-gradient(60% 45% at 10% 0%, rgba(34, 211, 238, 0.18) 0%, transparent 60%),
-      radial-gradient(50% 45% at 92% 8%, rgba(168, 85, 247, 0.18) 0%, transparent 60%),
-      #04060E;
-    --header-bg: rgba(7, 11, 22, 0.78);
-    --header-bg-solid: #090E1C;
-    --header-title: #F8FAFC;
-    --text-main: var(--gray-1, #F1F5F9);
-    --text-muted: var(--gray-5, #94A3B8);
-    --text-tertiary: var(--gray-6, #64748B);
-    --glass-bg: rgba(15, 23, 42, 0.55);
-    --glass-border: rgba(34, 211, 238, 0.18);
-    --card-bg: rgba(13, 19, 36, 0.68);
-    --input-bg: rgba(8, 13, 26, 0.85);
-    --input-border: rgba(34, 211, 238, 0.25);
-    --btn-bg: rgba(19, 29, 52, 0.78);
-    --btn-hover: rgba(34, 211, 238, 0.16);
-    --accent-gold: var(--cyan-4, #22D3EE);
-    --neon-red: var(--pink-5, #F43F5E);
-    --accent-glow: rgba(34, 211, 238, 0.3);
-
-    --sys-green: var(--teal-4, #2DD4BF);
-    --sys-yellow: var(--yellow-4, #FACC15);
-    --sys-orange: var(--orange-4, #FB923C);
-    --sys-red: var(--pink-5, #FB7185);
-
-    --chart-1: #22D3EE; --chart-2: #A855F7; --chart-3: #2DD4BF; --chart-4: #F43F5E; --chart-5: #6366F1;
-    --chart-6: #FB923C; --chart-7: #FACC15; --chart-8: #38BDF8; --chart-9: #94A3B8; --chart-10: #E2E8F0;
+  body[data-theme="living-solstice"] {
+    --bg: #FFF4EC; --surface: rgba(255, 255, 255, 0.78); --surface2: rgba(255, 255, 255, 0.58);
+    --border: rgba(99, 102, 241, 0.2); --border-light: rgba(99, 102, 241, 0.1);
+    --text: #1E1B4B; --text-muted: #5B5884; --text-tertiary: #817EA8;
+    --accent: #6366F1; --accent-hover: #4F46E5; --accent-glow: rgba(99, 102, 241, 0.22); --on-accent: #FFFFFF;
+    --sys-green: #10b981; --sys-yellow: #f59e0b; --sys-red: #ef4444;
+    background: linear-gradient(125deg, #FFF4EC, #F3ECFF, #EBF8FF, #FFF4EC) !important;
+    background-size: 300% 300% !important;
+    animation: solsticeShift 18s ease infinite;
   }
 
-  /* 8. RADIX UI — Linear / Vercel Dark (radix-ui/colors) */
-  body.theme-radix {
-    --on-accent: #FFFFFF;
-    --bg-body: var(--slate-1, #111113);
-    --bg-gradient:
-      radial-gradient(55% 40% at 80% 0%, rgba(110, 86, 207, 0.16) 0%, transparent 60%),
-      var(--slate-1, #111113);
-    --header-bg: rgba(17, 17, 19, 0.86);
-    --header-bg-solid: var(--slate-2, #18191B);
-    --header-title: var(--slate-12, #EDEEF0);
-    --text-main: var(--slate-12, #EDEEF0);
-    --text-muted: var(--slate-11, #B0B4BA);
-    --text-tertiary: var(--slate-9, #696E77);
-    --glass-bg: rgba(24, 25, 27, 0.72);
-    --glass-border: var(--slate-6, #363A3F);
-    --card-bg: rgba(24, 25, 27, 0.86);
-    --input-bg: var(--slate-3, #212225);
-    --input-border: var(--slate-7, #43484E);
-    --btn-bg: var(--slate-3, #212225);
-    --btn-hover: var(--slate-4, #272A2D);
-    --accent-gold: var(--violet-9, #6E56CF);
-    --neon-red: #E5484D;
-    --accent-glow: rgba(110, 86, 207, 0.32);
-
-    --sys-green: #30A46C;
-    --sys-yellow: #FFB224;
-    --sys-orange: #F76B15;
-    --sys-red: #E5484D;
-
-    --chart-1: var(--violet-9, #6E56CF); --chart-2: var(--cyan-9, #00A2C7); --chart-3: #30A46C; --chart-4: #E5484D; --chart-5: var(--violet-11, #BAA7FF);
-    --chart-6: #F76B15; --chart-7: #FFB224; --chart-8: var(--cyan-11, #4CCCE6); --chart-9: var(--slate-11, #B0B4BA); --chart-10: var(--slate-12, #EDEEF0);
+  body[data-theme="matcha-washi"] {
+    --bg: #F4F3EE; --surface: rgba(255, 255, 255, 0.85); --surface2: #EAE8DF; --border: #DDDAD0; --border-light: #E8E6DC;
+    --text: #2B332C; --text-muted: #5E6B5F; --text-tertiary: #889589;
+    --accent: #4A7C59; --accent-hover: #3A6347; --accent-glow: rgba(74, 124, 89, 0.2); --on-accent: #FFFFFF;
+    --sys-green: #16a34a; --sys-yellow: #ca8a04; --sys-red: #dc2626;
+    background-color: #F4F3EE !important;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='washi'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23washi)' opacity='0.03'/%3E%3C/svg%3E") !important;
   }
 
-  /* 9. CATPPUCCIN — Mocha Tech (catppuccin/palette) */
-  body.theme-catppuccin {
-    --on-accent: var(--ctp-mocha-crust, #11111B);
-    --bg-body: var(--ctp-mocha-crust, #11111B);
-    --bg-gradient:
-      radial-gradient(55% 45% at 15% 0%, rgba(203, 166, 247, 0.14) 0%, transparent 60%),
-      radial-gradient(45% 40% at 88% 100%, rgba(116, 199, 236, 0.12) 0%, transparent 60%),
-      var(--ctp-mocha-crust, #11111B);
-    --header-bg: rgba(24, 24, 37, 0.85);
-    --header-bg-solid: var(--ctp-mocha-mantle, #181825);
-    --header-title: var(--ctp-mocha-text, #CDD6F4);
-    --text-main: var(--ctp-mocha-text, #CDD6F4);
-    --text-muted: var(--ctp-mocha-subtext0, #A6ADC8);
-    --text-tertiary: var(--ctp-mocha-overlay1, #7F849C);
-    --glass-bg: rgba(30, 30, 46, 0.72);
-    --glass-border: var(--ctp-mocha-surface1, #45475A);
-    --card-bg: rgba(30, 30, 46, 0.78);
-    --input-bg: var(--ctp-mocha-surface0, #313244);
-    --input-border: var(--ctp-mocha-surface1, #45475A);
-    --btn-bg: var(--ctp-mocha-surface0, #313244);
-    --btn-hover: var(--ctp-mocha-surface1, #45475A);
-    --accent-gold: var(--ctp-mocha-mauve, #CBA6F7);
-    --neon-red: var(--ctp-mocha-red, #F38BA8);
-    --accent-glow: rgba(203, 166, 247, 0.28);
+  /* --- CLARAS EDITORIALES (1) --- */
+  body[data-theme="peach-graphite"] {
+    --bg: #FFF6F0; --surface: #FFFFFF; --surface2: #FDEAE0; --border: #F6D2C1; --border-light: #FCE3D6;
+    --text: #2B2D42; --text-muted: #5C6078; --text-tertiary: #8D92A8;
+    --accent: #DF6449; --accent-hover: #C54E34; --accent-glow: rgba(223, 100, 73, 0.2); --on-accent: #FFFFFF;
+    --sys-green: #16a34a; --sys-yellow: #ea580c; --sys-red: #dc2626;
+  }
 
-    --sys-green: var(--ctp-mocha-green, #A6E3A1);
-    --sys-yellow: var(--ctp-mocha-yellow, #F9E2AF);
-    --sys-orange: var(--ctp-mocha-peach, #FAB387);
-    --sys-red: var(--ctp-mocha-red, #F38BA8);
+  /* --- OSCURAS INNOVADORAS CON TEXTURAS Y EFECTOS (5) --- */
+  body[data-theme="aurora-boreal"] {
+    --bg: #070B14; --surface: rgba(15, 23, 42, 0.72); --surface2: rgba(30, 41, 59, 0.65);
+    --border: rgba(148, 163, 184, 0.2); --border-light: rgba(56, 189, 248, 0.16);
+    --text: #F1F5F9; --text-muted: #94A3B8; --text-tertiary: #64748B;
+    --accent: #38BDF8; --accent-hover: #0EA5E9; --accent-glow: rgba(56, 189, 248, 0.26); --on-accent: #070B14;
+    --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+    background: #070B14 !important;
+  }
 
-    --chart-1: var(--ctp-mocha-mauve, #CBA6F7); --chart-2: var(--ctp-mocha-sapphire, #74C7EC); --chart-3: var(--ctp-mocha-green, #A6E3A1);
-    --chart-4: var(--ctp-mocha-red, #F38BA8); --chart-5: var(--ctp-mocha-peach, #FAB387); --chart-6: var(--ctp-mocha-yellow, #F9E2AF);
-    --chart-7: var(--ctp-mocha-pink, #F5C2E7); --chart-8: var(--ctp-mocha-teal, #94E2D5); --chart-9: var(--ctp-mocha-subtext0, #A6ADC8); --chart-10: var(--ctp-mocha-text, #CDD6F4);
+  body[data-theme="carbon-lime"] {
+    --bg: #0E1012; --surface: #171A1E; --surface2: #1F242A; --border: #2A3038; --border-light: rgba(163, 230, 53, 0.14);
+    --text: #F8FAFC; --text-muted: #9CA3AF; --text-tertiary: #6B7280;
+    --accent: #A3E635; --accent-hover: #84CC16; --accent-glow: rgba(163, 230, 53, 0.3); --on-accent: #0E1012;
+    --sys-green: #a3e635; --sys-yellow: #facc15; --sys-red: #f87171;
+    background-color: #0E1012 !important;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 6px),
+      repeating-linear-gradient(-45deg, rgba(0,0,0,0.3) 0px, rgba(0,0,0,0.3) 2px, transparent 2px, transparent 6px) !important;
+  }
+
+  body[data-theme="cyber-holo"] {
+    --bg: #0B0A16; --surface: rgba(22, 20, 42, 0.78); --surface2: rgba(34, 30, 64, 0.78);
+    --border: rgba(34, 211, 238, 0.28); --border-light: rgba(232, 121, 249, 0.18);
+    --text: #F5F3FF; --text-muted: #A5A1C8; --text-tertiary: #75709E;
+    --accent: #22D3EE; --accent-hover: #E879F9; --accent-glow: rgba(232, 121, 249, 0.28); --on-accent: #0B0A16;
+    --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #fb7185;
+    background: radial-gradient(circle at 20% 20%, rgba(34,211,238,0.1), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(232,121,249,0.12), transparent 45%), #0B0A16 !important;
+  }
+
+  body[data-theme="logistics-radar"] {
+    --bg: #090F1A; --surface: #10192B; --surface2: #162238; --border: #1E3252; --border-light: rgba(6, 182, 212, 0.2);
+    --text: #E2E8F0; --text-muted: #7E93B0; --text-tertiary: #536885;
+    --accent: #3B82F6; --accent-hover: #06B6D4; --accent-glow: rgba(6, 182, 212, 0.28); --on-accent: #FFFFFF;
+    --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+    background-color: #090F1A !important;
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px) !important;
+    background-size: 24px 24px !important;
+  }
+
+  body[data-theme="volcano-embers"] {
+    --bg: #110D0C; --surface: #1C1614; --surface2: #261D1A; --border: #3B2B25; --border-light: rgba(249, 115, 22, 0.2);
+    --text: #FAF5F0; --text-muted: #B59E94; --text-tertiary: #846E65;
+    --accent: #F97316; --accent-hover: #EA580C; --accent-glow: rgba(249, 115, 22, 0.28); --on-accent: #110D0C;
+    --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+    background-color: #110D0C !important;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='basalt'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23basalt)' opacity='0.06'/%3E%3C/svg%3E") !important;
+  }
+
+  /* --- OSCURAS EDITORIALES (3) --- */
+  body[data-theme="obsidian-amber"] {
+    --bg: #121214; --surface: #1C1C20; --surface2: #26262C; --border: #383842; --border-light: rgba(245, 158, 11, 0.16);
+    --text: #F4F4F5; --text-muted: #A1A1AA; --text-tertiary: #71717A;
+    --accent: #F59E0B; --accent-hover: #D97706; --accent-glow: rgba(245, 158, 11, 0.24); --on-accent: #121214;
+    --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+  }
+
+  body[data-theme="plum-rosegold"] {
+    --bg: #16111B; --surface: #211929; --surface2: #2C2237; --border: #423352; --border-light: rgba(232, 121, 169, 0.16);
+    --text: #F5EEF8; --text-muted: #B6A2C4; --text-tertiary: #816D91;
+    --accent: #E879A9; --accent-hover: #DB5C94; --accent-glow: rgba(232, 121, 169, 0.24); --on-accent: #16111B;
+    --sys-green: #4ade80; --sys-yellow: #facc15; --sys-red: #fb7185;
+  }
+
+  body[data-theme="indigo-coral"] {
+    --bg: #111322; --surface: #1B1E34; --surface2: #252946; --border: #383E66; --border-light: rgba(255, 107, 107, 0.16);
+    --text: #EEF0FF; --text-muted: #A0A7CE; --text-tertiary: #6E76A3;
+    --accent: #FF6B6B; --accent-hover: #F25252; --accent-glow: rgba(255, 107, 107, 0.24); --on-accent: #111322;
+    --sys-green: #34d399; --sys-yellow: #fbbf24; --sys-red: #f87171;
+  }
+
+  /* Mapeo de compatibilidad con tokens internos del Hub */
+  body[data-theme] {
+    --bg-body: var(--bg);
+    --bg-gradient: var(--bg);
+    --header-bg: var(--surface);
+    --header-bg-solid: var(--surface2);
+    --header-title: var(--text);
+    --text-main: var(--text);
+    --glass-bg: var(--surface2);
+    --glass-border: var(--border);
+    --card-bg: var(--surface);
+    --input-bg: var(--surface2);
+    --input-border: var(--border);
+    --btn-bg: var(--surface2);
+    --btn-hover: var(--border-light);
+    --accent-gold: var(--accent);
+    --neon-red: var(--sys-red);
+    --sys-orange: #f97316;
+
+    --chart-1: var(--accent);
+    --chart-2: var(--sys-green);
+    --chart-3: #38bdf8;
+    --chart-4: var(--sys-red);
+    --chart-5: #a78bfa;
+    --chart-6: var(--sys-orange);
+    --chart-7: var(--sys-yellow);
+    --chart-8: #14b8a6;
+    --chart-9: var(--text-muted);
+    --chart-10: var(--text);
+  }
+
+  select option, select optgroup {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  /* --- EFECTOS Y ANIMACIONES DE LAS 10 PALETAS INNOVADORAS --- */
+  @keyframes solsticeShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes auroraFloat { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(3%, -3%) scale(1.06); } }
+  @keyframes holoBorder { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+  @keyframes radarPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45); } 50% { box-shadow: 0 0 12px 2px rgba(6, 182, 212, 0.25); } }
+
+  body[data-theme]::before {
+    content: '';
+    position: fixed;
+    inset: -10%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .header, #welcome-message, #main-content { position: relative; }
+  #welcome-message, #main-content { z-index: 1; }
+
+  /* 1. Cristal Ártico: blur 16px + brillo especular superior */
+  body[data-theme="arctic-glass"] .kpi-card,
+  body[data-theme="arctic-glass"] .chart-box,
+  body[data-theme="arctic-glass"] .filters-box,
+  body[data-theme="arctic-glass"] .start-card,
+  body[data-theme="arctic-glass"] .pl-filters,
+  body[data-theme="arctic-glass"] .pl-table-wrap,
+  body[data-theme="arctic-glass"] .comparador-header-box,
+  body[data-theme="arctic-glass"] .comp-chart-card,
+  body[data-theme="arctic-glass"] .modal-content,
+  body[data-theme="arctic-glass"] .confirm-box,
+  body[data-theme="arctic-glass"] .settings-menu,
+  body[data-theme="arctic-glass"] .dropdown-content {
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 28px rgba(0, 122, 255, 0.08);
+  }
+  body[data-theme="arctic-glass"] .dropdown-content,
+  body[data-theme="arctic-glass"] .settings-menu,
+  body[data-theme="arctic-glass"] .modal-content {
+    background: rgba(255, 255, 255, 0.88);
+  }
+
+  /* 2. Blueprint Industrial: sombra sólida desplazada + hundimiento al clic */
+  body[data-theme="blueprint-industrial"] .kpi-card,
+  body[data-theme="blueprint-industrial"] .chart-box,
+  body[data-theme="blueprint-industrial"] .filters-box,
+  body[data-theme="blueprint-industrial"] .start-card,
+  body[data-theme="blueprint-industrial"] .pl-filters,
+  body[data-theme="blueprint-industrial"] .pl-table-wrap,
+  body[data-theme="blueprint-industrial"] .comparador-header-box,
+  body[data-theme="blueprint-industrial"] .comp-chart-card,
+  body[data-theme="blueprint-industrial"] .modal-content,
+  body[data-theme="blueprint-industrial"] .confirm-box,
+  body[data-theme="blueprint-industrial"] .settings-menu {
+    border: 1.5px solid #1E293B;
+    box-shadow: 3px 3px 0 #1E293B;
+  }
+  body[data-theme="blueprint-industrial"] .filter-btn,
+  body[data-theme="blueprint-industrial"] .pl-btn-export,
+  body[data-theme="blueprint-industrial"] .btn-toggle-charts,
+  body[data-theme="blueprint-industrial"] .btn-view-all,
+  body[data-theme="blueprint-industrial"] .settings-btn,
+  body[data-theme="blueprint-industrial"] .dropdown-btn,
+  body[data-theme="blueprint-industrial"] .cf-btn {
+    border: 1.5px solid #1E293B;
+    box-shadow: 3px 3px 0 #1E293B;
+  }
+  body[data-theme="blueprint-industrial"] button:not(.modal-close):active {
+    transform: translate(2px, 2px) !important;
+    box-shadow: 1px 1px 0 #1E293B !important;
+  }
+
+  /* 3. Cerámica Mate: neumorfismo táctil + inputs hundidos inset */
+  body[data-theme="matte-ceramic"] .kpi-card,
+  body[data-theme="matte-ceramic"] .chart-box,
+  body[data-theme="matte-ceramic"] .filters-box,
+  body[data-theme="matte-ceramic"] .start-card,
+  body[data-theme="matte-ceramic"] .pl-filters,
+  body[data-theme="matte-ceramic"] .pl-table-wrap,
+  body[data-theme="matte-ceramic"] .comparador-header-box,
+  body[data-theme="matte-ceramic"] .comp-chart-card,
+  body[data-theme="matte-ceramic"] .modal-content,
+  body[data-theme="matte-ceramic"] .confirm-box,
+  body[data-theme="matte-ceramic"] .settings-menu {
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: -6px -6px 14px rgba(255, 255, 255, 0.9), 6px 6px 14px rgba(176, 179, 188, 0.45);
+  }
+  body[data-theme="matte-ceramic"] input:not([type="checkbox"]),
+  body[data-theme="matte-ceramic"] select {
+    border: 1px solid transparent;
+    box-shadow: inset 3px 3px 6px rgba(176, 179, 188, 0.45), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+  }
+
+  /* 4. Solsticio Vivo: paneles semitransparentes */
+  body[data-theme="living-solstice"] .kpi-card,
+  body[data-theme="living-solstice"] .chart-box,
+  body[data-theme="living-solstice"] .filters-box,
+  body[data-theme="living-solstice"] .start-card,
+  body[data-theme="living-solstice"] .pl-filters,
+  body[data-theme="living-solstice"] .pl-table-wrap,
+  body[data-theme="living-solstice"] .comparador-header-box,
+  body[data-theme="living-solstice"] .comp-chart-card,
+  body[data-theme="living-solstice"] .modal-content,
+  body[data-theme="living-solstice"] .settings-menu,
+  body[data-theme="living-solstice"] .dropdown-content {
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  }
+  body[data-theme="living-solstice"] .dropdown-content,
+  body[data-theme="living-solstice"] .settings-menu,
+  body[data-theme="living-solstice"] .modal-content {
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  /* 5. Matcha & Papel Washi: sombras flotantes cálidas en hover */
+  body[data-theme="matcha-washi"] .kpi-card:hover,
+  body[data-theme="matcha-washi"] .chart-box:hover,
+  body[data-theme="matcha-washi"] .start-card:hover,
+  body[data-theme="matcha-washi"] .comp-chart-card:hover {
+    box-shadow: 0 14px 28px -6px rgba(107, 94, 71, 0.18), 0 6px 12px -4px rgba(74, 124, 89, 0.12);
+  }
+
+  /* 6. Aurora Boreal: dos halos flotantes + dark glass blur 18px */
+  body[data-theme="aurora-boreal"]::before {
+    background:
+      radial-gradient(circle at 18% 25%, rgba(16, 185, 129, 0.22) 0%, transparent 42%),
+      radial-gradient(circle at 82% 75%, rgba(139, 92, 246, 0.24) 0%, transparent 45%) !important;
+    animation: auroraFloat 14s ease-in-out infinite alternate;
+    opacity: 1 !important;
+  }
+  body[data-theme="aurora-boreal"] .kpi-card,
+  body[data-theme="aurora-boreal"] .chart-box,
+  body[data-theme="aurora-boreal"] .filters-box,
+  body[data-theme="aurora-boreal"] .start-card,
+  body[data-theme="aurora-boreal"] .pl-filters,
+  body[data-theme="aurora-boreal"] .pl-table-wrap,
+  body[data-theme="aurora-boreal"] .comparador-header-box,
+  body[data-theme="aurora-boreal"] .comp-chart-card,
+  body[data-theme="aurora-boreal"] .modal-content,
+  body[data-theme="aurora-boreal"] .settings-menu,
+  body[data-theme="aurora-boreal"] .dropdown-content {
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  }
+  body[data-theme="aurora-boreal"] .dropdown-content,
+  body[data-theme="aurora-boreal"] .settings-menu,
+  body[data-theme="aurora-boreal"] .modal-content {
+    background: rgba(15, 23, 42, 0.92);
+  }
+
+  /* 7. Fibra de Carbono & Lima: glow verde ácido solo en hover/focus */
+  body[data-theme="carbon-lime"] .kpi-card:hover,
+  body[data-theme="carbon-lime"] .chart-box:hover,
+  body[data-theme="carbon-lime"] .start-card:hover,
+  body[data-theme="carbon-lime"] .comp-chart-card:hover,
+  body[data-theme="carbon-lime"] input:not([type="checkbox"]):focus,
+  body[data-theme="carbon-lime"] select:focus,
+  body[data-theme="carbon-lime"] .filter-btn:hover,
+  body[data-theme="carbon-lime"] .pl-btn-export:hover,
+  body[data-theme="carbon-lime"] .btn-toggle-charts:hover,
+  body[data-theme="carbon-lime"] .btn-view-all:hover,
+  body[data-theme="carbon-lime"] .settings-btn:hover {
+    border-color: #A3E635 !important;
+    box-shadow: 0 0 18px rgba(163, 230, 53, 0.34) !important;
+  }
+
+  /* 8. Cyber-Vidrio Holográfico: borde degradado iridiscente animado */
+  body[data-theme="cyber-holo"] .kpi-card,
+  body[data-theme="cyber-holo"] .chart-box,
+  body[data-theme="cyber-holo"] .filters-box,
+  body[data-theme="cyber-holo"] .start-card,
+  body[data-theme="cyber-holo"] .pl-filters,
+  body[data-theme="cyber-holo"] .pl-table-wrap,
+  body[data-theme="cyber-holo"] .comparador-header-box,
+  body[data-theme="cyber-holo"] .comp-chart-card,
+  body[data-theme="cyber-holo"] .modal-content,
+  body[data-theme="cyber-holo"] .settings-menu,
+  body[data-theme="cyber-holo"] .dropdown-content {
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  body[data-theme="cyber-holo"] .dropdown-content,
+  body[data-theme="cyber-holo"] .settings-menu,
+  body[data-theme="cyber-holo"] .modal-content {
+    background: rgba(22, 20, 42, 0.94);
+  }
+  body[data-theme="cyber-holo"] .filter-btn,
+  body[data-theme="cyber-holo"] .pl-btn-export,
+  body[data-theme="cyber-holo"] .kpi-card::before,
+  body[data-theme="cyber-holo"] .start-card::before {
+    background-image: linear-gradient(90deg, #22D3EE, #E879F9, #22D3EE);
+    background-size: 200% 200%;
+    animation: holoBorder 4s linear infinite;
+  }
+  body[data-theme="cyber-holo"] input:not([type="checkbox"]):focus,
+  body[data-theme="cyber-holo"] select:focus {
+    background-image: none;
+    border-color: #E879F9;
+    box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.4), 0 0 16px rgba(232, 121, 249, 0.35);
+  }
+
+  /* 9. Radar Logístico: línea superior luminosa 2px + pulso suave en badges */
+  body[data-theme="logistics-radar"] .kpi-card,
+  body[data-theme="logistics-radar"] .chart-box,
+  body[data-theme="logistics-radar"] .filters-box,
+  body[data-theme="logistics-radar"] .start-card,
+  body[data-theme="logistics-radar"] .pl-filters,
+  body[data-theme="logistics-radar"] .pl-table-wrap,
+  body[data-theme="logistics-radar"] .comparador-header-box,
+  body[data-theme="logistics-radar"] .comp-chart-card {
+    border-top: 2px solid #06B6D4;
+    box-shadow: 0 -2px 14px rgba(6, 182, 212, 0.16), 0 8px 24px rgba(0, 0, 0, 0.45);
+  }
+  body[data-theme="logistics-radar"] .kpi-card::before,
+  body[data-theme="logistics-radar"] .start-card::before {
+    display: none;
+  }
+  body[data-theme="logistics-radar"] .header-cc,
+  body[data-theme="logistics-radar"] .pl-parque-pill {
+    animation: radarPulse 2.4s ease-in-out infinite;
+  }
+
+  /* 10. Volcán & Brasas: sombras cobrizas + destello shimmer diagonal en hover */
+  body[data-theme="volcano-embers"] .kpi-card,
+  body[data-theme="volcano-embers"] .chart-box,
+  body[data-theme="volcano-embers"] .filters-box,
+  body[data-theme="volcano-embers"] .start-card,
+  body[data-theme="volcano-embers"] .pl-filters,
+  body[data-theme="volcano-embers"] .pl-table-wrap,
+  body[data-theme="volcano-embers"] .comparador-header-box,
+  body[data-theme="volcano-embers"] .comp-chart-card {
+    box-shadow: 0 10px 26px rgba(249, 115, 22, 0.12), 0 4px 12px rgba(0, 0, 0, 0.5);
+  }
+  body[data-theme="volcano-embers"] .kpi-card,
+  body[data-theme="volcano-embers"] .chart-box,
+  body[data-theme="volcano-embers"] .start-card,
+  body[data-theme="volcano-embers"] .comp-chart-card {
+    position: relative;
+    overflow: hidden;
+  }
+  body[data-theme="volcano-embers"] .kpi-card::after,
+  body[data-theme="volcano-embers"] .chart-box::after,
+  body[data-theme="volcano-embers"] .start-card::after,
+  body[data-theme="volcano-embers"] .comp-chart-card::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+    background: linear-gradient(115deg, transparent 30%, rgba(249, 115, 22, 0.18) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform 0.65s ease;
+  }
+  body[data-theme="volcano-embers"] .kpi-card:hover::after,
+  body[data-theme="volcano-embers"] .chart-box:hover::after,
+  body[data-theme="volcano-embers"] .start-card:hover::after,
+  body[data-theme="volcano-embers"] .comp-chart-card:hover::after {
+    transform: translateX(120%);
   }
 
   /* ==============================================================
@@ -534,7 +665,7 @@
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.28);
   }
   .kpi-card::before, .start-card::before {
-    background: linear-gradient(90deg, var(--accent-gold), #A855F7);
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
   }
 
   /* PESTAÑAS FIJAS CON ESTILO GLASS */
@@ -712,7 +843,7 @@
     transition: transform 0.3s;
   }
   input[type="checkbox"].ios-switch:checked { background: var(--accent-gold); border-color: var(--accent-gold); }
-  input[type="checkbox"].ios-switch:checked::after { transform: translateX(15px); background: #111; }
+  input[type="checkbox"].ios-switch:checked::after { transform: translateX(15px); background: var(--on-accent); }
 
   .filters-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--glass-border); }
   
@@ -945,7 +1076,9 @@
     box-shadow: 0 4px 12px var(--accent-glow);
   }
   .filter-btn:hover, .pl-btn-export:hover {
-    filter: brightness(1.12);
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--on-accent);
     transform: translateY(-1px);
     box-shadow: 0 6px 18px var(--accent-glow);
   }
@@ -1295,14 +1428,23 @@
   .cc-opt.has-data .cc-dot { background: var(--sys-green); border-color: var(--sys-green); }
   .cc-opt.active .cc-dot { background: var(--on-accent); border-color: var(--on-accent); }
 
-  .theme-swatches { display: flex; gap: 12px; flex-wrap: wrap; }
-  .theme-swatch {
-    width: 30px; height: 30px; border-radius: 50%; cursor: pointer; padding: 0;
-    background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-ac) 50%);
-    border: 2px solid var(--glass-border); transition: transform 0.15s ease, box-shadow 0.15s ease;
+  .theme-select {
+    height: 32px;
+    padding: 0 10px;
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font: 700 12px/1 var(--font-main);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    max-width: 230px;
   }
-  .theme-swatch:hover { transform: scale(1.12); }
-  .theme-swatch.active { box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4px var(--accent-gold); }
+  .theme-select:hover, .theme-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+  }
 
   .sm-item {
     display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; margin-top: 2px;
@@ -1359,9 +1501,22 @@
     opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 6000;
   }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media print {
+    body, body[data-theme], #main-content, .card, .chart-box, .kpi-card, .filters-box, .pl-table-wrap, .start-card, .comp-chart-card {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #000000 !important;
+      box-shadow: none !important;
+      animation: none !important;
+    }
+    body[data-theme]::before, .kpi-card::after, .chart-box::after, .start-card::after, .comp-chart-card::after { display: none !important; }
+    th, td { color: #000000 !important; background: #ffffff !important; border-color: #cccccc !important; }
+    .header-actions, .tabs-container, .global-filters-container, .pl-sticky-area, .controls { display: none !important; }
+  }
 </style>
 </head>
-<body>
+<body data-theme="pastel-blue">
 
 <!-- PRECARGA DE LOGO EN CACHÉ (ALOJADO EN GITHUB JUNTO AL HTML) -->
 <img src="LOGO.png" id="hiddenLogo" style="display:none;" alt="Cache Logo">
@@ -1378,6 +1533,30 @@
   
   <div class="header-actions">
       <div class="action-row">
+        <select id="theme-selector" class="theme-select" onchange="ThemeManager.setTheme(this.value)" title="Cambiar paleta de colores" aria-label="Cambiar paleta de colores">
+          <optgroup label="Base Pastel">
+            <option value="pastel-blue" selected>Azul Pastel</option>
+            <option value="pastel-green">Verde Pastel</option>
+          </optgroup>
+          <optgroup label="Claras Innovadoras (Texturas y Efectos)">
+            <option value="arctic-glass">Cristal Ártico</option>
+            <option value="blueprint-industrial">Blueprint Industrial</option>
+            <option value="matte-ceramic">Cerámica Mate</option>
+            <option value="living-solstice">Solsticio Vivo</option>
+            <option value="matcha-washi">Matcha &amp; Papel Washi</option>
+            <option value="peach-graphite">Durazno &amp; Grafito</option>
+          </optgroup>
+          <optgroup label="Oscuras Innovadoras (Texturas y Efectos)">
+            <option value="aurora-boreal">Aurora Boreal</option>
+            <option value="carbon-lime">Fibra de Carbono &amp; Lima</option>
+            <option value="cyber-holo">Cyber-Vidrio Holográfico</option>
+            <option value="logistics-radar">Radar Logístico</option>
+            <option value="volcano-embers">Volcán &amp; Brasas</option>
+            <option value="obsidian-amber">Obsidiana &amp; Ámbar</option>
+            <option value="plum-rosegold">Ciruela &amp; Oro Rosa</option>
+            <option value="indigo-coral">Índigo Tokio &amp; Coral</option>
+          </optgroup>
+        </select>
         <div class="settings-wrap" id="settings-wrap">
           <button id="btn-settings" class="settings-btn" type="button" onclick="toggleSettings(event)" aria-haspopup="true" aria-expanded="false" title="Ajustes">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Ajustes</span><svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
@@ -1388,20 +1567,6 @@
               <div class="cc-switch">
                 <button type="button" id="cc-admin" class="cc-opt" onclick="switchCostCenter('ADMIN')"><strong><span class="cc-dot"></span>Administradora</strong><small id="cc-admin-st"></small></button>
                 <button type="button" id="cc-inmob" class="cc-opt" onclick="switchCostCenter('INMOB')"><strong><span class="cc-dot"></span>Inmobiliaria</strong><small id="cc-inmob-st"></small></button>
-              </div>
-            </div>
-            <div class="sm-section">
-              <div class="sm-label">Paleta de colores</div>
-              <div class="theme-swatches">
-          <button type="button" class="theme-swatch" data-theme="dark" title="Cyber Aurora" aria-label="Tema Cyber Aurora" style="--sw-bg:#04060E;--sw-ac:#22D3EE;" onclick="changeTheme('dark')"></button>
-          <button type="button" class="theme-swatch" data-theme="light" title="Frost Indigo" aria-label="Tema Frost Indigo" style="--sw-bg:#F8FAFC;--sw-ac:#4F46E5;" onclick="changeTheme('light')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-gray" title="Monocromo" aria-label="Tema Monocromo" style="--sw-bg:#F4F4F5;--sw-ac:#18181B;" onclick="changeTheme('theme-gray')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-blue" title="Sky Pro" aria-label="Tema Sky Pro" style="--sw-bg:#F0F7FF;--sw-ac:#0284C7;" onclick="changeTheme('theme-blue')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-pink" title="Rose Modern" aria-label="Tema Rose Modern" style="--sw-bg:#FFF5F7;--sw-ac:#E11D48;" onclick="changeTheme('theme-pink')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-green" title="Emerald" aria-label="Tema Emerald" style="--sw-bg:#F3FAF7;--sw-ac:#059669;" onclick="changeTheme('theme-green')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-openprops" title="Open Props · Cyber" aria-label="Tema Open Props" style="--sw-bg:#04060E;--sw-ac:#A855F7;" onclick="changeTheme('theme-openprops')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-radix" title="Radix · Linear" aria-label="Tema Radix UI" style="--sw-bg:#111113;--sw-ac:#6E56CF;" onclick="changeTheme('theme-radix')"></button>
-          <button type="button" class="theme-swatch" data-theme="theme-catppuccin" title="Catppuccin · Mocha" aria-label="Tema Catppuccin" style="--sw-bg:#1E1E2E;--sw-ac:#CBA6F7;" onclick="changeTheme('theme-catppuccin')"></button>
               </div>
             </div>
             <div class="sm-section">
@@ -2072,38 +2237,48 @@ const getCssVar = (name, fallback) => {
 const PIE_COLORS = Array(10).fill('');
 
 function updateChartColors() {
-    PIE_COLORS[0] = getCssVar('--chart-1', '#22D3EE'); PIE_COLORS[1] = getCssVar('--chart-2', '#A855F7'); PIE_COLORS[2] = getCssVar('--chart-3', '#2DD4BF');
-    PIE_COLORS[3] = getCssVar('--chart-4', '#F43F5E'); PIE_COLORS[4] = getCssVar('--chart-5', '#6366F1'); PIE_COLORS[5] = getCssVar('--chart-6', '#FB923C');
-    PIE_COLORS[6] = getCssVar('--chart-7', '#FACC15'); PIE_COLORS[7] = getCssVar('--chart-8', '#38BDF8'); PIE_COLORS[8] = getCssVar('--chart-9', '#94A3B8');
-    PIE_COLORS[9] = getCssVar('--chart-10', '#E2E8F0');
-    Chart.defaults.color = getCssVar('--text-muted', '#8B9BB4');
+    PIE_COLORS[0] = getCssVar('--chart-1', '#5CA4D3'); PIE_COLORS[1] = getCssVar('--chart-2', '#34d399'); PIE_COLORS[2] = getCssVar('--chart-3', '#38bdf8');
+    PIE_COLORS[3] = getCssVar('--chart-4', '#f87171'); PIE_COLORS[4] = getCssVar('--chart-5', '#a78bfa'); PIE_COLORS[5] = getCssVar('--chart-6', '#f97316');
+    PIE_COLORS[6] = getCssVar('--chart-7', '#fbbf24'); PIE_COLORS[7] = getCssVar('--chart-8', '#14b8a6'); PIE_COLORS[8] = getCssVar('--chart-9', '#5C738A');
+    PIE_COLORS[9] = getCssVar('--chart-10', '#2C3E50');
+    Chart.defaults.color = getCssVar('--text-muted', '#5C738A');
     Chart.defaults.font.family = "Calibri, 'Carlito', 'Segoe UI', Arial, sans-serif";
 }
 
-// GESTIÓN DE LAS 9 PALETAS DE COLORES
-const themes = ['dark', 'light', 'theme-gray', 'theme-blue', 'theme-pink', 'theme-green', 'theme-openprops', 'theme-radix', 'theme-catppuccin'];
-let currentThemeIndex = 0;
-
-function applyThemeClass(themeName) {
-    document.body.classList.remove('light-mode', 'theme-gray', 'theme-blue', 'theme-pink', 'theme-green', 'theme-openprops', 'theme-radix', 'theme-catppuccin', 'dark');
-    if (themeName === 'light') document.body.classList.add('light-mode');
-    else if (themeName === 'theme-radix') document.body.classList.add('theme-radix', 'dark');
-    else if (themeName !== 'dark') document.body.classList.add(themeName);
-}
+// GESTIÓN DE LAS 16 PALETAS DE COLORES (ThemeManager)
+const ThemeManager = {
+    storageKey: 'hub_bodega_theme_preference',
+    validThemes: [
+        'pastel-blue', 'pastel-green',
+        'arctic-glass', 'blueprint-industrial', 'matte-ceramic', 'living-solstice', 'matcha-washi', 'peach-graphite',
+        'aurora-boreal', 'carbon-lime', 'cyber-holo', 'logistics-radar', 'volcano-embers',
+        'obsidian-amber', 'plum-rosegold', 'indigo-coral'
+    ],
+    setTheme(theme) {
+        const chosen = this.validThemes.includes(theme) ? theme : 'pastel-blue';
+        document.body.setAttribute('data-theme', chosen);
+        const sel = document.getElementById('theme-selector');
+        if (sel) sel.value = chosen;
+        try { localStorage.setItem(this.storageKey, chosen); } catch (e) {}
+        updateChartColors();
+        if (PROCESSED_DATA.length > 0) {
+            applyGlobalFilters();
+            if (SELECTED_COMPARADOR.length > 0) updateComparador();
+        }
+        if (typeof updateSettingsUI === 'function') updateSettingsUI();
+    },
+    restore() {
+        try {
+            const saved = localStorage.getItem(this.storageKey);
+            this.setTheme(saved && this.validThemes.includes(saved) ? saved : 'pastel-blue');
+        } catch (e) {
+            this.setTheme('pastel-blue');
+        }
+    }
+};
 
 function changeTheme(themeName) {
-    currentThemeIndex = themes.indexOf(themeName);
-    if (currentThemeIndex === -1) { currentThemeIndex = 0; themeName = 'dark'; }
-    localStorage.setItem('hubBodegaTheme', themeName);
-    applyThemeClass(themeName);
-    updateChartColors();
-    if(PROCESSED_DATA.length > 0) applyGlobalFilters();
-    updateSettingsUI();
-}
-
-function toggleTheme() {
-    currentThemeIndex = (currentThemeIndex + 1) % themes.length;
-    changeTheme(themes[currentThemeIndex]);
+    ThemeManager.setTheme(themeName);
 }
 
 function toggleAdvancedCharts() {
@@ -2220,7 +2395,8 @@ function updateSettingsUI() {
         const card = document.getElementById('card-' + id);
         if (card) card.title = has ? 'Abrir con los datos guardados' : 'Seleccionar y cargar archivo Excel';
     });
-    document.querySelectorAll('.theme-swatch').forEach(b => b.classList.toggle('active', b.dataset.theme === themes[currentThemeIndex]));
+    const selTheme = document.getElementById('theme-selector');
+    if (selTheme) selTheme.value = document.body.getAttribute('data-theme') || 'pastel-blue';
     const cc = document.getElementById('header-cc');
     if (cc) cc.textContent = mainVisible ? names[CURRENT_EMPRESA] : '';
 }
@@ -4335,15 +4511,12 @@ if (inmobUpload) {
     });
 }
 
-// INICIALIZAR TEMA Y ACCESIBILIDAD GUARDADOS
-const savedTheme = localStorage.getItem('hubBodegaTheme') || 'dark';
-currentThemeIndex = themes.indexOf(savedTheme);
-if (currentThemeIndex === -1) currentThemeIndex = 0;
-applyThemeClass(themes[currentThemeIndex]);
+// INICIALIZAR TEMA GUARDADO (16 PALETAS)
 try { localStorage.removeItem('hubContrastLevel'); } catch(e) {}
-updateChartColors();
+ThemeManager.restore();
 
 window.addEventListener('DOMContentLoaded', async () => {
+    ThemeManager.restore();
     document.getElementById('upload-status').innerHTML = `<span style="color:var(--sys-yellow)">⏳ Verificando memoria de bodega...</span>`;
     
     const adminData = await getFromDB('ADMIN');
