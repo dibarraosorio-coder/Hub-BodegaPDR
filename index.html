@@ -267,6 +267,7 @@
   }
   body[data-theme="blueprint-industrial"] .filter-btn,
   body[data-theme="blueprint-industrial"] .pl-btn-export,
+  body[data-theme="blueprint-industrial"] .pl-btn-secondary,
   body[data-theme="blueprint-industrial"] .btn-toggle-charts,
   body[data-theme="blueprint-industrial"] .btn-view-all,
   body[data-theme="blueprint-industrial"] .settings-btn,
@@ -365,6 +366,7 @@
   body[data-theme="carbon-lime"] select:focus,
   body[data-theme="carbon-lime"] .filter-btn:hover,
   body[data-theme="carbon-lime"] .pl-btn-export:hover,
+  body[data-theme="carbon-lime"] .pl-btn-secondary:hover,
   body[data-theme="carbon-lime"] .btn-toggle-charts:hover,
   body[data-theme="carbon-lime"] .btn-view-all:hover,
   body[data-theme="carbon-lime"] .settings-btn:hover {
@@ -1185,7 +1187,90 @@
     position: relative;
     z-index: 500;
   }
-  .pl-header { display: flex; justify-content: flex-end; align-items: center; }
+  .pl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pl-toolbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pl-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto;
+  }
+  .pl-btn-secondary {
+    padding: 0 14px;
+    background: var(--btn-bg);
+    color: var(--accent-gold);
+    font-weight: 800;
+    font-size: 10.5px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    height: 34px;
+  }
+  .pl-btn-secondary:hover {
+    background: var(--accent-gold);
+    color: var(--on-accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px var(--accent-glow);
+  }
+  .pl-season-wrap {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .pl-season-pct {
+    width: 68px !important;
+    text-align: right;
+    padding: 0 8px !important;
+    font-family: var(--font-num);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .pl-xyz-tag {
+    display: inline-block;
+    margin-left: 3px;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--text-muted);
+    opacity: 0.85;
+  }
+  .pl-month-partial {
+    opacity: 0.65;
+    font-style: italic;
+  }
+  .pl-sug-btn {
+    cursor: pointer;
+    border-bottom: 1px dashed var(--sys-yellow);
+    transition: opacity 0.15s ease;
+  }
+  .pl-sug-btn:hover { opacity: 0.78; }
+  .pl-cov-crit { color: var(--sys-red); font-weight: 800; }
+  .pl-cov-warn { color: var(--sys-orange); font-weight: 800; }
+  .pl-cov-ok { color: var(--sys-green); font-weight: 700; }
+  .pl-cov-inf { color: var(--text-muted); font-style: italic; font-size: 11px; }
+  .pl-partial-badge {
+    font-size: 10px;
+    color: var(--sys-yellow);
+    font-weight: 800;
+    margin-left: 4px;
+  }
   
   .pl-filters {
     background: var(--card-bg);
@@ -1873,7 +1958,20 @@
   <div id="tab-planificador" class="tab-content">
     <div class="pl-sticky-area">
       <div class="pl-header">
-          <div class="pl-controls-wrap" style="width: 100%; display: flex; justify-content: flex-end;">
+          <div class="pl-toolbar-left">
+              <div class="toggle-wrap hidden" id="pl-partial-wrap" title="Excluye del cálculo de la media mensual el último mes cuando aún no tiene el mes completo registrado, evitando subestimar la demanda.">
+                  <div class="toggle-labels"><span style="font-size:11px; font-weight:700;">Excluir mes parcial <span id="pl-partial-info" class="pl-partial-badge"></span></span></div>
+                  <input type="checkbox" id="pl-exclude-partial" class="ios-switch" checked>
+              </div>
+              <div class="toggle-wrap" title="Muestra u oculta las columnas opcionales de Cobertura Actual (meses/días) y Presupuesto Estimado en CLP ($).">
+                  <div class="toggle-labels"><span style="font-size:11px; font-weight:700;">Ver Cobertura y Presupuesto ($)</span></div>
+                  <input type="checkbox" id="pl-toggle-opt5" class="ios-switch">
+              </div>
+          </div>
+          <div class="pl-toolbar-right">
+              <button id="pl-apply-suggested" type="button" class="pl-btn-secondary" title="Copia la cantidad Sugerida hacia Cant. a Solicitar para los productos visibles filtrados">
+                  ⚡ Aplicar Sugerido
+              </button>
               <button id="pl-export-btn" class="pl-btn-export">
                   <svg style="width:14px;height:14px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                   Exportar Solicitud
@@ -1921,15 +2019,49 @@
               </select>
           </div>
           <div class="pl-filter-col">
-              <label class="pl-label">Meses Seguridad</label>
-              <select id="pl-safety-stock" class="pl-select">
-                  <option value="0" selected>0 (Just in Time)</option><option value="1">+1 Mes</option><option value="2">+2 Meses</option><option value="3">+3 Meses</option>
+              <label class="pl-label">Stock Seguridad</label>
+              <select id="pl-safety-stock" class="pl-select" title="Auto ABC asigna seguridad estadística según clase (A: 95%, B: 90%, C: 80%) y variabilidad mensual.">
+                  <option value="AUTO_ABC" selected>Auto ABC (Estadístico)</option>
+                  <option value="0">0 (Just in Time)</option>
+                  <option value="1">+1 Mes (Manual)</option>
+                  <option value="2">+2 Meses (Manual)</option>
+                  <option value="3">+3 Meses (Manual)</option>
+              </select>
+          </div>
+
+          <div class="pl-filter-col">
+              <label class="pl-label">Temporada (S1 / S2)</label>
+              <div class="pl-season-wrap">
+                  <select id="pl-season-mode" class="pl-select" title="Ajusta la demanda proyectada según el comportamiento histórico entre 1° Semestre (bajo) y 2° Semestre (alto).">
+                      <option value="NORMAL" selected>Normal (1,0×)</option>
+                      <option value="AUTO_S2">Proyectar 2° Sem. (Auto)</option>
+                      <option value="AUTO_S1">Proyectar 1° Sem. (Auto)</option>
+                      <option value="MANUAL">Ajuste Manual (%)</option>
+                  </select>
+                  <input type="number" id="pl-season-manual-pct" class="pl-input pl-season-pct hidden" value="25" min="-60" max="200" step="5" title="Porcentaje de ajuste manual (ej. 25 para +25%, -20 para -20%)">
+              </div>
+          </div>
+
+          <div class="pl-filter-col">
+              <label class="pl-label">Clase ABC / XYZ</label>
+              <select id="pl-abc-filter" class="pl-select">
+                  <option value="TODOS">Todas las clases</option>
+                  <option value="A">Clase A (80% valor)</option>
+                  <option value="B">Clase B (15% valor)</option>
+                  <option value="C">Clase C (5% valor)</option>
+                  <option value="AB">Prioritarios (A + B)</option>
+                  <option value="Z">Erráticos (XYZ: Z)</option>
               </select>
           </div>
 
           <div class="pl-filter-col">
               <label class="pl-label">Disponibilidad Stock</label>
-              <select id="pl-stock-filter" class="pl-select"><option value="TODOS">Ver todo el stock</option><option value="SIN_STOCK">Sin Stock (Stock = 0)</option><option value="CON_STOCK">Con Stock (> 0)</option></select>
+              <select id="pl-stock-filter" class="pl-select">
+                  <option value="TODOS">Ver todo el stock</option>
+                  <option value="SIN_STOCK">Sin Stock (Stock = 0)</option>
+                  <option value="CON_STOCK">Con Stock (> 0)</option>
+                  <option value="NEGATIVO">Stock Negativo (&lt; 0)</option>
+              </select>
           </div>
           
           <div class="pl-filter-col" id="pl-proveedor-col">
@@ -1948,8 +2080,13 @@
           </div>
 
           <div class="pl-filter-col">
-              <label class="pl-label">Estado de Compra</label>
-              <select id="pl-status-filter" class="pl-select"><option value="TODOS">Ver Todo el Listado</option><option value="CON_SUGERIDO">Solo Sugerido (> 0)</option><option value="STOCK_CRITICO">Stock Crítico</option></select>
+              <label class="pl-label">Estado Cobertura</label>
+              <select id="pl-status-filter" class="pl-select">
+                  <option value="TODOS">Todo el Listado</option>
+                  <option value="STOCK_CRITICO">Stock Crítico (&lt; 1 mes)</option>
+                  <option value="BAJA_COBERTURA">Cobertura Baja (&lt; 2 meses)</option>
+                  <option value="SIN_ROTACION">Sin salidas en período</option>
+              </select>
           </div>
 
           <div class="pl-filter-col">
@@ -1977,7 +2114,7 @@
               <label class="pl-label">Búsqueda rápida</label>
               <div style="display:flex; gap: 10px;">
                   <input type="text" id="pl-search-bar" class="pl-input" placeholder="Código o descripción..." style="flex: 1;">
-                  <button id="pl-clear-cache" class="btn-clear" style="height:34px; padding:0 16px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);" title="Borrar cantidades digitadas">🗑️ Limpiar Cant.</button>
+                  <button id="pl-clear-cache" class="btn-clear" style="height:34px; padding:0 16px; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);" title="Borrar cantidades digitadas del alcance actual">🗑️ Limpiar Cant.</button>
               </div>
           </div>
       </div>
@@ -1988,17 +2125,18 @@
           <table class="pl-table">
               <thead id="pl-table-headers">
                   <tr>
+                      <th style="width:74px; text-align:center;">ABC</th>
                       <th style="width:110px;">Código</th>
-                      <th style="width:300px;">Descripción Artículo</th>
-                      <th style="width:100px; text-align:right;">Media Mensual</th>
+                      <th style="width:280px;">Descripción Artículo</th>
+                      <th style="width:105px; text-align:right;">Media Mensual</th>
                       <th style="width:90px; text-align:center;">Frec. Recepción</th>
-                      <th style="width:110px; text-align:right;">Sugerido</th>
-                      <th style="width:100px; text-align:right;">Stock</th>
-                      <th style="width:140px; text-align:center;">Cant. a Solicitar</th>
+                      <th style="width:115px; text-align:right;">Sugerido</th>
+                      <th style="width:95px; text-align:right;">Stock</th>
+                      <th style="width:130px; text-align:center;">Cant. a Solicitar</th>
                   </tr>
               </thead>
               <tbody id="pl-table-body">
-                  <tr><td colspan="15" style="text-align:center; padding: 60px; color: var(--text-muted); font-style: italic;">Esperando extracción de datos logísticos...</td></tr>
+                  <tr><td colspan="18" style="text-align:center; padding: 60px; color: var(--text-muted); font-style: italic;">Esperando extracción de datos logísticos...</td></tr>
               </tbody>
               <tfoot id="pl-table-footer"></tfoot>
           </table>
@@ -3326,30 +3464,42 @@ function openTimelineModal(key, displayLabel) {
     document.getElementById('ranking-modal').classList.remove('hidden');
 }
 
-function openInTransitDetails(codigo) {
-    const orders = getPendingOrdersForCode(codigo);
+function openInTransitDetails(codigo, fromPlanner = false) {
+    let orders;
+    let scopeNote = '';
+    if (fromPlanner) {
+        const selParques = getSelectedCheckboxes('list-pl-parque');
+        const selWh = getSelectedCheckboxes('list-pl-warehouse');
+        orders = getPlannerPendingOrdersForCode(codigo, selParques, selWh);
+        if (selWh.length > 0) scopeNote = ` · Filtro: ${selWh.join(', ')}`;
+        else if (selParques.length > 0) scopeNote = ` · Filtro: ${selParques.join(', ')}`;
+    } else {
+        orders = getPendingOrdersForCode(codigo);
+    }
     if(orders.length === 0) return;
 
     document.getElementById('rm-title').textContent = `En Tránsito: ${codigo}`;
     const meta = GLOBAL_METADATA.get(codigo);
-    document.getElementById('rm-desc').textContent = meta ? meta.descripcion : 'Detalle de Órdenes de Compra Pendientes';
+    document.getElementById('rm-desc').textContent = (meta ? meta.descripcion : 'Detalle de Órdenes de Compra Pendientes') + scopeNote;
 
     const thead = document.getElementById('rm-thead');
     thead.innerHTML = `
         <tr>
             <th style="width:150px;">Proveedor (Empresa)</th>
+            <th style="width:85px;">Bodega</th>
             <th style="width:80px;">N° OC</th>
             <th style="width:90px;">Fecha OC</th>
-            <th style="text-align:right; width:90px;">Solicitado</th>
-            <th style="text-align:right; width:90px;">Recibido</th>
-            <th style="text-align:right; width:100px;">Pendiente</th>
+            <th style="text-align:right; width:85px;">Solicitado</th>
+            <th style="text-align:right; width:85px;">Recibido</th>
+            <th style="text-align:right; width:95px;">Pendiente</th>
         </tr>
     `;
 
     const tbody = document.getElementById('rm-tbody');
     tbody.innerHTML = orders.map((o) => `
         <tr>
-            <td style="font-weight:700; font-size:11px;">${o.empresa}</td>
+            <td style="font-weight:700; font-size:11px;">${o.empresa || 'Sin proveedor'}</td>
+            <td style="color:var(--text-muted); font-size:11px; font-family: var(--font-num);">${o.bodega === 'BOD-GENERAL' ? 'Sin bodega' : o.bodega}</td>
             <td style="color:var(--text-muted); font-size:11px; font-family: var(--font-num);">${o.oc}</td>
             <td style="color:var(--text-muted); font-size:11px;">${o.fecha}</td>
             <td style="text-align:right; font-family: var(--font-num); font-size:11px;">${fmt(o.solicitado)}</td>
@@ -3653,8 +3803,19 @@ function updateComparador() {
 }
 
 /* =====================================================================
-   7. PLANIFICADOR DE COMPRAS LÓGICA (NATIVA DEL GLOBAL)
+   7. PLANIFICADOR DE COMPRAS LÓGICA (ABC INTELIGENTE + ESTACIONALIDAD)
 ===================================================================== */
+let PLANNER_ALL_WAREHOUSES = [];
+let PLANNER_SEASON_STATS = { sku: {}, fam: {}, globalRatio: 1.25, hasBothSemesters: false, nS1: 0, nS2: 0 };
+let PLANNER_PARTIAL_MONTH = null;
+let PLANNER_SHOW_OPT5 = false;
+try { PLANNER_SHOW_OPT5 = localStorage.getItem('hub_pl_show_opt5') === '1'; } catch(e) {}
+
+function fmtDecimal(n, maxDec = 1) {
+    if (n === null || n === undefined || isNaN(n)) return '0';
+    return new Intl.NumberFormat('es-CL', { minimumFractionDigits: 0, maximumFractionDigits: maxDec }).format(n);
+}
+
 function generateMonthRange(start, end) {
     if (!start || !end) return [];
     const [sYear, sMonth] = start.split('-').map(Number);
@@ -3667,10 +3828,26 @@ function generateMonthRange(start, end) {
     while(current <= endDate) {
         const val = `${current.getFullYear()}-${String(current.getMonth() + 1).padStart(2, '0')}`;
         const label = SHORT_MESES[current.getMonth()] + ' ' + String(current.getFullYear()).slice(-2);
-        months.push({ val, label });
+        months.push({ val, label, monthNum: current.getMonth() + 1, year: current.getFullYear() });
         current.setMonth(current.getMonth() + 1);
     }
     return months;
+}
+
+function getPlannerScopeInfo(selectedParques, selectedWarehouses) {
+    if (selectedWarehouses && selectedWarehouses.length > 0) {
+        const sorted = [...selectedWarehouses].sort();
+        return { key: 'WH_' + sorted.join('_'), label: sorted.join(' + ') };
+    }
+    if (selectedParques && selectedParques.length > 0) {
+        const sorted = [...selectedParques].sort();
+        return { key: 'PQ_' + sorted.join('_'), label: sorted.join(' + ') };
+    }
+    return { key: 'ALL', label: 'Todos los parques' };
+}
+
+function buildPlannerQtyKey(code, scopeKey) {
+    return scopeKey === 'ALL' ? `PL__${code}` : `PL__${scopeKey}__${code}`;
 }
 
 function updateProveedorDropdown() {
@@ -3699,8 +3876,6 @@ function updateProveedorDropdown() {
     if (proveedores.has(currentVal)) provSelect.value = currentVal;
 }
 
-let PLANNER_ALL_WAREHOUSES = [];
-
 function isPlannerOCEnabled() {
     return CURRENT_EMPRESA !== 'ADMIN';
 }
@@ -3720,6 +3895,13 @@ function updatePlannerCompanyUI() {
             plSortCol = 'code';
             plSortAsc = true;
         }
+    }
+    const opt5Toggle = document.getElementById('pl-toggle-opt5');
+    if (opt5Toggle) opt5Toggle.checked = PLANNER_SHOW_OPT5;
+    const seasonSel = document.getElementById('pl-season-mode');
+    const seasonPct = document.getElementById('pl-season-manual-pct');
+    if (seasonSel && seasonPct) {
+        seasonPct.classList.toggle('hidden', seasonSel.value !== 'MANUAL');
     }
 }
 
@@ -3790,9 +3972,15 @@ function getPlannerPendingOrdersForCode(codigo, selectedParques, selectedWarehou
     const hasParques = selectedParques && selectedParques.length > 0;
     const hasWh = selectedWarehouses && selectedWarehouses.length > 0;
     if (!hasParques && !hasWh) return orders;
+
+    const hasAnySpecificBodega = orders.some(o => {
+        const b = String(o.bodega || 'BOD-GENERAL').trim().toUpperCase();
+        return b && b !== 'BOD-GENERAL';
+    });
+
     return orders.filter(o => {
         const b = String(o.bodega || 'BOD-GENERAL').trim().toUpperCase();
-        if (b === 'BOD-GENERAL') return true;
+        if (b === 'BOD-GENERAL') return !hasAnySpecificBodega;
         if (hasParques && !selectedParques.includes(b.substring(0, 3))) return false;
         if (hasWh && !selectedWarehouses.includes(b)) return false;
         return true;
@@ -3804,6 +3992,7 @@ function extractPlannerDataFromGlobal() {
 
     const selectedParques = getSelectedCheckboxes('list-pl-parque');
     const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
+    const scopeInfo = getPlannerScopeInfo(selectedParques, selectedWarehouses);
     const startMonth = document.getElementById('pl-date-start') ? document.getElementById('pl-date-start').value : '';
     const endMonth = document.getElementById('pl-date-end') ? document.getElementById('pl-date-end').value : '';
 
@@ -3812,8 +4001,43 @@ function extractPlannerDataFromGlobal() {
     const targetMonths = generateMonthRange(startMonth, endMonth);
     PLANNER_DATA.months = targetMonths;
 
-    const map = {}; 
-    
+    // 1. Detectar día máximo por mes en la base completa (para detectar mes parcial)
+    const maxDayPerMonth = {};
+    RAW_EXCEL_ROWS.forEach(row => {
+        const d = parseExcelDate(getCol(row, COL_FECHA));
+        if (!d) return;
+        const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const day = d.getDate();
+        if (!maxDayPerMonth[ym] || day > maxDayPerMonth[ym]) maxDayPerMonth[ym] = day;
+    });
+
+    PLANNER_PARTIAL_MONTH = null;
+    if (targetMonths.length > 1) {
+        const lastM = targetMonths[targetMonths.length - 1];
+        const maxDay = maxDayPerMonth[lastM.val] || 0;
+        const daysInLastM = new Date(lastM.year, lastM.monthNum, 0).getDate();
+        if (maxDay > 0 && maxDay <= daysInLastM - 5) {
+            PLANNER_PARTIAL_MONTH = { val: lastM.val, label: lastM.label, maxDay, daysInMonth: daysInLastM };
+        }
+    }
+
+    const partialWrap = document.getElementById('pl-partial-wrap');
+    const partialInfo = document.getElementById('pl-partial-info');
+    if (partialWrap) {
+        partialWrap.classList.toggle('hidden', !PLANNER_PARTIAL_MONTH);
+        if (PLANNER_PARTIAL_MONTH && partialInfo) {
+            partialInfo.textContent = `(${PLANNER_PARTIAL_MONTH.label} · día ${PLANNER_PARTIAL_MONTH.maxDay}/${PLANNER_PARTIAL_MONTH.daysInMonth})`;
+        }
+    }
+
+    // 2. Construir mapa de SKUs + estadísticas de estacionalidad S1/S2 en el alcance actual
+    const map = {};
+    const s1Months = new Set();
+    const s2Months = new Set();
+    const skuSeason = {};
+    const famSeason = {};
+    let globalS1 = 0, globalS2 = 0;
+
     RAW_EXCEL_ROWS.forEach(row => {
         const code = String(getCol(row, COL_CODIGO) || '').trim(); if (!code) return;
         const almacen = String(getCol(row, COL_ALMACEN) || 'BOD-GENERAL').trim().toUpperCase();
@@ -3827,11 +4051,20 @@ function extractPlannerDataFromGlobal() {
         const esCompra = isCompraRow(row);
         const esSalida = !esCompra && isSalidaRow(row);
 
-        let desc = GLOBAL_METADATA.has(code) ? GLOBAL_METADATA.get(code).descripcion : `Art. ${code}`;
+        const meta = GLOBAL_METADATA.get(code) || { descripcion: `Art. ${code}`, precio: 0 };
         const key = code; 
 
         if (!map[key]) {
-            map[key] = { code: code, description: desc, stock: 0, monthlyConsumptions: {}, qKey: `PL__${code}`, receiptDates: [], proveedoresHist: new Set() };
+            map[key] = {
+                code: code,
+                description: meta.descripcion,
+                unitPrice: meta.precio || 0,
+                stock: 0,
+                monthlyConsumptions: {},
+                qKey: buildPlannerQtyKey(code, scopeInfo.key),
+                receiptDateMap: new Map(),
+                proveedoresHist: new Set()
+            };
             targetMonths.forEach(m => map[key].monthlyConsumptions[m.val] = 0);
         }
         
@@ -3842,39 +4075,83 @@ function extractPlannerDataFromGlobal() {
             if (isValidProveedor(comp)) map[key].proveedoresHist.add(comp);
         }
 
+        // Deduplicar recepciones por fecha única (YYYY-MM-DD) para evitar sesgo por recepciones multi-línea
         if (tipoDoc.includes('RECEPCIÓN DE COMPRA') || tipoDoc.includes('RECEPCION DE COMPRA')) {
-            if (dateRaw) map[key].receiptDates.push(dateRaw);
+            if (dateRaw) {
+                const dKey = `${dateRaw.getFullYear()}-${String(dateRaw.getMonth() + 1).padStart(2, '0')}-${String(dateRaw.getDate()).padStart(2, '0')}`;
+                if (!map[key].receiptDateMap.has(dKey)) map[key].receiptDateMap.set(dKey, dateRaw);
+            }
         }
 
         if (esSalida && dateRaw) {
-            const rowMonth = `${dateRaw.getFullYear()}-${String(dateRaw.getMonth()+1).padStart(2,'0')}`;
+            const mNum = dateRaw.getMonth() + 1;
+            const rowMonth = `${dateRaw.getFullYear()}-${String(mNum).padStart(2,'0')}`;
+            const absQty = Math.abs(qty);
             if (map[key].monthlyConsumptions[rowMonth] !== undefined) {
-                map[key].monthlyConsumptions[rowMonth] += Math.abs(qty);
+                map[key].monthlyConsumptions[rowMonth] += absQty;
+            }
+            // Acumular histórico de estacionalidad S1 (Ene-Jun) vs S2 (Jul-Dic) excluyendo mes parcial actual
+            const isPartialRow = PLANNER_PARTIAL_MONTH && rowMonth === PLANNER_PARTIAL_MONTH.val;
+            if (!isPartialRow) {
+                const fam = code.substring(0, 3).toUpperCase();
+                if (!skuSeason[code]) skuSeason[code] = { s1: 0, s2: 0 };
+                if (!famSeason[fam]) famSeason[fam] = { s1: 0, s2: 0 };
+                if (mNum <= 6) {
+                    s1Months.add(rowMonth);
+                    skuSeason[code].s1 += absQty;
+                    famSeason[fam].s1 += absQty;
+                    globalS1 += absQty;
+                } else {
+                    s2Months.add(rowMonth);
+                    skuSeason[code].s2 += absQty;
+                    famSeason[fam].s2 += absQty;
+                    globalS2 += absQty;
+                }
             }
         }
     });
 
+    // Consolidar índices de estacionalidad S2 / S1
+    const nS1 = s1Months.size;
+    const nS2 = s2Months.size;
+    const hasBoth = nS1 > 0 && nS2 > 0;
+    const clampRatio = r => Math.min(2.0, Math.max(0.65, r));
+    let globalRatio = 1.25;
+    if (hasBoth && globalS1 > 0 && globalS2 > 0) {
+        globalRatio = clampRatio((globalS2 / nS2) / (globalS1 / nS1));
+    }
+
+    const famRatios = {};
+    if (hasBoth) {
+        Object.keys(famSeason).forEach(fam => {
+            const f = famSeason[fam];
+            if (f.s1 > 0 && f.s2 > 0) famRatios[fam] = clampRatio((f.s2 / nS2) / (f.s1 / nS1));
+        });
+    }
+    const skuRatios = {};
+    if (hasBoth) {
+        Object.keys(skuSeason).forEach(code => {
+            const s = skuSeason[code];
+            if (s.s1 > 0 && s.s2 > 0) skuRatios[code] = clampRatio((s.s2 / nS2) / (s.s1 / nS1));
+        });
+    }
+    PLANNER_SEASON_STATS = { sku: skuRatios, fam: famRatios, globalRatio, hasBothSemesters: hasBoth, nS1, nS2 };
+
+    // Incluir SKUs con OC pendiente sin historial (solo en Inmobiliaria)
     if (isPlannerOCEnabled()) {
         Object.keys(PENDING_ORDERS).forEach(code => {
-            const scopedOrders = getPendingOrdersForCode(code);
+            const scopedOrders = getPlannerPendingOrdersForCode(code, selectedParques, selectedWarehouses);
             if (scopedOrders.length === 0) return;
             if (!map[code]) {
-                const matchesFilter = scopedOrders.some(o => {
-                    const pBodega = String(o.bodega || 'BOD-GENERAL').trim().toUpperCase();
-                    if (selectedParques.length > 0 && !selectedParques.includes(pBodega.substring(0, 3))) return false;
-                    if (selectedWarehouses.length > 0 && !selectedWarehouses.includes(pBodega)) return false;
-                    return true;
-                });
-                if (!matchesFilter) return;
-
-                let desc = GLOBAL_METADATA.has(code) ? GLOBAL_METADATA.get(code).descripcion : `Art. ${code}`;
+                const meta = GLOBAL_METADATA.get(code) || { descripcion: `Art. ${code}`, precio: 0 };
                 map[code] = { 
                     code: code, 
-                    description: desc, 
+                    description: meta.descripcion,
+                    unitPrice: meta.precio || 0,
                     stock: 0, 
                     monthlyConsumptions: {}, 
-                    qKey: `PL__${code}`, 
-                    receiptDates: [], 
+                    qKey: buildPlannerQtyKey(code, scopeInfo.key), 
+                    receiptDateMap: new Map(), 
                     proveedoresHist: new Set() 
                 };
                 targetMonths.forEach(m => map[code].monthlyConsumptions[m.val] = 0);
@@ -3899,6 +4176,14 @@ function sortPlannerBy(col) {
     processAndRenderPlanner();
 }
 
+function getEffectivePlannerMonths() {
+    const excludePartial = PLANNER_PARTIAL_MONTH && document.getElementById('pl-exclude-partial')?.checked;
+    if (excludePartial && PLANNER_DATA.months.length > 1) {
+        return PLANNER_DATA.months.filter(m => m.val !== PLANNER_PARTIAL_MONTH.val);
+    }
+    return PLANNER_DATA.months;
+}
+
 function getPlannerEvaluatedData() {
     const sb = document.getElementById('pl-search-bar');
     const query = sb ? sb.value.toLowerCase() : ''; 
@@ -3906,8 +4191,14 @@ function getPlannerEvaluatedData() {
     const selectedStock = document.getElementById('pl-stock-filter') ? document.getElementById('pl-stock-filter').value : 'TODOS'; 
     const selectedStatus = document.getElementById('pl-status-filter') ? document.getElementById('pl-status-filter').value : 'TODOS';
     const selectedSugerido = document.getElementById('pl-sugerido-filter') ? document.getElementById('pl-sugerido-filter').value : 'TODOS';
+    const selectedABC = document.getElementById('pl-abc-filter') ? document.getElementById('pl-abc-filter').value : 'TODOS';
     const suggestMonths = parseInt(document.getElementById('pl-suggest-months') ? document.getElementById('pl-suggest-months').value : '3') || 3;
-    const safetyMonths = parseInt(document.getElementById('pl-safety-stock') ? document.getElementById('pl-safety-stock').value : '0') || 0;
+    const safetyVal = document.getElementById('pl-safety-stock') ? document.getElementById('pl-safety-stock').value : 'AUTO_ABC';
+    const isAutoABC = safetyVal === 'AUTO_ABC';
+    const safetyMonthsManual = isAutoABC ? 0 : (parseInt(safetyVal) || 0);
+
+    const seasonMode = document.getElementById('pl-season-mode') ? document.getElementById('pl-season-mode').value : 'NORMAL';
+    const manualSeasonPct = parseFloat(document.getElementById('pl-season-manual-pct')?.value) || 0;
     
     const showOC = isPlannerOCEnabled();
     const selectedProveedor = (showOC && document.getElementById('pl-proveedor-filter')) ? document.getElementById('pl-proveedor-filter').value : 'TODOS';
@@ -3919,7 +4210,80 @@ function getPlannerEvaluatedData() {
     const selectedParques = getSelectedCheckboxes('list-pl-parque');
     const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
 
-    const numMonths = PLANNER_DATA.months.length || 1;
+    const effectiveMonths = getEffectivePlannerMonths();
+    const numMonths = effectiveMonths.length || 1;
+    const w1 = effectiveMonths.filter(m => m.monthNum <= 6).length / numMonths;
+    const w2 = 1 - w1;
+
+    // PASO 1: Calcular métricas base y clasificación ABC + XYZ sobre todo el universo del ámbito actual
+    let totalConsumoVal = 0;
+    let totalConsumoQty = 0;
+
+    PLANNER_DATA.records.forEach(p => {
+        const isDisc = PLANNER_DISCONTINUED[p.code] === true;
+        p.isDiscontinued = isDisc;
+
+        let sum = 0;
+        const vals = effectiveMonths.map(m => {
+            const v = p.monthlyConsumptions[m.val] || 0;
+            sum += v;
+            return v;
+        });
+
+        p.totalConsumoRango = sum;
+        p.avgExact = sum / numMonths;
+        p.avg = p.avgExact; // Compatibilidad numérica sin doble redondeo
+        p.consumoValor = sum * (p.unitPrice || 0);
+
+        // Desviación estándar y coeficiente de variación (XYZ)
+        if (vals.length >= 2 && p.avgExact > 0) {
+            const variance = vals.reduce((acc, v) => acc + Math.pow(v - p.avgExact, 2), 0) / vals.length;
+            p.stdDev = Math.sqrt(variance);
+            p.cv = p.stdDev / p.avgExact;
+            if (p.cv <= 0.5) p.xyz = 'X';
+            else if (p.cv <= 1.0) p.xyz = 'Y';
+            else p.xyz = 'Z';
+        } else if (p.avgExact > 0) {
+            p.stdDev = 0;
+            p.cv = 0;
+            p.xyz = 'X';
+        } else {
+            p.stdDev = 0;
+            p.cv = null;
+            p.xyz = '-';
+        }
+
+        if (!isDisc) {
+            totalConsumoVal += p.consumoValor;
+            totalConsumoQty += sum;
+        }
+    });
+
+    // Asignación Pareto ABC (por valor consumido; fallback a unidades si no hay precios)
+    const useValueForABC = totalConsumoVal > 0;
+    const abcTotal = useValueForABC ? totalConsumoVal : totalConsumoQty;
+    const abcRanked = PLANNER_DATA.records
+        .filter(p => !p.isDiscontinued)
+        .sort((a, b) => (useValueForABC ? (b.consumoValor - a.consumoValor) : (b.totalConsumoRango - a.totalConsumoRango)));
+
+    let cumABC = 0;
+    abcRanked.forEach(p => {
+        const metric = useValueForABC ? p.consumoValor : p.totalConsumoRango;
+        if (abcTotal === 0 || metric <= 0) {
+            p.abc = 'C';
+            return;
+        }
+        const prevPct = cumABC / abcTotal;
+        cumABC += metric;
+        if (prevPct < 0.80) p.abc = 'A';
+        else if (prevPct < 0.95) p.abc = 'B';
+        else p.abc = 'C';
+    });
+    PLANNER_DATA.records.forEach(p => { if (p.isDiscontinued || !p.abc) p.abc = 'C'; });
+
+    // PASO 2: Calcular estacionalidad, seguridad ABC, sugerido, cobertura y aplicar filtros
+    const zByABC = { A: 1.65, B: 1.28, C: 0.84 };
+    const fallbackSSMonths = { A: 0.5, B: 0.35, C: 0.2 };
     let finalData = [];
 
     PLANNER_DATA.records.forEach(p => {
@@ -3931,8 +4295,13 @@ function getPlannerEvaluatedData() {
             if(!matchesFam) return;
         }
         
-        const isDisc = PLANNER_DISCONTINUED[p.code] === true;
-        if (visibilityFilter === 'OCULTAR' && isDisc) return;
+        if (visibilityFilter === 'OCULTAR' && p.isDiscontinued) return;
+
+        if (selectedABC === 'A' && p.abc !== 'A') return;
+        if (selectedABC === 'B' && p.abc !== 'B') return;
+        if (selectedABC === 'C' && p.abc !== 'C') return;
+        if (selectedABC === 'AB' && p.abc !== 'A' && p.abc !== 'B') return;
+        if (selectedABC === 'Z' && p.xyz !== 'Z') return;
 
         let enTransito = 0;
         let pProveedoresOC = new Set();
@@ -3954,35 +4323,104 @@ function getPlannerEvaluatedData() {
             if (!hasProveedor) return; 
         }
 
-        let sum = 0;
-        for(let m in p.monthlyConsumptions) { sum += p.monthlyConsumptions[m]; }
+        // Factor estacional (S1 vs S2)
+        const fam = p.code.substring(0, 3).toUpperCase();
+        let s2s1Ratio = PLANNER_SEASON_STATS.globalRatio;
+        let ratioSource = PLANNER_SEASON_STATS.hasBothSemesters ? 'Global' : 'Ref. +25%';
+        if (PLANNER_SEASON_STATS.sku[p.code] !== undefined) {
+            s2s1Ratio = PLANNER_SEASON_STATS.sku[p.code];
+            ratioSource = 'Histórico SKU';
+        } else if (PLANNER_SEASON_STATS.fam[fam] !== undefined) {
+            s2s1Ratio = PLANNER_SEASON_STATS.fam[fam];
+            ratioSource = `Familia ${fam}`;
+        }
+        const windowBase = (w1 * 1) + (w2 * s2s1Ratio);
 
-        p.avg = Math.ceil(sum / numMonths);
-        let sugBase = Math.max(0, Math.ceil((p.avg * (suggestMonths + safetyMonths)) - p.stock)); 
-        
-        if (isDisc) {
+        let seasonFactor = 1.0;
+        let seasonLabel = 'Normal (1,00×)';
+        if (seasonMode === 'AUTO_S2') {
+            seasonFactor = s2s1Ratio / windowBase;
+            seasonLabel = `Proy. S2 (${fmtDecimal(seasonFactor, 2)}× · ${ratioSource})`;
+        } else if (seasonMode === 'AUTO_S1') {
+            seasonFactor = 1.0 / windowBase;
+            seasonLabel = `Proy. S1 (${fmtDecimal(seasonFactor, 2)}× · ${ratioSource})`;
+        } else if (seasonMode === 'MANUAL') {
+            seasonFactor = Math.max(0.1, 1 + (manualSeasonPct / 100));
+            seasonLabel = `Manual (${manualSeasonPct >= 0 ? '+' : ''}${manualSeasonPct}%)`;
+        }
+        p.seasonFactor = seasonFactor;
+        p.seasonLabel = seasonLabel;
+
+        const avgProjected = p.avgExact * seasonFactor;
+        p.avgProjected = avgProjected;
+
+        // Stock de Seguridad (Auto ABC estadístico o Manual)
+        let safetyUnits = 0;
+        let safetyDesc = '0 un.';
+        if (avgProjected > 0) {
+            if (isAutoABC) {
+                const z = zByABC[p.abc] || 0.84;
+                if (effectiveMonths.length >= 2 && p.stdDev > 0) {
+                    const capMult = (p.abc === 'C' && p.xyz === 'Z') ? 1.0 : 2.0;
+                    safetyUnits = Math.min(avgProjected * capMult, z * p.stdDev * seasonFactor);
+                    safetyDesc = `${fmtDecimal(safetyUnits, 1)} un. (ABC ${p.abc}, Z=${z})`;
+                } else {
+                    safetyUnits = avgProjected * (fallbackSSMonths[p.abc] || 0.2);
+                    safetyDesc = `${fmtDecimal(safetyUnits, 1)} un. (ABC ${p.abc} base)`;
+                }
+            } else {
+                safetyUnits = avgProjected * safetyMonthsManual;
+                safetyDesc = `${fmtDecimal(safetyUnits, 1)} un. (+${safetyMonthsManual}M manual)`;
+            }
+        }
+        p.safetyUnits = safetyUnits;
+        p.safetyDesc = safetyDesc;
+
+        // Sugerido con único Math.ceil final
+        const grossNeed = (avgProjected * suggestMonths) + safetyUnits;
+        if (p.isDiscontinued || avgProjected <= 0) {
             p.sugerido = 0;
         } else {
-            p.sugerido = Math.max(0, sugBase - enTransito);
+            p.sugerido = Math.max(0, Math.ceil(grossNeed - p.stock - enTransito));
         }
-        p.isDiscontinued = isDisc;
-        p.requestedQty = (!isDisc && PLANNER_DATA.requestedQtys[p.qKey] !== undefined) ? (Number(PLANNER_DATA.requestedQtys[p.qKey]) || 0) : 0;
-        
-        p.receiptDates.sort((a, b) => a - b);
+
+        // Cantidad solicitada (memoria por alcance)
+        p.requestedQty = (!p.isDiscontinued && PLANNER_DATA.requestedQtys[p.qKey] !== undefined)
+            ? (Number(PLANNER_DATA.requestedQtys[p.qKey]) || 0)
+            : 0;
+
+        // Cobertura real (Stock + En Tránsito) y Presupuesto Estimado (Opción 5)
+        const stockEfectivo = p.stock + enTransito;
+        p.stockEfectivo = stockEfectivo;
+        if (avgProjected > 0) {
+            p.coverageMonths = stockEfectivo <= 0 ? 0 : (stockEfectivo / avgProjected);
+            p.coverageDays = Math.round(p.coverageMonths * 30.44);
+        } else {
+            p.coverageMonths = stockEfectivo > 0 ? 999 : 0;
+            p.coverageDays = stockEfectivo > 0 ? 999 : 0;
+        }
+        p.estimatedCost = p.requestedQty * (p.unitPrice || 0);
+        p.suggestedCost = p.sugerido * (p.unitPrice || 0);
+        p.isNegativeStock = p.stock < 0;
+        p.isCriticalStock = !p.isDiscontinued && (p.isNegativeStock || (avgProjected > 0 && stockEfectivo < avgProjected));
+
+        // Frec. Recepción deduplicada por fecha única
+        const uniqueDates = Array.from(p.receiptDateMap.values()).sort((a, b) => a - b);
         let avgDays = null;
-        if (p.receiptDates.length >= 2) {
-            const minDate = p.receiptDates[0];
-            const maxDate = p.receiptDates[p.receiptDates.length - 1];
-            const diffTime = Math.abs(maxDate - minDate);
-            const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24)); 
-            avgDays = diffDays / (p.receiptDates.length - 1);
+        if (uniqueDates.length >= 2) {
+            const diffDays = Math.round(Math.abs(uniqueDates[uniqueDates.length - 1] - uniqueDates[0]) / (1000 * 60 * 60 * 24));
+            avgDays = diffDays / (uniqueDates.length - 1);
         }
         p.avgReceiptDays = avgDays;
 
+        // Filtros de Stock, Estado Cobertura y Sugerido
         if (selectedStock === "SIN_STOCK" && p.stock !== 0) return;
-        if (selectedStock === "CON_STOCK" && p.stock === 0) return;
-        if (selectedStatus === "CON_SUGERIDO" && p.sugerido === 0) return;
-        if (selectedStatus === "STOCK_CRITICO" && p.stock >= p.avg) return;
+        if (selectedStock === "CON_STOCK" && p.stock <= 0) return;
+        if (selectedStock === "NEGATIVO" && p.stock >= 0) return;
+
+        if (selectedStatus === "STOCK_CRITICO" && !p.isCriticalStock) return;
+        if (selectedStatus === "BAJA_COBERTURA" && !(avgProjected > 0 && p.coverageMonths < 2)) return;
+        if (selectedStatus === "SIN_ROTACION" && p.totalConsumoRango > 0) return;
 
         if (selectedSugerido === "CON_SUG" && p.sugerido <= 0) return;
         if (selectedSugerido === "SIN_SUG" && p.sugerido !== 0) return;
@@ -3996,6 +4434,12 @@ function getPlannerEvaluatedData() {
 
     finalData.sort((a, b) => {
         const dir = plSortAsc ? 1 : -1;
+        if (plSortCol === 'abc') {
+            const ord = { A: 1, B: 2, C: 3 };
+            const diff = (ord[a.abc] || 9) - (ord[b.abc] || 9);
+            if (diff !== 0) return diff * dir;
+            return b.consumoValor - a.consumoValor;
+        }
         if (plSortCol === 'code') {
             return a.code.localeCompare(b.code, undefined, { numeric: true, sensitivity: 'base' }) * dir;
         }
@@ -4025,7 +4469,10 @@ function toggleDiscontinued(codigo) {
         delete PLANNER_DISCONTINUED[codigo];
     } else {
         PLANNER_DISCONTINUED[codigo] = true;
-        const qKey = `PL__${codigo}`;
+        const selectedParques = getSelectedCheckboxes('list-pl-parque');
+        const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
+        const scopeInfo = getPlannerScopeInfo(selectedParques, selectedWarehouses);
+        const qKey = buildPlannerQtyKey(codigo, scopeInfo.key);
         if (PLANNER_DATA.requestedQtys[qKey]) {
             delete PLANNER_DATA.requestedQtys[qKey];
             const storageKeyQty = CURRENT_EMPRESA === 'ADMIN' ? 'logistic_planner_qtys_ADMIN' : 'logistic_planner_qtys_INMOB';
@@ -4037,61 +4484,117 @@ function toggleDiscontinued(codigo) {
     processAndRenderPlanner();
 }
 
+function copyRowSuggested(qKey, sugQty) {
+    if (sugQty <= 0) return;
+    PLANNER_DATA.requestedQtys[qKey] = sugQty;
+    const storageKey = CURRENT_EMPRESA === 'ADMIN' ? 'logistic_planner_qtys_ADMIN' : 'logistic_planner_qtys_INMOB';
+    localStorage.setItem(storageKey, JSON.stringify(PLANNER_DATA.requestedQtys));
+    const inp = document.querySelector(`#pl-table-body .pl-qty-input[data-qkey="${CSS.escape(qKey)}"]`);
+    if (inp && !inp.disabled) {
+        inp.value = sugQty;
+        const unitPrice = parseFloat(inp.dataset.price) || 0;
+        const costCell = inp.closest('tr')?.querySelector('.pl-row-cost');
+        if (costCell) costCell.textContent = sugQty > 0 ? fmtCLPFull(sugQty * unitPrice) : '-';
+    }
+    updatePlannerRequestedTotal();
+    showToast(`Sugerido (${sugQty} un.) aplicado`);
+}
+
 function updatePlannerRequestedTotal() {
-    const el = document.getElementById('pl-total-requested');
-    if (!el) return;
+    const elQty = document.getElementById('pl-total-requested');
+    const elBudget = document.getElementById('pl-total-budget');
     let totalReq = 0;
+    let totalBudget = 0;
     document.querySelectorAll('#pl-table-body .pl-qty-input:not(:disabled)').forEach(inp => {
         const v = parseInt(inp.value);
-        if (!isNaN(v) && v > 0) totalReq += v;
+        const price = parseFloat(inp.dataset.price) || 0;
+        if (!isNaN(v) && v > 0) {
+            totalReq += v;
+            totalBudget += v * price;
+        }
     });
-    el.textContent = totalReq.toLocaleString('es-ES');
+    if (elQty) elQty.textContent = totalReq.toLocaleString('es-ES');
+    if (elBudget) elBudget.textContent = fmtCLPFull(totalBudget);
 }
 
 function processAndRenderPlanner() {
     updatePlannerCompanyUI();
     const showOC = isPlannerOCEnabled();
+    const showOpt5 = PLANNER_SHOW_OPT5;
     const products = getPlannerEvaluatedData();
     const th = document.getElementById('pl-table-headers'); 
     const tb = document.getElementById('pl-table-body');
     const tf = document.getElementById('pl-table-footer');
     if(!th || !tb) return;
+
     const selectedParques = getSelectedCheckboxes('list-pl-parque');
     const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
-
     const suggestMonths = parseInt(document.getElementById('pl-suggest-months') ? document.getElementById('pl-suggest-months').value : '3') || 3;
-    const safetyMonths = parseInt(document.getElementById('pl-safety-stock') ? document.getElementById('pl-safety-stock').value : '0') || 0;
-    const numMonths = PLANNER_DATA.months.length || 1;
+    const safetyVal = document.getElementById('pl-safety-stock') ? document.getElementById('pl-safety-stock').value : 'AUTO_ABC';
+    const safetyHeaderNote = safetyVal === 'AUTO_ABC' ? 'Auto ABC' : `+${safetyVal}M Seg.`;
+    const seasonMode = document.getElementById('pl-season-mode') ? document.getElementById('pl-season-mode').value : 'NORMAL';
+    const seasonTag = seasonMode === 'AUTO_S2' ? ' · S2' : (seasonMode === 'AUTO_S1' ? ' · S1' : (seasonMode === 'MANUAL' ? ' · Aj.' : ''));
+    const effectiveMonths = getEffectivePlannerMonths();
+    const numMonths = effectiveMonths.length || 1;
+    const excludePartial = PLANNER_PARTIAL_MONTH && document.getElementById('pl-exclude-partial')?.checked;
 
     if (PLANNER_DATA.months.length > 0) {
         const plArrow = col => plSortCol === col ? (plSortAsc ? '↑' : '↓') : '↕';
         const plCls = col => plSortCol === col ? 'sorted' : '';
         const ocHeader = showOC
-            ? `<th class="${plCls('enTransito')}" onclick="sortPlannerBy('enTransito')" style="width:130px; text-align:right;">En Tránsito <span class="sort-icon">${plArrow('enTransito')}</span><br><span style="font-size:9px;opacity:0.75;">(OC Pendiente)</span></th>`
+            ? `<th class="${plCls('enTransito')}" onclick="sortPlannerBy('enTransito')" style="width:125px; text-align:right;">En Tránsito <span class="sort-icon">${plArrow('enTransito')}</span><br><span style="font-size:9px;opacity:0.75;">(OC Pendiente)</span></th>`
             : '';
+        const covHeader = showOpt5
+            ? `<th class="${plCls('coverageMonths')}" onclick="sortPlannerBy('coverageMonths')" style="width:105px; text-align:right;">Cobertura <span class="sort-icon">${plArrow('coverageMonths')}</span><br><span style="font-size:9px;opacity:0.75;">(Meses / Días)</span></th>`
+            : '';
+        const costHeader = showOpt5
+            ? `<th class="${plCls('estimatedCost')}" onclick="sortPlannerBy('estimatedCost')" style="width:115px; text-align:right;">Costo Est. ($) <span class="sort-icon">${plArrow('estimatedCost')}</span><br><span style="font-size:9px;opacity:0.75;">(Cant. × Unit.)</span></th>`
+            : '';
+
+        const monthHeaders = PLANNER_DATA.months.map(m => {
+            const isPartial = excludePartial && PLANNER_PARTIAL_MONTH && m.val === PLANNER_PARTIAL_MONTH.val;
+            return `<th style="width:76px; text-align:right; font-family: var(--font-num); font-size:11px; cursor:default;${isPartial ? ' opacity:0.65;' : ''}" title="${isPartial ? 'Mes parcial excluido del cálculo de Media Mensual' : ''}">${m.label}${isPartial ? '<br><span style="font-size:8.5px;color:var(--sys-yellow);">(Parcial)</span>' : ''}</th>`;
+        }).join('');
+
         th.innerHTML = `<tr>
+            <th class="${plCls('abc')}" onclick="sortPlannerBy('abc')" style="width:74px; text-align:center;" title="Clasificación ABC por valor consumido + variabilidad XYZ (X estable, Y variable, Z errático)">ABC <span class="sort-icon">${plArrow('abc')}</span></th>
             <th class="${plCls('code')}" onclick="sortPlannerBy('code')" style="width:110px;">Código <span class="sort-icon">${plArrow('code')}</span></th>
-            <th class="${plCls('description')}" onclick="sortPlannerBy('description')" style="width:300px;">Descripción Artículo <span class="sort-icon">${plArrow('description')}</span></th>
-            ${PLANNER_DATA.months.map(m => `<th style="width:80px; text-align:right; font-family: var(--font-num); font-size:11px; cursor:default;">${m.label}</th>`).join('')}
-            <th class="${plCls('avg')}" onclick="sortPlannerBy('avg')" style="width:100px; text-align:right;">Media Mensual <span class="sort-icon">${plArrow('avg')}</span><br><span style="font-size:9px;opacity:0.75;">(${numMonths} Meses)</span></th>
+            <th class="${plCls('description')}" onclick="sortPlannerBy('description')" style="width:270px;">Descripción Artículo <span class="sort-icon">${plArrow('description')}</span></th>
+            ${monthHeaders}
+            <th class="${plCls('avgExact')}" onclick="sortPlannerBy('avgExact')" style="width:105px; text-align:right;">Media Mensual <span class="sort-icon">${plArrow('avgExact')}</span><br><span style="font-size:9px;opacity:0.75;">(${numMonths}M${seasonMode !== 'NORMAL' ? ' → Proy.' : ''})</span></th>
             <th class="${plCls('avgReceiptDays')}" onclick="sortPlannerBy('avgReceiptDays')" style="width:90px; text-align:center;">Frec. Recepción <span class="sort-icon">${plArrow('avgReceiptDays')}</span><br><span style="font-size:9px;opacity:0.75;">(Días prom.)</span></th>
-            <th class="${plCls('sugerido')}" onclick="sortPlannerBy('sugerido')" style="width:110px; text-align:right;">Sugerido <span class="sort-icon">${plArrow('sugerido')}</span><br><span style="font-size:9px;opacity:0.75;">(${suggestMonths}M + ${safetyMonths}M Seg.)</span></th>
-            <th class="${plCls('stock')}" onclick="sortPlannerBy('stock')" style="width:100px; text-align:right;">Stock <span class="sort-icon">${plArrow('stock')}</span></th>
+            <th class="${plCls('sugerido')}" onclick="sortPlannerBy('sugerido')" style="width:115px; text-align:right;" title="Haz clic sobre el número sugerido para copiarlo a Cant. a Solicitar">Sugerido <span class="sort-icon">${plArrow('sugerido')}</span><br><span style="font-size:9px;opacity:0.75;">(${suggestMonths}M · ${safetyHeaderNote}${seasonTag})</span></th>
+            <th class="${plCls('stock')}" onclick="sortPlannerBy('stock')" style="width:95px; text-align:right;">Stock <span class="sort-icon">${plArrow('stock')}</span></th>
             ${ocHeader}
-            <th class="${plCls('requestedQty')}" onclick="sortPlannerBy('requestedQty')" style="width:140px; text-align:center;">Cant. a Solicitar <span class="sort-icon">${plArrow('requestedQty')}</span></th>
+            ${covHeader}
+            <th class="${plCls('requestedQty')}" onclick="sortPlannerBy('requestedQty')" style="width:130px; text-align:center;">Cant. a Solicitar <span class="sort-icon">${plArrow('requestedQty')}</span></th>
+            ${costHeader}
         </tr>`;
     }
 
     if (!products || !products.length) {
-        tb.innerHTML = `<tr><td colspan="20" style="text-align:center; padding: 60px; color: var(--text-muted); font-size: 14px;">Sin registros que coincidan con los filtros seleccionados.</td></tr>`;
+        tb.innerHTML = `<tr><td colspan="24" style="text-align:center; padding: 60px; color: var(--text-muted); font-size: 14px;">Sin registros que coincidan con los filtros seleccionados.</td></tr>`;
         if (tf) tf.innerHTML = '';
         return;
     }
 
     tb.innerHTML = products.map(p => {
-        const mCells = PLANNER_DATA.months.map(m => `<td class="pl-month-val">${(p.monthlyConsumptions[m.val] || 0).toLocaleString('es-ES')}</td>`).join('');
-        const isUnderStock = p.stock < p.avg;
-        const stockStyle = isUnderStock ? 'color:var(--sys-red); font-weight:800; background:rgba(239, 68, 68, 0.12); padding:2px 6px; border-radius:4px; border:1px solid rgba(239, 68, 68, 0.35);' : 'font-family: var(--font-num); font-weight:600;';
+        const mCells = PLANNER_DATA.months.map(m => {
+            const isPartial = excludePartial && PLANNER_PARTIAL_MONTH && m.val === PLANNER_PARTIAL_MONTH.val;
+            return `<td class="pl-month-val${isPartial ? ' pl-month-partial' : ''}">${(p.monthlyConsumptions[m.val] || 0).toLocaleString('es-ES')}</td>`;
+        }).join('');
+
+        let stockStyle = 'font-family: var(--font-num); font-weight:600;';
+        let stockTitle = '';
+        if (p.isNegativeStock) {
+            stockStyle = 'color:#fff; font-weight:800; background:var(--sys-red); padding:2px 6px; border-radius:4px;';
+            stockTitle = 'Stock negativo en sistema';
+        } else if (p.isCriticalStock) {
+            stockStyle = 'color:var(--sys-red); font-weight:800; background:rgba(239, 68, 68, 0.12); padding:2px 6px; border-radius:4px; border:1px solid rgba(239, 68, 68, 0.35);';
+            stockTitle = 'Stock efectivo (Stock + Tránsito) menor a 1 mes de demanda proyectada';
+        } else if (p.stock < p.avgProjected && p.enTransito > 0) {
+            stockTitle = `Stock físico bajo, pero cubierto con +${p.enTransito} en tránsito`;
+        }
         
         const savedQty = (!p.isDiscontinued && PLANNER_DATA.requestedQtys[p.qKey] !== undefined) ? PLANNER_DATA.requestedQtys[p.qKey] : '';
         const avgReceiptStr = p.avgReceiptDays !== null ? `${Math.round(p.avgReceiptDays)} d` : 'N/A';
@@ -4099,8 +4602,21 @@ function processAndRenderPlanner() {
         const rowCls = p.isDiscontinued ? 'discontinued-row' : '';
         const inputDisabled = p.isDiscontinued ? 'disabled' : '';
 
-        let safeCode = p.code.replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+        const safeCode = escapeJsStr(p.code);
+        const safeQKey = escapeJsStr(p.qKey);
         const discIcon = `<span class="btn-discontinue" onclick="toggleDiscontinued('${safeCode}')" title="${p.isDiscontinued ? 'Restaurar producto' : 'Marcar como descontinuado'}">🚫</span>`;
+
+        const abcTooltip = `Clase ${p.abc} · Variabilidad ${p.xyz === 'X' ? 'X (Estable)' : p.xyz === 'Y' ? 'Y (Variable)' : p.xyz === 'Z' ? 'Z (Errático)' : 'Sin salidas'}${p.cv !== null ? ' · CV: ' + fmtDecimal(p.cv, 2) : ''}${p.unitPrice > 0 ? ' · Valor consumo: ' + fmtCLPFull(p.consumoValor) : ''}`;
+        const abcCell = `<td style="text-align:center;" title="${escapeHtmlAttr(abcTooltip)}"><span class="pill-abc pill-${p.abc.toLowerCase()}">${p.abc}</span><span class="pl-xyz-tag">${p.xyz}</span></td>`;
+
+        const avgHtml = seasonMode !== 'NORMAL' && p.avgExact > 0
+            ? `${fmtDecimal(p.avgExact, 1)}<div style="font-size:9.5px; color:var(--text-muted); font-weight:600;">→ ${fmtDecimal(p.avgProjected, 1)}</div>`
+            : fmtDecimal(p.avgExact, 1);
+
+        const sugTooltip = `Media: ${fmtDecimal(p.avgExact, 2)} un./mes · ${p.seasonLabel} · Seguridad: ${p.safetyDesc} · Stock: ${fmt(p.stock)}${showOC ? ' · Tránsito: ' + fmt(p.enTransito) : ''}${p.sugerido > 0 && !p.isDiscontinued ? ' (Clic para aplicar a Cant. a Solicitar)' : ''}`;
+        const sugInner = (!p.isDiscontinued && p.sugerido > 0)
+            ? `<span class="pl-sug-btn" onclick="copyRowSuggested('${safeQKey}', ${p.sugerido})">${p.sugerido.toLocaleString('es-ES')}</span>`
+            : p.sugerido.toLocaleString('es-ES');
 
         let ocCellHtml = '';
         if (showOC) {
@@ -4119,8 +4635,8 @@ function processAndRenderPlanner() {
                 let ocText = ocsUnicas.size > 0 ? `<span style="font-size:11px; color:var(--accent-gold); margin-right:6px; font-weight:800; letter-spacing:0.5px;">OC: ${Array.from(ocsUnicas).join(', ')}</span>` : '';
                 
                 tdClass = 'clickable-cell-oc';
-                tdOnClick = `onclick="openInTransitDetails('${safeCode}')"`;
-                tdTitle = 'Haz clic en cualquier parte de la celda para ver el detalle de las OCs pendientes';
+                tdOnClick = `onclick="openInTransitDetails('${safeCode}', true)"`;
+                tdTitle = 'Haz clic para ver el detalle de las OCs pendientes para los parques/almacenes filtrados';
 
                 trHtml = `
                 <div style="display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:4px; height: 100%;">
@@ -4132,38 +4648,56 @@ function processAndRenderPlanner() {
             ocCellHtml = `<td class="${tdClass}" style="text-align:right; font-family: var(--font-num);" ${tdOnClick} title="${tdTitle}">${trHtml}</td>`;
         }
 
+        let covCellHtml = '';
+        let costCellHtml = '';
+        if (showOpt5) {
+            if (p.coverageMonths === 999) {
+                covCellHtml = `<td style="text-align:right; font-family: var(--font-num);" title="Stock disponible sin consumo proyectado"><span class="pl-cov-inf">∞</span></td>`;
+            } else {
+                const covCls = p.coverageMonths < 1 ? 'pl-cov-crit' : (p.coverageMonths < 2 ? 'pl-cov-warn' : 'pl-cov-ok');
+                covCellHtml = `<td style="text-align:right; font-family: var(--font-num);" title="Basado en Stock + Tránsito (${fmt(p.stockEfectivo)} un.) vs demanda proyectada (${fmtDecimal(p.avgProjected, 1)} un./mes)"><span class="${covCls}">${fmtDecimal(p.coverageMonths, 1)} m</span> <span style="font-size:10px;color:var(--text-muted);">(${p.coverageDays} d)</span></td>`;
+            }
+            const costTitle = `Precio unit.: ${fmtCLPFull(p.unitPrice)}${p.suggestedCost > 0 ? ' · Costo del sugerido: ' + fmtCLPFull(p.suggestedCost) : ''}`;
+            costCellHtml = `<td class="pl-row-cost" style="text-align:right; font-family: var(--font-num); font-weight:700;" title="${escapeHtmlAttr(costTitle)}">${p.requestedQty > 0 ? fmtCLPFull(p.estimatedCost) : '-'}</td>`;
+        }
+
         return `<tr class="${rowCls}">
+            ${abcCell}
             <td style="font-family: var(--font-num); font-weight:700; letter-spacing:0.5px;">${p.code}</td>
             <td>
                 <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-                    <span title="${p.description}">${truncateString(p.description, 40)}</span>
+                    <span title="${escapeHtmlAttr(p.description)}">${truncateString(p.description, 38)}</span>
                     ${discIcon}
                 </div>
             </td>
             ${mCells}
-            <td class="pl-prom">${p.avg.toLocaleString('es-ES')}</td>
+            <td class="pl-prom" title="${escapeHtmlAttr(p.seasonLabel)}">${avgHtml}</td>
             <td style="text-align:center; font-family: var(--font-num); font-size:11px; color:var(--text-muted);">${avgReceiptStr}</td>
-            <td class="pl-sug">${p.sugerido.toLocaleString('es-ES')}</td>
-            <td style="text-align:right;"><span style="${stockStyle}">${p.stock.toLocaleString('es-ES')}</span></td>
+            <td class="pl-sug" title="${escapeHtmlAttr(sugTooltip)}">${sugInner}</td>
+            <td style="text-align:right;" title="${escapeHtmlAttr(stockTitle)}"><span style="${stockStyle}">${p.stock.toLocaleString('es-ES')}</span></td>
             ${ocCellHtml}
+            ${covCellHtml}
             <td style="text-align:center; border-left:1px solid var(--glass-border);">
-                <input type="number" min="0" placeholder="0" class="pl-qty-input" data-qkey="${p.qKey}" value="${savedQty}" ${inputDisabled}>
+                <input type="number" min="0" placeholder="0" class="pl-qty-input" data-qkey="${escapeHtmlAttr(p.qKey)}" data-price="${p.unitPrice || 0}" value="${savedQty}" ${inputDisabled}>
             </td>
+            ${costCellHtml}
         </tr>`;
     }).join('');
 
     if (tf) {
         const monthTotals = {};
         PLANNER_DATA.months.forEach(m => monthTotals[m.val] = 0);
-        let totAvg = 0, totSug = 0, totStock = 0, totTrans = 0, totReq = 0;
+        let totAvg = 0, totSug = 0, totStock = 0, totTrans = 0, totReq = 0, totBudget = 0, cntA = 0, cntB = 0, cntC = 0;
 
         products.forEach(p => {
             PLANNER_DATA.months.forEach(m => { monthTotals[m.val] += (p.monthlyConsumptions[m.val] || 0); });
-            totAvg += p.avg;
+            totAvg += p.avgExact;
             totSug += p.sugerido;
             totStock += p.stock;
             totTrans += p.enTransito;
             totReq += p.requestedQty;
+            totBudget += p.estimatedCost;
+            if (p.abc === 'A') cntA++; else if (p.abc === 'B') cntB++; else cntC++;
         });
 
         let scopeBadges = '';
@@ -4180,26 +4714,52 @@ function processAndRenderPlanner() {
         const ocTotCell = showOC
             ? `<td style="text-align:right; color:var(--sys-orange);">${totTrans > 0 ? '+' + totTrans.toLocaleString('es-ES') : '-'}</td>`
             : '';
+        const covTotCell = showOpt5
+            ? `<td style="text-align:right; color:var(--text-muted); font-size:10.5px;">—</td>`
+            : '';
+        const costTotCell = showOpt5
+            ? `<td style="text-align:right; color:var(--sys-green);" id="pl-total-budget">${fmtCLPFull(totBudget)}</td>`
+            : '';
 
         tf.innerHTML = `<tr>
+            <td style="text-align:center; font-size:9.5px; color:var(--text-muted);" title="Distribución visible: ${cntA} clase A · ${cntB} clase B · ${cntC} clase C">${cntA}A·${cntB}B·${cntC}C</td>
             <td style="color:var(--accent-gold); letter-spacing:0.05em;">TOTALES</td>
             <td>${products.length.toLocaleString('es-ES')} artículos ${scopeBadges}</td>
             ${mTotCells}
-            <td style="text-align:right; color:var(--accent-gold);">${totAvg.toLocaleString('es-ES')}</td>
+            <td style="text-align:right; color:var(--accent-gold);">${fmtDecimal(totAvg, 1)}</td>
             <td style="text-align:center; color:var(--text-muted);">—</td>
             <td style="text-align:right; color:var(--sys-yellow);">${totSug.toLocaleString('es-ES')}</td>
             <td style="text-align:right;">${totStock.toLocaleString('es-ES')}</td>
             ${ocTotCell}
+            ${covTotCell}
             <td style="text-align:center; border-left:1px solid var(--glass-border); color:var(--sys-green);" id="pl-total-requested">${totReq.toLocaleString('es-ES')}</td>
+            ${costTotCell}
         </tr>`;
     }
 }
 
 // BIND EVENTS DEFENSIVOS
-['pl-suggest-months', 'pl-safety-stock', 'pl-stock-filter', 'pl-status-filter', 'pl-sugerido-filter', 'pl-proveedor-filter', 'pl-oc-filter', 'pl-visibility-filter'].forEach(id => {
+['pl-suggest-months', 'pl-safety-stock', 'pl-season-mode', 'pl-abc-filter', 'pl-stock-filter', 'pl-status-filter', 'pl-sugerido-filter', 'pl-proveedor-filter', 'pl-oc-filter', 'pl-visibility-filter', 'pl-exclude-partial'].forEach(id => {
     const el = document.getElementById(id);
     if(el) el.addEventListener('change', processAndRenderPlanner);
 });
+
+const plSeasonPct = document.getElementById('pl-season-manual-pct');
+if (plSeasonPct) plSeasonPct.addEventListener('input', processAndRenderPlanner);
+
+const plOpt5Toggle = document.getElementById('pl-toggle-opt5');
+if (plOpt5Toggle) {
+    plOpt5Toggle.checked = PLANNER_SHOW_OPT5;
+    plOpt5Toggle.addEventListener('change', () => {
+        PLANNER_SHOW_OPT5 = plOpt5Toggle.checked;
+        try { localStorage.setItem('hub_pl_show_opt5', PLANNER_SHOW_OPT5 ? '1' : '0'); } catch(e) {}
+        if (!PLANNER_SHOW_OPT5 && (plSortCol === 'coverageMonths' || plSortCol === 'estimatedCost')) {
+            plSortCol = 'code';
+            plSortAsc = true;
+        }
+        processAndRenderPlanner();
+    });
+}
 
 ['pl-date-start', 'pl-date-end'].forEach(id => {
     const el = document.getElementById(id);
@@ -4213,23 +4773,65 @@ const tb = document.getElementById('pl-table-body');
 if(tb) {
     tb.addEventListener('input', (e) => {
         if (e.target.classList.contains('pl-qty-input')) {
-            const qKey = e.target.dataset.qkey; const value = parseInt(e.target.value);
+            const qKey = e.target.dataset.qkey;
+            const value = parseInt(e.target.value);
+            const price = parseFloat(e.target.dataset.price) || 0;
             if (!isNaN(value) && value >= 0) PLANNER_DATA.requestedQtys[qKey] = value; else delete PLANNER_DATA.requestedQtys[qKey];
             const storageKey = CURRENT_EMPRESA === 'ADMIN' ? 'logistic_planner_qtys_ADMIN' : 'logistic_planner_qtys_INMOB';
             localStorage.setItem(storageKey, JSON.stringify(PLANNER_DATA.requestedQtys));
+            const costCell = e.target.closest('tr')?.querySelector('.pl-row-cost');
+            if (costCell) costCell.textContent = (!isNaN(value) && value > 0) ? fmtCLPFull(value * price) : '-';
             updatePlannerRequestedTotal();
         }
     });
 }
 
+// Botón masivo: Aplicar Sugerido -> Cant. a Solicitar
+const plApplySugBtn = document.getElementById('pl-apply-suggested');
+if (plApplySugBtn) {
+    plApplySugBtn.addEventListener('click', () => {
+        const visibleRows = getPlannerEvaluatedData().filter(p => !p.isDiscontinued && p.sugerido > 0);
+        if (visibleRows.length === 0) {
+            showToast('No hay artículos visibles con sugerido > 0');
+            return;
+        }
+        const alreadyFilled = visibleRows.filter(p => (PLANNER_DATA.requestedQtys[p.qKey] || 0) > 0).length;
+        const msg = alreadyFilled > 0
+            ? `Se aplicará el Sugerido a ${visibleRows.length} artículos visibles (${alreadyFilled} ya tenían una cantidad digitada que será reemplazada). ¿Continuar?`
+            : `¿Aplicar el Sugerido automáticamente a ${visibleRows.length} artículos visibles?`;
+        if (!confirm(msg)) return;
+
+        visibleRows.forEach(p => { PLANNER_DATA.requestedQtys[p.qKey] = p.sugerido; });
+        const storageKey = CURRENT_EMPRESA === 'ADMIN' ? 'logistic_planner_qtys_ADMIN' : 'logistic_planner_qtys_INMOB';
+        localStorage.setItem(storageKey, JSON.stringify(PLANNER_DATA.requestedQtys));
+        processAndRenderPlanner();
+        showToast(`Sugerido aplicado a ${visibleRows.length} artículos`);
+    });
+}
+
+// Limpiar cantidades solo del alcance actual (Parque / Almacén)
 const cc = document.getElementById('pl-clear-cache');
 if(cc) {
     cc.addEventListener('click', () => {
-        if (confirm(`¿Deseas resetear por completo las cantidades solicitadas para ${CURRENT_EMPRESA === 'ADMIN' ? 'Administradora' : 'Inmobiliaria'}?`)) {
+        const selectedParques = getSelectedCheckboxes('list-pl-parque');
+        const selectedWarehouses = getSelectedCheckboxes('list-pl-warehouse');
+        const scopeInfo = getPlannerScopeInfo(selectedParques, selectedWarehouses);
+        const empName = CURRENT_EMPRESA === 'ADMIN' ? 'Administradora' : 'Inmobiliaria';
+        if (confirm(`¿Deseas resetear las cantidades solicitadas para ${empName} (${scopeInfo.label})?`)) {
             const storageKey = CURRENT_EMPRESA === 'ADMIN' ? 'logistic_planner_qtys_ADMIN' : 'logistic_planner_qtys_INMOB';
-            localStorage.removeItem(storageKey); 
-            PLANNER_DATA.requestedQtys = {}; 
+            if (scopeInfo.key === 'ALL') {
+                Object.keys(PLANNER_DATA.requestedQtys).forEach(k => {
+                    if (/^PL__(?!PQ_|WH_)/.test(k)) delete PLANNER_DATA.requestedQtys[k];
+                });
+            } else {
+                const prefix = `PL__${scopeInfo.key}__`;
+                Object.keys(PLANNER_DATA.requestedQtys).forEach(k => {
+                    if (k.startsWith(prefix)) delete PLANNER_DATA.requestedQtys[k];
+                });
+            }
+            localStorage.setItem(storageKey, JSON.stringify(PLANNER_DATA.requestedQtys)); 
             processAndRenderPlanner();
+            showToast(`Cantidades limpiadas (${scopeInfo.label})`);
         }
     });
 }
@@ -4239,9 +4841,13 @@ const peb = document.getElementById('pl-export-btn');
 if(peb) {
     peb.addEventListener('click', () => {
         const currentRows = getPlannerEvaluatedData();
-        const numMonths = PLANNER_DATA.months.length || 1;
+        const effectiveMonths = getEffectivePlannerMonths();
+        const numMonths = effectiveMonths.length || 1;
         const suggestMonths = parseInt(document.getElementById('pl-suggest-months').value) || 3;
-        const safetyMonths = parseInt(document.getElementById('pl-safety-stock').value) || 0;
+        const safetyVal = document.getElementById('pl-safety-stock').value;
+        const safetyLabel = safetyVal === 'AUTO_ABC' ? 'Auto ABC (Estadístico)' : `${safetyVal} Meses (Manual)`;
+        const seasonSel = document.getElementById('pl-season-mode');
+        const seasonText = seasonSel ? seasonSel.options[seasonSel.selectedIndex]?.text : 'Normal';
         
         const selectStart = document.getElementById('pl-date-start');
         const selectEnd = document.getElementById('pl-date-end');
@@ -4249,6 +4855,7 @@ if(peb) {
         const mesHasta = selectEnd.options[selectEnd.selectedIndex]?.text || "";
 
         const showOC = isPlannerOCEnabled();
+        const showOpt5 = PLANNER_SHOW_OPT5;
         const selectedParquesExp = getSelectedCheckboxes('list-pl-parque');
         const parquesExpLabel = selectedParquesExp.length > 0 ? selectedParquesExp.join(', ') : 'Todos los parques';
         const selectedWhExp = getSelectedCheckboxes('list-pl-warehouse');
@@ -4259,18 +4866,18 @@ if(peb) {
             ["Centro de Costo:", CURRENT_EMPRESA === 'ADMIN' ? 'Administradora Los Parques' : 'Inmobiliaria Los Parques'],
             ["Parques Seleccionados:", parquesExpLabel],
             ["Almacenes Seleccionados:", whExpLabel],
-            ["Período Histórico Evaluado:", `${mesDesde} al ${mesHasta}`],
-            ["Configuración de Proyección:", `${suggestMonths} Meses sugeridos + ${safetyMonths} Meses de Seguridad`],
+            ["Período Histórico Evaluado:", `${mesDesde} al ${mesHasta} (${numMonths} meses efectivos)`],
+            ["Configuración de Proyección:", `${suggestMonths} Meses sugeridos · Seguridad: ${safetyLabel} · Temporada: ${seasonText}`],
             [] 
         ];
 
-        let headers = ["Código", "Descripción"];
+        let headers = ["ABC", "XYZ", "Código", "Descripción"];
         PLANNER_DATA.months.forEach(m => headers.push(m.label));
-        if (showOC) {
-            headers.push(`Media Mensual (${numMonths}M)`, "Frec. Recepción (Días)", "Sugerido Base", "Stock Actual", "En Tránsito (OC)", "CANT. TOTAL A SOLICITAR");
-        } else {
-            headers.push(`Media Mensual (${numMonths}M)`, "Frec. Recepción (Días)", "Sugerido Base", "Stock Actual", "CANT. TOTAL A SOLICITAR");
-        }
+        headers.push(`Media Mensual (${numMonths}M)`, "Factor Estacional", "Frec. Recepción (Días)", "Seguridad (Un.)", "Sugerido Base", "Stock Actual");
+        if (showOC) headers.push("En Tránsito (OC)");
+        if (showOpt5) headers.push("Cobertura (Meses)");
+        headers.push("CANT. TOTAL A SOLICITAR");
+        if (showOpt5) headers.push("Precio Unit. ($)", "Presupuesto Est. ($)");
         
         for(let i=1; i<=suggestMonths; i++) { headers.push(`Llegada Mes ${i}`); }
         aoa.push(headers);
@@ -4280,17 +4887,24 @@ if(peb) {
             const qty = PLANNER_DATA.requestedQtys[p.qKey] || 0;
             if (qty > 0) {
                 exportCount++;
-                let row = [p.code, p.description];
+                let row = [p.abc, p.xyz, p.code, p.description];
                 
                 PLANNER_DATA.months.forEach(m => {
                     row.push(p.monthlyConsumptions[m.val] || 0);
                 });
                 
-                if (showOC) {
-                    row.push(p.avg, p.avgReceiptDays !== null ? Math.round(p.avgReceiptDays) : 'N/A', p.sugerido, p.stock, p.enTransito, qty);
-                } else {
-                    row.push(p.avg, p.avgReceiptDays !== null ? Math.round(p.avgReceiptDays) : 'N/A', p.sugerido, p.stock, qty);
-                }
+                row.push(
+                    Number(p.avgExact.toFixed(2)),
+                    Number(p.seasonFactor.toFixed(2)),
+                    p.avgReceiptDays !== null ? Math.round(p.avgReceiptDays) : 'N/A',
+                    Number(p.safetyUnits.toFixed(1)),
+                    p.sugerido,
+                    p.stock
+                );
+                if (showOC) row.push(p.enTransito);
+                if (showOpt5) row.push(p.coverageMonths === 999 ? 'Sin consumo' : Number(p.coverageMonths.toFixed(1)));
+                row.push(qty);
+                if (showOpt5) row.push(Math.round(p.unitPrice || 0), Math.round(qty * (p.unitPrice || 0)));
                 
                 // REGLA: Códigos que comienzan con PUL o REL quedan programados 100% en el primer mes sin dividir
                 const codeUpper = String(p.code || '').trim().toUpperCase();
